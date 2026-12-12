@@ -44,7 +44,7 @@
   ],
   "works": [
     {
-      "title": "《印 IMPRINT》",
+      "title": "印",
       "year": 2026,
       "category": "video",
       "medium": "單頻道彩色錄像，有聲｜1′00″",
@@ -52,10 +52,18 @@
       "description": "以台灣白色恐怖歷史為起點。以塑料模具反覆按壓沙地，複製出成列的長方形印痕，呈現身體如何在看似自由的行動中，一步步參與建構自身的禁錮。",
       "award": "",
       "featured": true,
-      "hidden": false
+      "hidden": false,
+      "title_en": "IMPRINT",
+      "title_fr": "",
+      "medium_en": "",
+      "medium_fr": "",
+      "description_en": "",
+      "description_fr": "",
+      "award_en": "",
+      "award_fr": ""
     },
     {
-      "title": "如果時間會生鏽：RADIATOR_拆解重構三部曲",
+      "title": "如果時間會生鏽",
       "year": 2025,
       "category": "mixed",
       "medium": "鋁、錫",
@@ -63,10 +71,18 @@
       "description": "以常見的鋁製汽車水箱為媒材，透過「拆解」與「焊接重構」，將工業的標準化與手工的即興性並置，把冷硬的工業碎片轉化為有機、具情感表現力的雕塑語彙。",
       "award": "",
       "featured": false,
-      "hidden": false
+      "hidden": false,
+      "title_en": "",
+      "title_fr": "",
+      "medium_en": "",
+      "medium_fr": "",
+      "description_en": "",
+      "description_fr": "",
+      "award_en": "",
+      "award_fr": ""
     },
     {
-      "title": "《Glimmers of The Cracks》運動軌跡",
+      "title": "運動軌跡",
       "year": 2025,
       "category": "video",
       "medium": "影像｜1 分 27 秒",
@@ -74,7 +90,15 @@
       "description": "把網球帶到城市街角、廢棄工廠、自然風景等非球場場景，探索身體、空間與日常的關係，反思人們對地點既有的功能認知與界限。",
       "award": "2025 MUSE Creative Awards 銀獎",
       "featured": false,
-      "hidden": false
+      "hidden": false,
+      "title_en": "Glimmers of The Cracks",
+      "title_fr": "",
+      "medium_en": "",
+      "medium_fr": "",
+      "description_en": "",
+      "description_fr": "",
+      "award_en": "",
+      "award_fr": ""
     },
     {
       "title": "《空間的服從》",
