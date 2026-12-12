@@ -49,7 +49,7 @@ jobs:
           if git diff --quiet -- data/content.json index.html sitemap.xml; then echo "No changes."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/content.json index.html sitemap.xml
+          git add -A data/content.json index.html sitemap.xml s
           git commit -m "自動更新：翻譯與搜尋資料"
           git pull --rebase -q || true
           git push
