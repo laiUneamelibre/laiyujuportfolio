@@ -18,6 +18,7 @@
 <link rel="alternate" hreflang="fr" href="https://laiuneamelibre.github.io/laiyujuportfolio/?lang=fr">
 <link rel="alternate" hreflang="x-default" href="https://laiuneamelibre.github.io/laiyujuportfolio/">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
+<!--seo:verify--><!--/seo:verify-->
 <meta property="og:description" content="Non-representational painting, experimental video and mixed media by Lai Yu Ju (b. 2004, Taiwan).">
 <meta property="og:image" content="https://laiuneamelibre.github.io/laiyujuportfolio/img/imprint.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -617,14 +618,14 @@ function render(){
   $('count').textContent=t('count').replace('{n}',list.length);
   grid.innerHTML=list.map((w,i)=>`<button class="w ${w.featured&&cur=='all'?'big':''}" data-i="${i}"><figure><img src="${esc(w.image)}" alt="${esc(ttl(L(w,'title')))}" loading="lazy"><span class="yr mono">${esc(w.year)}</span></figure><h3>${esc(ttl(L(w,'title')))}</h3><div class="m mono">${esc(name(w.category))}｜${esc(L(w,'medium'))}</div>${w.award?`<div class="mono" style="color:var(--red)">${esc(L(w,'award'))}</div>`:''}<span class="go">${esc(t('view'))}</span></button>`).join('');
 }
-chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){cur=b.dataset.k;render();if(typeof reveal=='function')reveal(grid)}});
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){ev('作品分類',{分類:b.dataset.k});cur=b.dataset.k;render();if(typeof reveal=='function')reveal(grid)}});
 const dlg=$('dlg');
 function show(i){if(!list.length)return;idx=(i+list.length)%list.length;const w=list[idx];
   const im=$('vImg');im.src=w.image;im.alt=ttl(L(w,'title'));
   $('vCat').textContent=`${name(w.category)} · ${w.year} · ${idx+1}/${list.length}`;
   $('vT').textContent=ttl(L(w,'title'));$('vM').textContent=L(w,'medium');
   $('vA').textContent=w.award?L(w,'award'):'';$('vD').textContent=L(w,'description');}
-grid.addEventListener('click',e=>{const b=e.target.closest('.w');if(b){show(+b.dataset.i);dlg.showModal()}});
+grid.addEventListener('click',e=>{const b=e.target.closest('.w');if(b){show(+b.dataset.i);ev('作品點開',{作品:ttl(list[idx].title)});dlg.showModal()}});
 $('prev').onclick=()=>show(idx-1);
 $('next').onclick=()=>show(idx+1);
 $('close').onclick=()=>dlg.close();
@@ -632,7 +633,7 @@ dlg.addEventListener('click',e=>{if(e.target==dlg)dlg.close()});
 dlg.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')show(idx-1);if(e.key=='ArrowRight')show(idx+1)});
 $('seeAward').onclick=()=>{const k=W.findIndex(w=>w.award);if(k<0)return;location.hash='#works';cur='all';render();show(list.findIndex(w=>w.award));dlg.showModal()};
 const cp=$('copy');
-cp.onclick=async()=>{try{await navigator.clipboard.writeText(D.site.email);cp.textContent=t('copied')}catch(e){cp.textContent=t('copyFail')}setTimeout(()=>cp.textContent=t('copy'),2200)};
+cp.onclick=async()=>{ev('複製Email');try{await navigator.clipboard.writeText(D.site.email);cp.textContent=t('copied')}catch(e){cp.textContent=t('copyFail')}setTimeout(()=>cp.textContent=t('copy'),2200)};
 function paint(){
   document.documentElement.lang=lang=='zh'?'zh-Hant':lang;
   document.querySelectorAll('[data-l]').forEach(el=>el.textContent=t(el.dataset.l));
@@ -748,7 +749,7 @@ function comments(p){
     box.append(sc);
   }else{note.textContent=t('cmtSoon');cKey=''}
 }
-$('share').onclick=async()=>{const p=J.find(x=>x.id==curPost);const u=location.href;try{if(navigator.share){await navigator.share({title:p?L(p,'title'):document.title,url:u});return}await navigator.clipboard.writeText(u);$('share').textContent=t('shared');setTimeout(()=>$('share').textContent=t('share'),2200)}catch(e){}};
+$('share').onclick=async()=>{ev('分享日誌',{文章:curPost});const p=J.find(x=>x.id==curPost);const u=location.href;try{if(navigator.share){await navigator.share({title:p?L(p,'title'):document.title,url:u});return}await navigator.clipboard.writeText(u);$('share').textContent=t('shared');setTimeout(()=>$('share').textContent=t('share'),2200)}catch(e){}};
 /* ---------- behind the scenes ---------- */
 function renderBts(){
   $('bcount').textContent=B.length?t('photos').replace('{n}',B.length):'';
@@ -756,13 +757,13 @@ function renderBts(){
 }
 const lb=$('lb');
 function lbShow(i){if(!B.length)return;bi=(i+B.length)%B.length;const x=B[bi];$('lbImg').src=x.image;$('lbImg').alt=L(x,'caption');$('lbN').textContent=`${bi+1}/${B.length}${x.date?' · '+x.date:''}`;$('lbC').textContent=L(x,'caption')}
-$('bgrid').addEventListener('click',e=>{const b=e.target.closest('.ph2');if(b){lbShow(+b.dataset.b);lb.showModal()}});
+$('bgrid').addEventListener('click',e=>{const b=e.target.closest('.ph2');if(b){ev('花絮照片點開');lbShow(+b.dataset.b);lb.showModal()}});
 $('lbP').onclick=()=>lbShow(bi-1);$('lbN2').onclick=()=>lbShow(bi+1);$('lbX').onclick=()=>lb.close();
 lb.addEventListener('click',e=>{if(e.target==lb)lb.close()});
 lb.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')lbShow(bi-1);if(e.key=='ArrowRight')lbShow(bi+1)});
 let tx=null;for(const [d,f] of [[dlg,i=>show(idx+i)],[lb,i=>lbShow(bi+i)]]){d.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});d.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50)f(dx<0?1:-1)})}
 
-document.addEventListener('click',e=>{const b=e.target.closest('.lang button');if(!b||!D)return;lang=b.dataset.lang;try{localStorage.setItem('lyj-lang',lang)}catch(_){}paint();if(typeof reveal=='function')reveal(document.querySelector('.page.on'))});
+document.addEventListener('click',e=>{const b=e.target.closest('.lang button');if(!b||!D)return;lang=b.dataset.lang;ev('切換語言',{語言:lang});try{localStorage.setItem('lyj-lang',lang)}catch(_){}paint();if(typeof reveal=='function')reveal(document.querySelector('.page.on'))});
 async function load(){
   try{D=await (await fetch('data/content.json?v='+Date.now(),{cache:'no-store'})).json()}catch(e){document.body.insertAdjacentHTML('afterbegin','<p style="padding:20px">Loading failed. Please refresh. 內容載入失敗，請重新整理。</p>');return}
   paint();
@@ -780,6 +781,17 @@ const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEac
 function reveal(root){(root||document).querySelectorAll(RV).forEach((el,i)=>{if(el.classList.contains('rv'))return;if(!io){return}el.classList.add('rv');el.style.transitionDelay=(el.matches('.cb,.w,.rule li,.ph2,.jcard')?(i%4)*70:0)+'ms';io.observe(el)})}
 const pages=['home','works','about','exhibitions','journal','bts','contact'];
 const TITLES={works:'Works',about:'About',exhibitions:'Exhibitions',journal:'Journal',bts:'Behind the Scenes',contact:'Contact'};
+/* ---------- visitor statistics (Umami or Google Analytics, set in the admin) ---------- */
+let anaOn=false,lastPv='';
+function ana(){
+  if(anaOn||PV||!D)return;const S=D.site||{};
+  if(S.umamiId){anaOn=true;const sc=document.createElement('script');sc.defer=true;sc.src=S.umamiSrc||'https://cloud.umami.is/script.js';sc.dataset.websiteId=S.umamiId;sc.dataset.autoPageview='false';sc.onload=()=>pv(true);document.head.append(sc)}
+  else if(/^G-[A-Z0-9]+$/.test(S.gaId||'')){anaOn=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',S.gaId,{send_page_view:false});const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+S.gaId;document.head.append(sc);pv(true)}
+}
+function pv(force){if(!anaOn)return;const h=(location.hash||'#home').slice(1),url='/'+(h=='home'?'':h);if(!force&&url==lastPv)return;lastPv=url;
+  if(window.umami&&umami.track)umami.track(p=>({...p,url,title:document.title,language:lang}));
+  else if(window.gtag)gtag('event','page_view',{page_location:location.origin+location.pathname+'#'+h,page_path:url,page_title:document.title,language:lang});}
+function ev(name,data){if(PV||!anaOn)return;try{if(window.umami&&umami.track)umami.track(name,data);else if(window.gtag)gtag('event',name,data)}catch(e){}}
 function route(){
   const h=decodeURIComponent((location.hash||'#home').slice(1));let p=pages.includes(h)?h:'home';
   if(h.startsWith('journal/')){p='post';cKey='';if(D)renderPost(h.slice(8));else curPost=h.slice(8)}else{curPost=null;document.title=(TITLES[p]?TITLES[p]+' — ':'')+'Lai Yu Ju 賴昱汝｜Artist Portfolio'}
@@ -788,6 +800,7 @@ function route(){
   markNav();
   window.scrollTo(0,0);
   reveal(document.getElementById(p));
+  ana();pv();
 }
 addEventListener('hashchange',route);
 if(PV){

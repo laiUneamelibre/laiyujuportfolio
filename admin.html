@@ -114,6 +114,7 @@ input[type=color]{width:72px;height:46px;padding:2px;border:1.5px solid var(--in
 <header>
   <div class="bar"><span class="disp">LAI YU JU<b>.</b> 後台</span><span class="row"><button class="pvbtn" id="pvT" hidden>預覽</button><a class="mono" href="./" target="_blank" rel="noopener">看網站 ↗</a></span></div>
   <nav class="tabs" id="tabs" hidden>
+    <button class="tab" data-t="stats">數據</button>
     <button class="tab on" data-t="works">作品</button>
     <button class="tab" data-t="journal">日誌</button>
     <button class="tab" data-t="bts">幕後花絮</button>
@@ -306,6 +307,22 @@ function draw(err){
   const m=$('main');
   if(tab=='settings')return drawSettings(m,err);
   pushPreview();
+  if(tab=='stats'){
+    const S=D.site;m.onclick=null;m.oninput=m.onchange=null;
+    const sh=String(S.umamiShare||'').trim();
+    m.innerHTML=`<h2>Stats<small>網站數據</small></h2>`+(sh&&/^https:\/\//.test(sh)?`<p class="hint">在圖表上方可以切換今天、本週、本月、今年等時間範圍。數據約 1 分鐘更新一次。</p>
+      <div class="row" style="margin-bottom:10px"><a class="btn sm" href="${esc(sh)}" target="_blank" rel="noopener">在新視窗開啟 ↗</a>${S.umamiId?'':'<span class="hint" style="margin:0">注意：還沒填 Website ID，網站目前不會記錄。</span>'}</div>
+      <iframe src="${esc(sh)}" title="網站數據" style="width:100%;height:calc(100dvh - 260px);min-height:560px;border:1.5px solid var(--ink);background:#fff" loading="lazy"></iframe>
+      <div class="card" style="margin-top:14px"><b>看得到的數據</b><ul class="steps" style="margin-bottom:0"><li>訪客數、瀏覽次數、造訪次數、跳出率、平均停留時間（可看每日、每週、每月、每年）</li><li>最常被看的頁面：作品、關於、日誌每一篇（例如 /journal/…）</li><li>訪客從哪裡來：Google、Instagram、直接輸入網址等</li><li>國家、城市、語言、手機或電腦、瀏覽器</li><li>互動事件：作品點開（哪一件）、切換語言、作品分類、花絮照片點開、複製 Email、分享日誌</li></ul></div>`
+    :`<div class="card"><p style="margin-top:0"><b>開啟網站數據，約 5 分鐘：</b></p><ol class="steps">
+      <li>打開 <a href="https://cloud.umami.is/signup" target="_blank" rel="noopener">Umami 註冊頁</a>，註冊免費帳號（Hobby 方案，每月 10 萬次以內免費）。</li>
+      <li>進去後按 <b>Add website</b>：Name 填 Lai Yu Ju，Domain 填 <span class="mono">laiuneamelibre.github.io</span>，按 Save。</li>
+      <li>點這個網站的 <b>Edit</b>，複製 <b>Website ID</b>，貼到「基本資料 → 網站數據 Umami Website ID」。</li>
+      <li>同一頁打開 <b>Share URL</b>（Enable share URL），複製出現的網址，貼到「基本資料 → 網站數據 Umami 分享網址」。</li>
+      <li>按「發布到網站」。之後這一頁就會直接顯示圖表。</li></ol>
+      <p class="hint" style="margin:0">Umami 不使用 Cookie，不用另外放隱私同意彈窗。</p></div>`);
+    return;
+  }
   if(tab=='layout'){m.innerHTML='';m.onclick=null;m.oninput=m.onchange=null;for(const k of ['blocks','nav']){const box=document.createElement('section');m.append(box);drawList(box,k)}return}
   if(tab=='look'){
     drawForm(m,'外觀','Look',D.theme,[['accent','主色（紅色的地方）','color'],['paper','底色（紙張色）','color'],['ink','文字與黑色區塊','color'],['blush','首頁粉色色塊','color'],['heroWords','首頁三個浮動英文字','text','用逗號分開，例：painting, video, object'],['marquee','首頁跑馬燈文字','textarea','用逗號分開，會自動加上 ✕'],['showJournal','顯示「日誌」區塊','check'],['showBts','顯示「幕後花絮」區塊','check']]);
@@ -315,7 +332,7 @@ function draw(err){
     pc.onclick=e=>{const b=e.target.closest('.preset');if(!b)return;const x=PRESETS[+b.dataset.p];Object.assign(D.theme,{accent:x.accent,paper:x.paper,ink:x.ink,blush:x.blush});touch();draw()};
     return;
   }
-  if(tab=='site')return drawForm(m,'基本資料','Site',D.site,[['email','聯絡 Email','email'],['cusdisAppId','日誌留言 Cusdis App ID','text','在 cusdis.com 建立網站後複製 App ID 貼在這裡；留空＝留言區顯示「即將開放」'],['statement','首頁英文簡介','textarea'],['years','作品年份範圍','text','例：2022 — 2026'],['city','所在城市','text'],['contactNote','聯絡頁說明文字','text']]);
+  if(tab=='site')return drawForm(m,'基本資料','Site',D.site,[['email','聯絡 Email','email'],['umamiId','網站數據 Umami Website ID','text','在 Umami 新增網站後複製 Website ID 貼在這裡，網站就會開始記錄'],['umamiShare','網站數據 Umami 分享網址','text','在 Umami 開啟 Share URL 後貼上，後台「數據」頁就能直接看圖表'],['googleVerify','Google Search Console 驗證碼','text','在 Search Console 選「HTML 標記」後，把整行 <meta …> 貼在這裡；發布約 3 分鐘後再回去按「驗證」'],['bingVerify','Bing 網站管理員驗證碼（選填）','text','同上，貼 Bing 給的 <meta …>'],['cusdisAppId','日誌留言 Cusdis App ID','text','在 cusdis.com 建立網站後複製 App ID 貼在這裡；留空＝留言區顯示「即將開放」'],['statement','首頁英文簡介','textarea'],['years','作品年份範圍','text','例：2022 — 2026'],['city','所在城市','text'],['contactNote','聯絡頁說明文字','text']]);
   if(tab=='about'){
     drawForm(m,'關於','About',D.about,[['intro','開頭一句（粗體）','text'],['bio','自我介紹','textarea','空一行可以分段']]);
     const box=document.createElement('section');m.append(box);drawList(box,'education');return;
@@ -434,7 +451,7 @@ function drawSettings(m,err){
 }
 /* ---------- live preview ---------- */
 const pvD=$('pvD'),pv=$('pv');let pvReady=false,pvOverride=null,pvTimer=0,pvLast='',pvLoaded=false,pvFocusLast='';
-const HASH={blocks:'#home',nav:'#home',layout:'#home',works:'#works',journal:'#journal',bts:'#bts',exhibitions:'#exhibitions',awards:'#exhibitions',about:'#about',site:'#home',look:'#home',categories:'#works',settings:'#home'};
+const HASH={stats:'#home',blocks:'#home',nav:'#home',layout:'#home',works:'#works',journal:'#journal',bts:'#bts',exhibitions:'#exhibitions',awards:'#exhibitions',about:'#about',site:'#home',look:'#home',categories:'#works',settings:'#home'};
 function pvHash(){if(pvOverride){const {k,o}=pvOverride;if(k=='journal')return '#journal/'+o.id;return HASH[k]||'#home'}return HASH[tab]||'#home'}
 function pushPreview(){
   if(!pvD.open||!pvReady||!D)return;clearTimeout(pvTimer);

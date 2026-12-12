@@ -51,6 +51,9 @@ const put = (name, body) => {
 };
 put("ld", ld);
 put("static", st);
+const vg = String(S.googleVerify || "").match(/content="([^"]+)"/)?.[1] || String(S.googleVerify || "").trim();
+const vb = String(S.bingVerify || "").match(/content="([^"]+)"/)?.[1] || String(S.bingVerify || "").trim();
+put("verify", (vg ? `<meta name="google-site-verification" content="${esc(vg)}">` : "") + (vb ? `<meta name="msvalidate.01" content="${esc(vb)}">` : ""));
 fs.writeFileSync("index.html", html);
 
 const today = new Date().toISOString().slice(0, 10);
