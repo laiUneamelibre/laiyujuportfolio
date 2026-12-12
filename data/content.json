@@ -1,0 +1,257 @@
+{
+  "site": {
+    "name": "LAI YU JU",
+    "nameZh": "賴昱汝",
+    "email": "newznewz0124@gmail.com",
+    "city": "Taipei",
+    "years": "2022 — 2026",
+    "statement": "Born 2004, New Taipei City. A practice rooted in non-representational painting, extending into experimental video and welded objects — looking at form, language, history and the structures that shape how we see.",
+    "contactNote": "展覽邀約、合作或作品詢問，歡迎來信。"
+  },
+  "about": {
+    "intro": "賴昱汝 LAI YU JU，2004 年生於新北市。",
+    "bio": "創作以非具象繪畫為基礎，延伸至實驗影像，探索形式與語言的邊界。關注哲學、歷史與社會議題，致力於透過視覺語彙回應時代與結構壓力，並在個體與集體之間尋找批判性的觀看立場。",
+    "education": [
+      {
+        "years": "2026–",
+        "school": "國立臺北藝術大學 新媒體藝術學系碩士班",
+        "note": "創新科技組"
+      },
+      {
+        "years": "2022–2026",
+        "school": "元智大學 藝術與設計學系",
+        "note": "藝術組"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "id": "mixed",
+      "name": "綜合媒材"
+    },
+    {
+      "id": "new",
+      "name": "新媒體裝置"
+    },
+    {
+      "id": "video",
+      "name": "錄像藝術"
+    },
+    {
+      "id": "paint",
+      "name": "繪畫"
+    }
+  ],
+  "works": [
+    {
+      "title": "《印 IMPRINT》",
+      "year": 2026,
+      "category": "video",
+      "medium": "單頻道彩色錄像，有聲｜1′00″",
+      "image": "img/imprint.jpg",
+      "description": "以台灣白色恐怖歷史為起點。以塑料模具反覆按壓沙地，複製出成列的長方形印痕，呈現身體如何在看似自由的行動中，一步步參與建構自身的禁錮。",
+      "award": "",
+      "featured": true,
+      "hidden": false
+    },
+    {
+      "title": "如果時間會生鏽：RADIATOR_拆解重構三部曲",
+      "year": 2025,
+      "category": "mixed",
+      "medium": "鋁、錫",
+      "image": "img/radiator.jpg",
+      "description": "以常見的鋁製汽車水箱為媒材，透過「拆解」與「焊接重構」，將工業的標準化與手工的即興性並置，把冷硬的工業碎片轉化為有機、具情感表現力的雕塑語彙。",
+      "award": "",
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "title": "《Glimmers of The Cracks》運動軌跡",
+      "year": 2025,
+      "category": "video",
+      "medium": "影像｜1 分 27 秒",
+      "image": "img/glimmers.jpg",
+      "description": "把網球帶到城市街角、廢棄工廠、自然風景等非球場場景，探索身體、空間與日常的關係，反思人們對地點既有的功能認知與界限。",
+      "award": "2025 MUSE Creative Awards 銀獎",
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "title": "《空間的服從》",
+      "year": 2025,
+      "category": "paint",
+      "medium": "壓克力、畫布｜116.5 × 91 cm",
+      "image": "img/obey.jpg",
+      "description": "探討戰爭與權力如何重構與命名空間。拼貼 40 張美軍於二戰與冷戰時期繪製的台灣空拍地圖，線條與戰鬥機交錯。",
+      "award": "",
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "title": "RADIATOR_重構之間",
+      "year": 2025,
+      "category": "new",
+      "medium": "光雕、影像｜46 秒",
+      "image": "img/between.jpg",
+      "description": "水箱象徵與家庭直覺的連結，汽車代表理性的解構與整合。以數位媒體結合實體物件，重現童年記憶與家族歷史，尋求直覺與理性的共存之道。",
+      "award": "",
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "title": "I 號——線性的抵抗",
+      "year": 2025,
+      "category": "mixed",
+      "medium": "鋁、錫｜70 × 40 cm",
+      "image": "img/r1.jpg",
+      "description": "剝離水箱內部細密、線性的散熱鰭片，以焊接重新組成充滿張力與傾斜的形態。",
+      "award": "",
+      "featured": true,
+      "hidden": false
+    },
+    {
+      "title": "II 號——內核的綻放",
+      "year": 2025,
+      "category": "mixed",
+      "medium": "鋁、錫｜70 × 40 cm",
+      "image": "img/r2.jpg",
+      "description": "將核心散熱網格疊加或放射狀展開，創造從封閉狀態向外爆發的視覺效果。",
+      "award": "",
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "title": "III 號——片段的場域",
+      "year": 2025,
+      "category": "mixed",
+      "medium": "鋁、錫｜70 × 40 cm",
+      "image": "img/r3.jpg",
+      "description": "利用殘餘外框、邊角料與切割管件，進行不規則但有意識的堆疊與並置。",
+      "award": "",
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "title": "《未竟之聲》",
+      "year": 2025,
+      "category": "video",
+      "medium": "影像｜1 分 15 秒",
+      "image": "img/unfinished.jpg",
+      "description": "以台北中山區「條通」為對象，交織重構的對話旁白、街區錄像與抽象線條，構築一座殖民記憶的聲影場域。",
+      "award": "",
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "title": "《席地而坐》",
+      "year": 2025,
+      "category": "video",
+      "medium": "影像｜1 分鐘",
+      "image": "img/sitting.jpg",
+      "description": "將泡茶與品茗的日常儀式壓縮進電梯，探討速度與儀式、移動與停駐之間的矛盾。",
+      "award": "",
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "title": "《兩面性》",
+      "year": 2024,
+      "category": "paint",
+      "medium": "棉布、墨汁｜540 × 90 cm、60 × 40 cm",
+      "image": "img/duality.jpg",
+      "description": "探索顏料不規則性中可控與不可控的雙重性，體現有意識與無意識的角色特質。",
+      "award": "",
+      "featured": true,
+      "hidden": false
+    },
+    {
+      "title": "《尋找方法》",
+      "year": 2024,
+      "category": "paint",
+      "medium": "壓克力、畫布｜72.5 × 60.5 cm",
+      "image": "img/method.jpg",
+      "description": "以非具象語言把「尋找方法」的內在行動轉化為線條、色彩與肌理的動態關係。",
+      "award": "",
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "title": "《illusion》",
+      "year": 2023,
+      "category": "paint",
+      "medium": "壓克力、石膏｜53 × 45.5 cm",
+      "image": "img/illusion.jpg",
+      "description": "以壓克力的流動、畫布肌理與石膏堆疊，編織既熟悉又陌生的幻象場域。",
+      "award": "",
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "title": "《U•260B 降交點》",
+      "year": 2023,
+      "category": "paint",
+      "medium": "壓克力、石膏｜53 × 45.5 cm",
+      "image": "img/node.jpg",
+      "description": "借用天文符號「降交點」，探討生命軌跡穿越既定模式的臨界瞬間。",
+      "award": "",
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "title": "《漫無目的》",
+      "year": 2022,
+      "category": "paint",
+      "medium": "壓克力、複合媒材｜116.5 × 80 cm",
+      "image": "img/aimless.jpg",
+      "description": "將親手完成的考試卷納入畫面，反思升學壓力、單一價值觀與教育制度。",
+      "award": "",
+      "featured": false,
+      "hidden": false
+    }
+  ],
+  "exhibitions": [
+    {
+      "year": "2026",
+      "title": "有效證明",
+      "place": "中原文創園區，桃園"
+    },
+    {
+      "year": "2026",
+      "title": "藝術新聲",
+      "place": "臺中市大墩文化中心，臺中"
+    },
+    {
+      "year": "2025",
+      "title": "人類訓練中心",
+      "place": "新樂園藝術空間，桃園｜參展藝術家／協同策展人"
+    },
+    {
+      "year": "2025",
+      "title": "躲家貓 Do-Ja-Cat",
+      "place": "天空競技場，臺北"
+    },
+    {
+      "year": "2025",
+      "title": "第30屆臺大藝術季：潮汐",
+      "place": "國立臺灣大學，臺北"
+    },
+    {
+      "year": "2025",
+      "title": "秘密武器",
+      "place": "國立臺灣藝術大學，新北"
+    },
+    {
+      "year": "2025",
+      "title": "繪畫大OK",
+      "place": "國立臺灣藝術大學，新北"
+    }
+  ],
+  "awards": [
+    {
+      "year": "2025",
+      "title": "MUSE Silver",
+      "detail": "MUSE Creative Awards 銀獎",
+      "work": "《Glimmers of The Cracks》"
+    }
+  ]
+}
