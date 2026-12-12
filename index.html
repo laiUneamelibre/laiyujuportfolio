@@ -647,6 +647,10 @@ function renderPost(id){
 }
 /* comments: Cusdis (no sign-in, moderated) or giscus (GitHub), set in the admin */
 let cKey='';
+const CLOC={
+ zh:{powered_by:'留言由 Cusdis 提供',post_comment:'送出留言',loading:'載入中',email:'Email（選填，不會公開）',nickname:'暱稱',reply_placeholder:'寫下你的想法…',reply_btn:'回覆',sending:'送出中…',mod_badge:'作者',content_is_required:'請輸入留言內容',nickname_is_required:'請輸入暱稱',comment_has_been_sent:'留言已送出，經作者審核後就會顯示，謝謝你！'},
+ fr:{powered_by:'Commentaires par Cusdis',post_comment:'Envoyer',loading:'Chargement',email:'E-mail (facultatif, non publié)',nickname:'Nom ou pseudo',reply_placeholder:'Votre message…',reply_btn:'Répondre',sending:'Envoi…',mod_badge:'Artiste',content_is_required:'Le message est vide.',nickname_is_required:'Indiquez un nom.',comment_has_been_sent:'Merci ! Votre commentaire s’affichera après validation.'},
+ en:{powered_by:'Comments powered by Cusdis',post_comment:'Post comment',loading:'Loading',email:'Email (optional, not shown)',nickname:'Name',reply_placeholder:'Your thoughts…',reply_btn:'Reply',sending:'Sending…',mod_badge:'Artist',content_is_required:'Please write a comment.',nickname_is_required:'Please add your name.',comment_has_been_sent:'Thank you! Your comment will appear once approved.'}};
 function comments(p){
   const S=D.site||{},box=$('cbox'),note=$('cnote');
   if(p.comments===false){box.innerHTML='';cKey='';note.textContent=t('cmtOff');return}
@@ -658,7 +662,7 @@ function comments(p){
     Object.assign(el.dataset,{host:'https://cusdis.com',appId:S.cusdisAppId,pageId:p.id,pageUrl:url,pageTitle:p.title,theme:'auto'});
     box.append(el);window.CUSDIS_PREVENT_INITIAL_RENDER=true;
     const go=()=>window.CUSDIS&&window.CUSDIS.renderTo&&window.CUSDIS.renderTo(el);
-    const loc=()=>{const L2={zh:'zh-tw',fr:'fr',en:'en'}[lang];const sc=document.createElement('script');sc.src=`https://cusdis.com/js/widget/lang/${L2}.js`;sc.onload=sc.onerror=go;document.head.append(sc)};
+    const loc=()=>{window.CUSDIS_LOCALE=CLOC[lang]||undefined;go()};
     if(window.CUSDIS&&window.CUSDIS.renderTo)loc();else{const sc=document.createElement('script');sc.src='https://cusdis.com/js/cusdis.es.js';sc.async=true;sc.onload=loc;document.head.append(sc)}
   }else if(S.giscusRepoId&&S.giscusCategoryId){
     note.textContent=t('cmtHintG');
