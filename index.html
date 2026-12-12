@@ -276,6 +276,62 @@ main{flex:1 0 auto}
  .contact{padding:36px 0 56px}
 }
 @media(max-width:380px){.bignav a{font-size:22px}}
+
+/* ---- language switch ---- */
+.lang{display:inline-flex;border:1.5px solid currentColor;border-radius:999px;overflow:hidden;font:700 12px/1 "Space Mono",monospace;vertical-align:middle}
+.lang button{background:none;border:0;min-width:40px;min-height:34px;padding:0 8px;letter-spacing:.04em}
+.lang button+button{border-left:1.5px solid currentColor}
+.lang button.on{background:var(--ink);color:var(--paper)}
+.pright .lang{color:var(--blk);margin-bottom:8px}
+.pright .lang button.on{background:var(--red);color:#fff}
+.pright{display:flex;flex-direction:column;align-items:flex-end}
+.menu .lang{color:#fff;margin-top:14px;align-self:flex-start}
+.menu .lang button.on{background:#fff;color:var(--red)}
+header .wrap{gap:14px}
+header .lang{margin-left:auto}
+@media(min-width:821px){header .lang{margin-left:8px;order:3}}
+
+/* ---- full-width desktop ---- */
+.wrap{max-width:none;padding:0 clamp(18px,4vw,72px)}
+.poster{max-width:none;margin:0;border-radius:0;box-shadow:none}
+@media(min-width:900px){.poster{margin:0;border-radius:0;box-shadow:none}}
+@media(min-width:761px){
+ .pbar{padding:20px clamp(22px,4vw,72px) 14px}
+ .hero2{height:calc(100vh - 250px);min-height:440px;max-height:900px}
+ .crisp{left:clamp(22px,4vw,72px);font-size:clamp(120px,15vw,300px)}
+ .haze2{font-size:clamp(220px,31vw,720px)}
+ .lbl{font-size:clamp(20px,2.2vw,44px)}.l3{font-size:clamp(48px,7vw,140px);right:clamp(22px,4vw,72px)}
+ .big2{right:clamp(22px,4vw,72px)}
+ .bignav{padding:14px clamp(22px,4vw,72px)}
+ .bignav a{font-size:clamp(26px,3.2vw,60px)}
+ .band{margin:18px clamp(22px,4vw,72px)}
+ .lower{padding:12px clamp(22px,4vw,72px) 40px}
+ .vword{font-size:clamp(120px,14vw,280px)}
+ .stmt{font-size:clamp(13px,1vw,16px)}
+ .pfoot{padding:26px clamp(22px,4vw,72px);border-radius:0}
+ .grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:40px 28px}
+ .w h3{font-size:clamp(18px,1.3vw,22px)}
+ .head h2{font-size:clamp(72px,10vw,200px)}
+ .about p{max-width:46em}
+ .contact h2{font-size:clamp(80px,13vw,260px)}
+}
+@media(min-width:1500px){.w{grid-column:span 3}.w.big{grid-column:span 6}}
+
+/* ---- mobile version: bottom tab bar ---- */
+.tabbar{display:none}
+@media(max-width:760px){
+ .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--blk);color:var(--cream);padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-top:2px solid var(--red)}
+ .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:50px;text-decoration:none;font:400 15px/1 Anton,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#a59d95}
+ .tabbar a small{font:400 10px/1 "Space Mono",monospace;letter-spacing:0;text-transform:none}
+ .tabbar a.on{color:#fff}.tabbar a.on::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);margin-bottom:2px}
+ body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+ header .wrap{height:56px}
+ header .lang button{min-width:34px;min-height:30px;padding:0 6px}
+ .pright .lang button{min-width:34px;min-height:30px}
+ .pmedia{display:none}
+ .next{margin-bottom:12px}
+ dialog{max-height:calc(100dvh - 0px)}
+}
 </style>
 </head>
 <body>
@@ -283,18 +339,20 @@ main{flex:1 0 auto}
 <header><div class="wrap">
   <a class="logo" href="#home">LAI YU JU<b>.</b></a>
   <nav class="top" id="topnav"><a href="#works">Works</a><a href="#about">About</a><a href="#exhibitions">Exhibitions</a><a href="#contact">Contact</a></nav>
+  <div class="lang" role="group" aria-label="Language"><button data-lang="zh">中</button><button data-lang="en">EN</button><button data-lang="fr">FR</button></div>
   <button class="mbtn" id="open" aria-expanded="false" aria-controls="menu">MENU <i></i></button>
 </div></header>
 
-<div class="menu" id="menu" role="dialog" aria-label="選單">
+<div class="menu" id="menu" role="dialog" aria-label="Menu">
   <div class="row"><a class="logo" href="#home" style="color:#fff">LAI YU JU.</a><button class="mbtn" id="shut">CLOSE ✕</button></div>
   <ol id="mlist">
-    <li><a href="#home"><span class="disp">Home</span><span class="mono">首頁</span></a></li>
-    <li><a href="#works"><span class="disp">Works</span><span class="mono">作品</span></a></li>
-    <li><a href="#about"><span class="disp">About</span><span class="mono">關於</span></a></li>
-    <li><a href="#exhibitions"><span class="disp">Exhibitions</span><span class="mono">展覽與獎項</span></a></li>
-    <li><a href="#contact"><span class="disp">Contact</span><span class="mono">聯絡</span></a></li>
+    <li><a href="#home"><span class="disp">Home</span><span class="mono" data-l="m_home"></span></a></li>
+    <li><a href="#works"><span class="disp">Works</span><span class="mono" data-l="m_works"></span></a></li>
+    <li><a href="#about"><span class="disp">About</span><span class="mono" data-l="m_about"></span></a></li>
+    <li><a href="#exhibitions"><span class="disp">Exhibitions</span><span class="mono" data-l="m_exhibitions"></span></a></li>
+    <li><a href="#contact"><span class="disp">Contact</span><span class="mono" data-l="m_contact"></span></a></li>
   </ol>
+  <div class="lang" role="group" aria-label="Language"><button data-lang="zh">中</button><button data-lang="en">EN</button><button data-lang="fr">FR</button></div>
   <div class="mono" data-f="email"></div>
 </div>
 
@@ -304,7 +362,7 @@ main{flex:1 0 auto}
   <div class="pbar mono">
     <span>Lai Yu Ju<br>Artist, Taipei</span>
     <span class="pmid">Portfolio<br>2022 — 2026</span>
-    <span class="pright">Painting<br>Video · Object</span>
+    <span class="pright"><div class="lang" role="group" aria-label="Language"><button data-lang="zh">中</button><button data-lang="en">EN</button><button data-lang="fr">FR</button></div><span class="pmedia">Painting<br>Video · Object</span></span>
   </div>
 
   <div class="hero2">
@@ -315,7 +373,7 @@ main{flex:1 0 auto}
     <svg class="ast draw" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path pathLength="1" d="M8 30c12-10 26-16 40-12M12 14c14 8 30 20 44 36M40 6c-4 16-2 34 6 48M6 46c18-8 40-22 66-28M20 8c10 18 32 34 52 36M14 34c18 4 38 2 56-10"/></svg>
   </div>
 
-  <nav class="bignav" aria-label="主選單">
+  <nav class="bignav" aria-label="Main">
     <a href="#works" class="circ">works<svg class="draw" viewBox="0 0 200 70" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path pathLength="1" d="M14 40c6-22 70-32 130-26 40 4 56 18 40 30-26 20-120 22-160 6-18-8-10-22 14-28"/></svg></a>
     <a href="#about">about</a><a href="#exhibitions">exhibitions</a><a href="#contact">contact</a>
   </nav>
@@ -353,8 +411,8 @@ main{flex:1 0 auto}
 
 <section class="page" id="works"><div class="wrap">
   <div class="ph mono"><a href="#home">Home</a> / Works</div>
-  <div class="head"><h2 class="disp" data-t="Works">Works<small>作品</small></h2><span class="mono" id="count"></span></div>
-  <div class="chips" id="chips" role="tablist" aria-label="作品分類"></div>
+  <div class="head"><h2 class="disp" data-t="Works">Works<small data-l="s_works"></small></h2><span class="mono" id="count"></span></div>
+  <div class="chips" id="chips" role="tablist" aria-label="Categories"></div>
   <div class="grid" id="grid"></div>
   <a class="next" href="#about"><span class="mono">Next page</span><span class="disp">About <span class="arr">→</span></span></a>
 </div></section>
@@ -370,12 +428,12 @@ main{flex:1 0 auto}
 
 <section class="page" id="exhibitions"><div class="wrap">
   <div class="ph mono"><a href="#home">Home</a> / Exhibitions</div>
-  <div class="head"><h2 class="disp" data-t="Exhibitions">Exhibitions<small>展覽</small></h2></div>
+  <div class="head"><h2 class="disp" data-t="Exhibitions">Exhibitions<small data-l="s_exh"></small></h2></div>
   <div class="two">
     <ul class="rows" id="exh"></ul>
     <div>
       <div id="awardBox"></div>
-      <button class="btn" style="margin-top:14px" id="seeAward">看得獎作品 →</button>
+      <button class="btn" style="margin-top:14px" id="seeAward" data-l="seeAward"></button>
     </div>
   </div>
   <a class="next" href="#contact"><span class="mono">Next page</span><span class="disp">Contact <span class="arr">→</span></span></a>
@@ -385,15 +443,16 @@ main{flex:1 0 auto}
   <div class="ph mono"><a href="#home" style="color:#8d847c">Home</a> / Contact</div>
   <h2 class="disp">Let's <em>talk</em></h2>
   <p data-f="contactNote"></p>
-  <div class="mail"><strong data-f="email"></strong><button class="btn pri" id="copy">複製 Email</button></div>
-  <a class="btn" href="#works" style="margin-top:20px">← 回到作品</a>
+  <div class="mail"><strong data-f="email"></strong><button class="btn pri" id="copy" data-l="copy"></button></div>
+  <a class="btn" href="#works" style="margin-top:20px" data-l="back"></a>
 </div></section>
 </main>
+<nav class="tabbar" aria-label="Pages"><a href="#home">Home<small data-l="m_home"></small></a><a href="#works">Works<small data-l="s_works2"></small></a><a href="#about">About<small data-l="m_about"></small></a><a href="#exhibitions">Shows<small data-l="s_exh2"></small></a><a href="#contact">Mail<small data-l="m_contact"></small></a></nav>
 <footer class="mono">© 2026 LAI YU JU</footer>
 
-<dialog id="dlg" aria-label="作品詳情">
+<dialog id="dlg" aria-label="Work">
   <div class="vw"><img id="vImg" alt=""><div class="txt"><div class="mono" id="vCat"></div><h3 id="vT"></h3><div class="m mono" id="vM"></div><div id="vA" style="color:var(--red);font-weight:700"></div><p id="vD"></p></div></div>
-  <div class="vnav"><button id="prev">← 上一件</button><button class="x" id="close">關閉</button><button id="next">下一件 →</button></div>
+  <div class="vnav"><button id="prev" data-l="prev"></button><button class="x" id="close" data-l="close"></button><button id="next" data-l="next"></button></div>
 </dialog>
 
 <script>
@@ -401,22 +460,34 @@ main{flex:1 0 auto}
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let D=null,W=[],cats=[];
+const UI={
+ zh:{s_works2:'作品',s_exh2:'展覽',m_home:'首頁',m_works:'作品',m_about:'關於',m_exhibitions:'展覽與獎項',m_contact:'聯絡',s_works:'作品',s_exh:'展覽',all:'全部',count:'{n} 件作品｜點作品看大圖與說明',view:'看作品 →',seeAward:'看得獎作品 →',copy:'複製 Email',copied:'已複製 ✓',copyFail:'請長按 Email 複製',back:'← 回到作品',prev:'← 上一件',close:'關閉',next:'下一件 →',shows:'{n} shows',awardLbl:'Award'},
+ en:{s_works2:'Works',s_exh2:'Shows',m_home:'Index',m_works:'Selected works',m_about:'Profile',m_exhibitions:'Shows & awards',m_contact:'Get in touch',s_works:'',s_exh:'',all:'All',count:'{n} works | tap a work to view',view:'View work →',seeAward:'See the awarded work →',copy:'Copy email',copied:'Copied ✓',copyFail:'Press and hold to copy',back:'← Back to works',prev:'← Previous',close:'Close',next:'Next →',shows:'{n} shows',awardLbl:'Award'},
+ fr:{s_works2:'Œuvres',s_exh2:'Expos',m_home:'Accueil',m_works:'Œuvres',m_about:'À propos',m_exhibitions:'Expositions et prix',m_contact:'Contact',s_works:'Œuvres',s_exh:'Expositions',all:'Tout',count:'{n} œuvres | touchez une œuvre pour la voir',view:"Voir l'œuvre →",seeAward:"Voir l'œuvre primée →",copy:"Copier l'e-mail",copied:'Copié ✓',copyFail:'Appuyez longuement pour copier',back:'← Retour aux œuvres',prev:'← Précédente',close:'Fermer',next:'Suivante →',shows:'{n} expos',awardLbl:'Prix'}
+};
+const LANGS=['zh','en','fr'];
+let lang=(()=>{const q=new URLSearchParams(location.search).get('lang');if(LANGS.includes(q))return q;
+  try{const s=localStorage.getItem('lyj-lang');if(LANGS.includes(s))return s}catch(e){}
+  const n=(navigator.language||'').toLowerCase();return n.startsWith('zh')?'zh':n.startsWith('fr')?'fr':'en'})();
+const t=k=>(UI[lang]&&UI[lang][k]!=null?UI[lang][k]:UI.zh[k]);
+const L=(o,k)=>(lang!='zh'&&o&&o[k+'_'+lang])||(o&&o[k])||'';
+const ttl=s=>lang=='zh'?s:String(s).replace(/^《(.*)》$/,'$1');
 const name=k=>(cats.find(c=>c[0]==k)||[0,''])[1];
 let cur='all',list=[],idx=0;
 const chips=$('chips'),grid=$('grid');
 function render(){
   chips.innerHTML=cats.filter(([k])=>k=='all'||W.some(w=>w.category==k)).map(([k,n])=>{const c=k=='all'?W.length:W.filter(w=>w.category==k).length;return `<button class="chip ${k==cur?'on':''}" role="tab" aria-selected="${k==cur}" data-k="${esc(k)}">${esc(n)}<i>${c}</i></button>`}).join('');
   list=W.filter(w=>cur=='all'||w.category==cur);
-  $('count').textContent=`${list.length} 件作品｜點作品看大圖與說明`;
-  grid.innerHTML=list.map((w,i)=>`<button class="w ${w.featured&&cur=='all'?'big':''}" data-i="${i}"><figure><img src="${esc(w.image)}" alt="${esc(w.title)}" loading="lazy"><span class="yr mono">${esc(w.year)}</span></figure><h3>${esc(w.title)}</h3><div class="m mono">${esc(name(w.category))}｜${esc(w.medium)}</div>${w.award?`<div class="mono" style="color:var(--red)">${esc(w.award)}</div>`:''}<span class="go">看作品 →</span></button>`).join('');
+  $('count').textContent=t('count').replace('{n}',list.length);
+  grid.innerHTML=list.map((w,i)=>`<button class="w ${w.featured&&cur=='all'?'big':''}" data-i="${i}"><figure><img src="${esc(w.image)}" alt="${esc(ttl(L(w,'title')))}" loading="lazy"><span class="yr mono">${esc(w.year)}</span></figure><h3>${esc(ttl(L(w,'title')))}</h3><div class="m mono">${esc(name(w.category))}｜${esc(L(w,'medium'))}</div>${w.award?`<div class="mono" style="color:var(--red)">${esc(L(w,'award'))}</div>`:''}<span class="go">${esc(t('view'))}</span></button>`).join('');
 }
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){cur=b.dataset.k;render();if(typeof reveal=='function')reveal(grid)}});
 const dlg=$('dlg');
 function show(i){if(!list.length)return;idx=(i+list.length)%list.length;const w=list[idx];
-  const im=$('vImg');im.src=w.image;im.alt=w.title;
+  const im=$('vImg');im.src=w.image;im.alt=ttl(L(w,'title'));
   $('vCat').textContent=`${name(w.category)} · ${w.year} · ${idx+1}/${list.length}`;
-  $('vT').textContent=w.title;$('vM').textContent=w.medium;
-  $('vA').textContent=w.award||'';$('vD').textContent=w.description||'';}
+  $('vT').textContent=ttl(L(w,'title'));$('vM').textContent=L(w,'medium');
+  $('vA').textContent=w.award?L(w,'award'):'';$('vD').textContent=L(w,'description');}
 grid.addEventListener('click',e=>{const b=e.target.closest('.w');if(b){show(+b.dataset.i);dlg.showModal()}});
 $('prev').onclick=()=>show(idx-1);
 $('next').onclick=()=>show(idx+1);
@@ -425,24 +496,31 @@ dlg.addEventListener('click',e=>{if(e.target==dlg)dlg.close()});
 dlg.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')show(idx-1);if(e.key=='ArrowRight')show(idx+1)});
 $('seeAward').onclick=()=>{const k=W.findIndex(w=>w.award);if(k<0)return;location.hash='#works';cur='all';render();show(list.findIndex(w=>w.award));dlg.showModal()};
 const cp=$('copy');
-cp.onclick=async()=>{try{await navigator.clipboard.writeText(D.site.email);cp.textContent='已複製 ✓'}catch(e){cp.textContent='請長按 Email 複製'}setTimeout(()=>cp.textContent='複製 Email',2200)};
-async function load(){
-  try{D=await (await fetch('data/content.json?v='+Date.now(),{cache:'no-store'})).json()}catch(e){document.body.insertAdjacentHTML('afterbegin','<p style="padding:20px">內容載入失敗，請重新整理。</p>');return}
+cp.onclick=async()=>{try{await navigator.clipboard.writeText(D.site.email);cp.textContent=t('copied')}catch(e){cp.textContent=t('copyFail')}setTimeout(()=>cp.textContent=t('copy'),2200)};
+function paint(){
+  document.documentElement.lang=lang=='zh'?'zh-Hant':lang;
+  document.querySelectorAll('[data-l]').forEach(el=>el.textContent=t(el.dataset.l));
+  document.querySelectorAll('.lang button').forEach(b=>{b.classList.toggle('on',b.dataset.lang==lang);b.setAttribute('aria-pressed',b.dataset.lang==lang)});
   const S=D.site||{};
-  document.querySelectorAll('[data-f]').forEach(el=>el.textContent=S[el.dataset.f]||'');
+  document.querySelectorAll('[data-f]').forEach(el=>el.textContent=L(S,el.dataset.f));
   W=(D.works||[]).filter(w=>!w.hidden);
-  cats=[['all','全部'],...(D.categories||[]).map(c=>[c.id,c.name])];
+  cats=[['all',t('all')],...(D.categories||[]).map(c=>[c.id,L(c,'name')])];
   $('hc').textContent=W.length;
   $('hcat').textContent=new Set(W.map(w=>w.category)).size;
   const ex=D.exhibitions||[],aw=D.awards||[];
-  $('hshows').textContent=ex.length+' shows';
+  $('hshows').textContent=t('shows').replace('{n}',ex.length);
   $('haward').textContent=aw[0]?`${aw[0].title} ${aw[0].year}`:'';
   const A=D.about||{};
-  $('aboutBody').innerHTML=`${A.intro?`<p><b>${esc(A.intro)}</b></p>`:''}${String(A.bio||'').split(/\n+/).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')}<div class="facts">${(A.education||[]).map(e=>`<div class="fact"><span class="mono">${esc(e.years)}</span><b>${esc(e.school)}</b><span class="mono">${esc(e.note)}</span></div>`).join('')}</div>`;
-  $('exh').innerHTML=ex.map(e=>`<li><div class="y">${esc(e.year)}</div><div><b>《${esc(e.title)}》</b><span>${esc(e.place)}</span></div></li>`).join('');
-  $('awardBox').innerHTML=aw.map(a=>`<div class="award" style="margin-bottom:12px"><div class="mono">Award · ${esc(a.year)}</div><div class="disp">${esc(a.title)}</div><p style="margin:0">${esc(a.detail)}<br>${esc(a.work)}</p></div>`).join('');
+  $('aboutBody').innerHTML=`${L(A,'intro')?`<p><b>${esc(L(A,'intro'))}</b></p>`:''}${String(L(A,'bio')).split(/\n+/).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')}<div class="facts">${(A.education||[]).map(e=>`<div class="fact"><span class="mono">${esc(e.years)}</span><b>${esc(L(e,'school'))}</b><span class="mono">${esc(L(e,'note'))}</span></div>`).join('')}</div>`;
+  $('exh').innerHTML=ex.map(e=>`<li><div class="y">${esc(e.year)}</div><div><b>${lang=='zh'?'《'+esc(e.title)+'》':esc(L(e,'title'))}</b><span>${esc(L(e,'place'))}</span></div></li>`).join('');
+  $('awardBox').innerHTML=aw.map(a=>`<div class="award" style="margin-bottom:12px"><div class="mono">${esc(t('awardLbl'))} · ${esc(a.year)}</div><div class="disp">${esc(a.title)}</div><p style="margin:0">${esc(L(a,'detail'))}<br>${lang=='zh'?esc(a.work):'<i>'+esc(L(a,'work')).replace(/^《|》$/g,'')+'</i>'}</p></div>`).join('');
   $('seeAward').hidden=!W.some(w=>w.award);
   render();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.lang button');if(!b||!D)return;lang=b.dataset.lang;try{localStorage.setItem('lyj-lang',lang)}catch(_){}paint();if(typeof reveal=='function')reveal(document.querySelector('.page.on'))});
+async function load(){
+  try{D=await (await fetch('data/content.json?v='+Date.now(),{cache:'no-store'})).json()}catch(e){document.body.insertAdjacentHTML('afterbegin','<p style="padding:20px">Loading failed. Please refresh. 內容載入失敗，請重新整理。</p>');return}
+  paint();
 }
 
 const menu=document.getElementById('menu'),ob=document.getElementById('open');
@@ -459,7 +537,7 @@ const pages=['home','works','about','exhibitions','contact'];
 function route(){
   const id=(location.hash||'#home').slice(1),p=pages.includes(id)?id:'home';
   document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==p));document.body.classList.toggle('at-home',p=='home');
-  document.querySelectorAll('#topnav a,#mlist a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+p));
+  document.querySelectorAll('#topnav a,#mlist a,.tabbar a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+p));
   window.scrollTo(0,0);
   reveal(document.getElementById(p));
 }

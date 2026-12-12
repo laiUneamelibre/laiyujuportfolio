@@ -47,6 +47,10 @@ h2 small{font:900 14px "Noto Sans TC";margin-left:8px;letter-spacing:.06em}
 .ctl button.del{border-color:var(--red);color:var(--red)}
 label.f{display:block;margin:0 0 14px}
 label.f>span{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+fieldset.tr{border:1.5px solid var(--ink);padding:10px 12px 0;margin:0 0 16px;background:var(--card)}
+fieldset.tr legend{font-weight:900;font-size:14px;padding:0 6px}
+fieldset.tr label.f>span{font-weight:400;font-size:12px;color:var(--mute);font-family:'Space Mono',monospace}
+fieldset.tr textarea{min-height:96px}
 label.f>em{display:block;font-style:normal;color:var(--mute);font-size:12px;margin-top:3px}
 input[type=text],input[type=email],input[type=password],input[type=number],select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--ink);background:#fff;border-radius:0}
 textarea{min-height:120px;resize:vertical}
@@ -173,7 +177,7 @@ const imgSrc=p=>pending.get(p)?.url||(p?`./${p}`:'');
 /* ---------- schemas ---------- */
 const catOpts=()=>D.categories.map(c=>[c.id,c.name]);
 const S={
-  works:{label:'作品',en:'Works',hint:'排在最上面的作品會最先出現。「隱藏」可以暫時不在網站上顯示。',
+  works:{label:'作品',en:'Works',hint:'排在最上面的作品會最先出現。「隱藏」可以暫時不在網站上顯示。英文、法文欄位空白時，網站會改顯示中文。',
     blank:()=>({title:'',year:new Date().getFullYear(),category:(D.categories[0]||{}).id||'',medium:'',image:'',description:'',award:'',featured:false,hidden:false}),
     fields:[['image','作品圖片','image'],['title','作品名稱','text','例：《印 IMPRINT》'],['year','年份','number'],['category','分類','select',catOpts],['medium','媒材／尺寸／長度','text','例：壓克力、畫布｜116.5 × 91 cm'],['description','作品說明','textarea'],['award','得獎（選填）','text','例：2025 MUSE Creative Awards 銀獎'],['featured','在作品頁放大顯示','check'],['hidden','先隱藏，不在網站顯示','check']],
     row:w=>`${w.image?`<img src="${esc(imgSrc(w.image))}" alt="">`:'<span class="ph">無圖</span>'}<div><div class="t">${esc(w.title)||'（未命名）'}</div><div class="s">${esc(w.year)}・${esc((D.categories.find(c=>c.id==w.category)||{}).name||'未分類')}${w.hidden?'・已隱藏':''}${w.featured?'・放大':''}</div></div>`},
@@ -195,6 +199,8 @@ const S={
     row:c=>`<span class="ph">${esc(c.id)}</span><div><div class="t">${esc(c.name)}</div><div class="s">${D.works.filter(w=>w.category==c.id).length} 件作品</div></div>`}
 };
 const arr=k=>k=='education'?D.about.education:D[k];
+const TRK=new Set(['title','medium','description','award','place','detail','work','school','note','name','statement','contactNote','intro','bio']);
+const LG=[['','中文'],['_en','English'],['_fr','Français']];
 
 /* ---------- draw ---------- */
 function draw(err){
@@ -228,7 +234,11 @@ function drawList(m,k){
     if(d.del!=null){const i=+d.del,x=a[i];if(confirm(`確定刪除「${x.title||x.name||x.school||'這一筆'}」嗎？\n（按「發布」之前都還可以重新整理放棄）`)){a.splice(i,1);touch();draw()}}
   };
 }
-function fieldHTML(o,[key,label,type,ph]){
+function fieldHTML(o,f){
+  const [key,label,type,ph]=f;
+  if(TRK.has(key)&&!f.sub&&type!='select'&&type!='check'&&type!='image'){
+    return `<fieldset class="tr"><legend>${label}</legend>${LG.map(([sx,ln])=>{const g=Object.assign([key+sx,ln,type,sx?'':ph],{sub:1});return fieldHTML(o,g)}).join('')}</fieldset>`;
+  }
   const v=o[key]??'';const id='f_'+key;
   if(type=='check')return `<label class="chk"><input type="checkbox" id="${id}" ${v?'checked':''}>${label}</label>`;
   if(type=='image')return `<div class="imgbox"><img id="${id}_pv" src="${esc(imgSrc(v))}" alt="" ${v?'':'style="visibility:hidden"'}><div><label class="btn sm" style="cursor:pointer">選擇圖片<input type="file" id="${id}" accept="image/*" hidden></label><div class="hint" style="margin:6px 0 0" id="${id}_n">${v?esc(v.split('/').pop()):'尚未選擇'}</div></div></div>`;
@@ -239,6 +249,7 @@ function fieldHTML(o,[key,label,type,ph]){
   return `<label class="f"><span>${label}</span>${inp}${ph&&type!='select'?`<em>${esc(ph)}</em>`:''}</label>`;
 }
 function readFields(o,fields){
+  fields=fields.flatMap(f=>TRK.has(f[0])&&!['select','check','image'].includes(f[2])?LG.map(([sx])=>[f[0]+sx,'',f[2]]):[f]);
   for(const [key,,type] of fields){
     const el=$('f_'+key);if(!el||type=='image')continue;
     o[key]=type=='check'?el.checked:type=='number'?(parseInt(el.value,10)||el.value):el.value.trim();
@@ -296,7 +307,7 @@ function drawSettings(m,err){
     </details>
     <div class="row"><button class="btn pri" id="go">連線並開始編輯</button>${cfg.token?'<button class="btn" id="out">登出這台裝置</button>':''}${D?'<button class="btn" id="bk">下載內容備份</button>':''}</div>
   </div>`;
-  $('go').onclick=()=>{cfg.token=$('tk').value.trim();cfg.owner=$('ow').value.trim();cfg.repo=$('rp').value.trim();cfg.branch=$('br').value.trim()||'main';saveCfg();tab='works';load()};
+  $('go').onclick=()=>{const same=D&&cfg.owner==$('ow').value.trim()&&cfg.repo==$('rp').value.trim();cfg.token=$('tk').value.trim();cfg.owner=$('ow').value.trim();cfg.repo=$('rp').value.trim();cfg.branch=$('br').value.trim()||'main';saveCfg();tab='works';if(same){$('tabs').hidden=false;$('pub').hidden=false;draw()}else load()};
   if($('out'))$('out').onclick=()=>{if(dirty&&!confirm('還有未發布的修改，確定登出？'))return;cfg.token='';saveCfg();location.reload()};
   if($('bk'))$('bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,2)],{type:'application/json'}));a.download=`content-backup-${new Date().toISOString().slice(0,10)}.json`;a.click()};
   m.oninput=m.onchange=null;
