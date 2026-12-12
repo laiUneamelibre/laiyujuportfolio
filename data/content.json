@@ -480,5 +480,152 @@
     "zh",
     "en",
     "fr"
-  ]
+  ],
+  "journal": [
+    {
+      "id": "20261213-nzm1",
+      "date": "2026-12-13",
+      "title": "關於節日",
+      "image": "",
+      "body": "快聖誕節了，大家怎麼過呢 ?",
+      "comments": true,
+      "hidden": false,
+      "title_en": "",
+      "title_fr": "",
+      "body_en": "",
+      "body_fr": ""
+    }
+  ],
+  "bts": [],
+  "blocks": [
+    {
+      "style": "red",
+      "size": "4",
+      "small": "Index of works",
+      "big": "2022—26",
+      "note": "",
+      "link": ""
+    },
+    {
+      "style": "blk",
+      "size": "2",
+      "small": "",
+      "big": "{works}",
+      "note": "works across {media} media\n{years}",
+      "link": ""
+    },
+    {
+      "style": "line",
+      "size": "3",
+      "small": "Shows & award",
+      "big": "{shows} shows",
+      "note": "{award}",
+      "link": ""
+    },
+    {
+      "style": "blush",
+      "size": "3",
+      "small": "Based in",
+      "big": "Taipei",
+      "note": "",
+      "link": ""
+    }
+  ],
+  "nav": [
+    {
+      "id": "home",
+      "label": "Home",
+      "name": "首頁",
+      "name_en": "Index",
+      "name_fr": "Accueil",
+      "_src": {
+        "name": "首頁"
+      },
+      "menu": true,
+      "bar": false
+    },
+    {
+      "id": "about",
+      "label": "About",
+      "name": "關於",
+      "name_en": "Profile",
+      "name_fr": "À propos",
+      "_src": {
+        "name": "關於"
+      },
+      "menu": true,
+      "bar": true
+    },
+    {
+      "id": "works",
+      "label": "Works",
+      "name": "作品",
+      "name_en": "Selected works",
+      "name_fr": "Œuvres",
+      "_src": {
+        "name": "作品"
+      },
+      "menu": true,
+      "bar": true
+    },
+    {
+      "id": "exhibitions",
+      "label": "Exhibitions",
+      "short": "Shows",
+      "name": "展覽與獎項",
+      "name_en": "Shows & awards",
+      "name_fr": "Expositions et prix",
+      "_src": {
+        "name": "展覽與獎項"
+      },
+      "menu": true,
+      "bar": true
+    },
+    {
+      "id": "journal",
+      "label": "Journal",
+      "name": "日誌",
+      "name_en": "Notes & essays",
+      "name_fr": "Journal",
+      "_src": {
+        "name": "日誌"
+      },
+      "menu": true,
+      "bar": false
+    },
+    {
+      "id": "bts",
+      "label": "Behind",
+      "name": "幕後花絮",
+      "name_en": "In the studio",
+      "name_fr": "Coulisses",
+      "_src": {
+        "name": "幕後花絮"
+      },
+      "menu": true,
+      "bar": false
+    },
+    {
+      "id": "contact",
+      "label": "Contact",
+      "name": "聯絡",
+      "name_en": "Get in touch",
+      "name_fr": "Contact",
+      "_src": {
+        "name": "聯絡"
+      },
+      "menu": true,
+      "bar": true
+    }
+  ],
+  "theme": {
+    "accent": "#c8161d",
+    "paper": "#eee8e1",
+    "ink": "#111111",
+    "blush": "#e7c4bd",
+    "heroWords": "painting, video, object",
+    "marquee": "Non-representational painting, Experimental video, Mixed media, New media, Taipei",
+    "showJournal": true,
+    "showBts": true
+  }
 }
