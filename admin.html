@@ -325,7 +325,7 @@ function draw(err){
   }
   if(tab=='layout'){m.innerHTML='';m.onclick=null;m.oninput=m.onchange=null;for(const k of ['blocks','nav']){const box=document.createElement('section');m.append(box);drawList(box,k)}return}
   if(tab=='look'){
-    drawForm(m,'外觀','Look',D.theme,[['accent','主色（紅色的地方）','color'],['paper','底色（紙張色）','color'],['ink','文字與黑色區塊','color'],['blush','首頁粉色色塊','color'],['heroWords','首頁三個浮動英文字','text','用逗號分開，例：painting, video, object'],['marquee','首頁跑馬燈文字','textarea','用逗號分開，會自動加上 ✕'],['showJournal','顯示「日誌」區塊','check'],['showBts','顯示「幕後花絮」區塊','check']]);
+    drawForm(m,'外觀','Look',D.theme,[['accent','主色（紅色的地方）','color'],['paper','底色（紙張色）','color'],['ink','文字與黑色區塊','color'],['blush','首頁粉色色塊','color'],['heroWords_zh','首頁三個浮動字（中文）','text','用逗號分開，例：繪畫, 錄像, 物件'],['heroWords','首頁三個浮動字（English）','text','例：painting, video, object'],['heroWords_fr','首頁三個浮動字（Français）','text','例：peinture, vidéo, objet'],['marquee_zh','首頁跑馬燈（中文）','textarea','用逗號分開，會自動加上 ✕'],['marquee','首頁跑馬燈（English）','textarea'],['marquee_fr','首頁跑馬燈（Français）','textarea'],['showJournal','顯示「日誌」區塊','check'],['showBts','顯示「幕後花絮」區塊','check']]);
     const pc=document.createElement('div');pc.className='card';
     pc.innerHTML=`<p style="margin-top:0"><b>配色模板</b>　點一下套用，右邊預覽會馬上變。不喜歡再點「原版」就回來。</p><div class="presets">${PRESETS.map((x,i)=>`<button type="button" class="preset" data-p="${i}"><i>${[x.accent,x.paper,x.ink,x.blush].map(c=>`<b style="background:${c}"></b>`).join('')}</i>${x.n}</button>`).join('')}</div>`;
     m.querySelector('.card').before(pc);

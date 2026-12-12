@@ -5,7 +5,7 @@ import Anthropic from "@anthropic-ai/sdk";
 
 const FILE = "data/content.json";
 const KEYS = ["title", "medium", "description", "award", "place", "detail", "work", "school", "note", "name", "statement", "contactNote", "intro", "bio", "body", "caption", "small", "big"];
-const SKIP = new Set(["site.name", "awards.title"]);
+const SKIP = new Set(["site.name"]);
 const CJK = /[㐀-鿿豈-﫿]/;
 
 const data = JSON.parse(fs.readFileSync(FILE, "utf8"));

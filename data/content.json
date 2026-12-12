@@ -468,7 +468,7 @@
   "awards": [
     {
       "year": "2025",
-      "title": "MUSE Silver",
+      "title": "MUSE 銀獎",
       "detail": "MUSE Creative Awards 銀獎",
       "work": "《Glimmers of The Cracks》",
       "detail_en": "MUSE Creative Awards — Silver Winner",
@@ -477,8 +477,11 @@
       "work_fr": "Glimmers of The Cracks",
       "_src": {
         "detail": "MUSE Creative Awards 銀獎",
-        "work": "《Glimmers of The Cracks》"
-      }
+        "work": "《Glimmers of The Cracks》",
+        "title": "MUSE 銀獎"
+      },
+      "title_en": "MUSE Silver",
+      "title_fr": "MUSE Argent"
     }
   ],
   "languages": [
@@ -495,10 +498,14 @@
       "body": "快聖誕節了，大家怎麼過呢 ?",
       "comments": true,
       "hidden": false,
-      "title_en": "",
-      "title_fr": "",
-      "body_en": "",
-      "body_fr": ""
+      "title_en": "On the Holidays",
+      "title_fr": "À propos des fêtes",
+      "body_en": "Christmas is almost here. How are you all spending it?",
+      "body_fr": "Noël approche. Comment allez-vous le passer ?",
+      "_src": {
+        "title": "關於節日",
+        "body": "快聖誕節了，大家怎麼過呢 ?"
+      }
     }
   ],
   "bts": [],
@@ -506,34 +513,69 @@
     {
       "style": "red",
       "size": "4",
-      "small": "Index of works",
+      "small": "作品索引",
       "big": "2022—26",
       "note": "",
-      "link": ""
+      "link": "",
+      "small_en": "Index of works",
+      "small_fr": "Index des œuvres",
+      "_src": {
+        "small": "作品索引",
+        "big": "2022—26"
+      },
+      "big_en": "2022—26",
+      "big_fr": "2022—26"
     },
     {
       "style": "blk",
       "size": "2",
       "small": "",
       "big": "{works}",
-      "note": "works across {media} media\n{years}",
-      "link": ""
+      "note": "件作品・{media} 種媒材\n{years}",
+      "link": "",
+      "big_en": "{works}",
+      "big_fr": "{works}",
+      "_src": {
+        "big": "{works}",
+        "note": "件作品・{media} 種媒材\n{years}"
+      },
+      "note_en": "works across {media} media\n{years}",
+      "note_fr": "œuvres, {media} médiums\n{years}"
     },
     {
       "style": "line",
       "size": "3",
-      "small": "Shows & award",
-      "big": "{shows} shows",
+      "small": "展覽與獎項",
+      "big": "{shows} 場展覽",
       "note": "{award}",
-      "link": ""
+      "link": "",
+      "small_en": "Shows & award",
+      "small_fr": "Expositions et prix",
+      "_src": {
+        "small": "展覽與獎項",
+        "big": "{shows} 場展覽",
+        "note": "{award}"
+      },
+      "big_en": "{shows} shows",
+      "big_fr": "{shows} expositions",
+      "note_en": "{award}",
+      "note_fr": "{award}"
     },
     {
       "style": "blush",
       "size": "3",
-      "small": "Based in",
-      "big": "Taipei",
+      "small": "現居",
+      "big": "台北",
       "note": "",
-      "link": ""
+      "link": "",
+      "small_en": "Based in",
+      "small_fr": "Vit et travaille à",
+      "_src": {
+        "small": "現居",
+        "big": "台北"
+      },
+      "big_en": "Taipei",
+      "big_fr": "Taipei"
     }
   ],
   "nav": [
@@ -631,6 +673,10 @@
     "heroWords": "painting, video, object",
     "marquee": "Non-representational painting, Experimental video, Mixed media, New media, Taipei",
     "showJournal": true,
-    "showBts": true
+    "showBts": true,
+    "heroWords_zh": "繪畫, 錄像, 物件",
+    "heroWords_fr": "peinture, vidéo, objet",
+    "marquee_zh": "非具象繪畫, 實驗影像, 綜合媒材, 新媒體, 台北",
+    "marquee_fr": "Peinture non figurative, Vidéo expérimentale, Techniques mixtes, Nouveaux médias, Taipei"
   }
 }
