@@ -119,6 +119,7 @@ input[type=color]{width:72px;height:46px;padding:2px;border:1.5px solid var(--in
     <button class="tab" data-t="exhibitions">展覽</button>
     <button class="tab" data-t="awards">獎項</button>
     <button class="tab" data-t="about">關於</button>
+    <button class="tab" data-t="layout">方塊與選單</button>
     <button class="tab" data-t="look">外觀</button>
     <button class="tab" data-t="site">基本資料</button>
     <button class="tab" data-t="categories">分類</button>
@@ -181,7 +182,9 @@ async function load(){
     if(!f)throw new Error('找不到 data/content.json');
     sha=f.sha;D=JSON.parse(utf8b64(f.content));
     for(const k of ['works','exhibitions','awards','categories','journal','bts'])D[k]=D[k]||[];
-    D.site=D.site||{};D.theme=Object.assign({accent:'#c8161d',paper:'#eee8e1',ink:'#111111',blush:'#e7c4bd',heroWords:'painting, video, object',marquee:'Non-representational painting, Experimental video, Mixed media, New media, Taipei',showJournal:true,showBts:true},D.theme||{});D.about=D.about||{education:[]};D.about.education=D.about.education||[];
+    D.site=D.site||{};
+    if(!Array.isArray(D.blocks)||!D.blocks.length)D.blocks=JSON.parse(JSON.stringify(BLKDEF));
+    if(!Array.isArray(D.nav)||!D.nav.length)D.nav=JSON.parse(JSON.stringify(NAVDEF));D.theme=Object.assign({accent:'#c8161d',paper:'#eee8e1',ink:'#111111',blush:'#e7c4bd',heroWords:'painting, video, object',marquee:'Non-representational painting, Experimental video, Mixed media, New media, Taipei',showJournal:true,showBts:true},D.theme||{});D.about=D.about||{education:[]};D.about.education=D.about.education||[];
     $('tabs').hidden=false;$('pub').hidden=false;$('pvT').hidden=false;$('pvFab').hidden=false;draw();if(wide()&&localStorage.getItem('lyj-pv')!=='0')pvOpen(false);
   }catch(e){tab='settings';draw(e.message)}
 }
@@ -209,7 +212,7 @@ $('pubBtn').onclick=async()=>{
 };
 
 /* ---------- keep translations the robot added meanwhile ---------- */
-const IDK={works:'image',exhibitions:'title',awards:'title',education:'school',categories:'id',journal:'id',bts:'image'};
+const IDK={works:'image',exhibitions:'title',awards:'title',education:'school',categories:'id',journal:'id',bts:'image',nav:'id',blocks:'big'};
 function mergeObj(l,r){
   if(!l||!r)return;
   for(const k of TRK){
@@ -222,7 +225,7 @@ function mergeObj(l,r){
 }
 function mergeRemote(L,Rm){
   mergeObj(L.site,Rm.site);mergeObj(L.about,Rm.about);
-  for(const key of ['works','exhibitions','awards','categories','education','journal','bts']){
+  for(const key of ['works','exhibitions','awards','categories','education','journal','bts','nav','blocks']){
     const la=key=='education'?(L.about||{}).education:L[key],ra=key=='education'?(Rm.about||{}).education:Rm[key];
     if(!la||!ra)continue;const id=IDK[key];const m=new Map(ra.map(x=>[x[id],x]));
     for(const x of la)mergeObj(x,m.get(x[id]));
@@ -263,6 +266,13 @@ const S={
     blank:()=>({image:'',caption:'',date:today().slice(0,7),hidden:false}),
     fields:[['image','照片','image'],['caption','照片說明（選填）','text','例：《印》拍攝現場'],['date','日期（選填）','text','例：2026-05'],['hidden','先隱藏','check']],
     row:x=>`${x.image?`<img src="${esc(imgSrc(x.image))}" alt="">`:'<span class="ph">無圖</span>'}<div><div class="t">${esc(x.caption)||'（無說明）'}</div><div class="s">${esc(x.date)}${x.hidden?'・已隱藏':''}</div></div>`},
+  blocks:{label:'首頁方塊',en:'Blocks',hint:'首頁「SELECTED」右邊的色塊。可以寫自己的字，也可以用自動數字：{works} 作品數、{media} 分類數、{shows} 展覽數、{years} 年份範圍、{award} 第一個獎項、{city} 城市。大小：電腦版一排是 6 格，排在一起的方塊加起來剛好 6 最整齊（例如 4+2、3+3）。',
+    blank:()=>({style:'paper',size:'3',small:'',big:'',note:'',link:'',hidden:false}),
+    fields:[['style','顏色','select',()=>STY],['size','大小','select',()=>[['6','整排（6）'],['4','大（4）'],['3','一半（3）'],['2','小（2）']]],['small','上方小字','text','例：Based in'],['big','大字','text','例：Taipei，或 {works}'],['note','下方小字（選填）','textarea','可換行'],['link','點了要去哪裡','select',()=>PAGES],['hidden','先隱藏','check']],
+    row:b=>`<span class="ph" style="background:${SWC[b.style]||'#ccc'};border:1.5px solid #111;color:${b.style=='red'||b.style=='blk'?'#fff':'#111'}">${esc(b.size)}</span><div><div class="t">${esc(b.big)||'（無大字）'}</div><div class="s">${esc(b.small)}${b.link?'・連到 '+esc((PAGES.find(x=>x[0]==b.link)||[0,b.link])[1]):''}${b.hidden?'・已隱藏':''}</div></div>`},
+  nav:{label:'選單',en:'Menu',fixed:1,hint:'用 ↑↓ 調整選單順序（MENU 選單、電腦版上方選單、首頁 01–06 目錄都會跟著變）。✎ 可以改名稱，或決定要不要出現在手機下方固定列（建議 3–5 項）。',
+    fields:[['label','英文大字','text','例：Works'],['short','手機下方列用的短字（選填）','text','例：Shows'],['name','小字說明','text'],['menu','顯示在選單','check'],['bar','顯示在手機下方固定列','check']],
+    row:n=>`<span class="ph">${esc(n.id)}</span><div><div class="t">${esc(n.label)}　<span style="font-weight:400">${esc(n.name)}</span></div><div class="s">${n.menu!==false?'選單':'不在選單'}${n.bar?'・下方列':''}</div></div>`},
   education:{label:'學歷',en:'Education',
     blank:()=>({years:'',school:'',note:''}),
     fields:[['years','期間','text','例：2022–2026'],['school','學校與系所','text'],['note','組別／備註','text']],
@@ -272,6 +282,12 @@ const S={
     fields:[['name','分類名稱','text','例：繪畫'],['id','代號（英文）','text','例：paint']],
     row:c=>`<span class="ph">${esc(c.id)}</span><div><div class="t">${esc(c.name)}</div><div class="s">${D.works.filter(w=>w.category==c.id).length} 件作品</div></div>`}
 };
+const BLKDEF=[{style:'red',size:'4',small:'Index of works',big:'2022—26',note:'',link:''},{style:'blk',size:'2',small:'',big:'{works}',note:'works across {media} media\n{years}',link:''},{style:'line',size:'3',small:'Shows & award',big:'{shows} shows',note:'{award}',link:''},{style:'blush',size:'3',small:'Based in',big:'Taipei',note:'',link:''}];
+const nv=(id,label,zh,en,fr,bar,short)=>({id,label,...(short?{short}:{}),name:zh,name_en:en,name_fr:fr,_src:{name:zh},menu:true,bar});
+const NAVDEF=[nv('home','Home','首頁','Index','Accueil',false),nv('about','About','關於','Profile','À propos',true),nv('works','Works','作品','Selected works','Œuvres',true),nv('exhibitions','Exhibitions','展覽與獎項','Shows & awards','Expositions et prix',true,'Shows'),nv('journal','Journal','日誌','Notes & essays','Journal',false),nv('bts','Behind','幕後花絮','In the studio','Coulisses',false),nv('contact','Contact','聯絡','Get in touch','Contact',true)];
+const STY=[['red','紅色'],['blk','黑色（大字變主色）'],['line','黑框線'],['blush','粉色'],['paper','底色']];
+const SWC={red:'var(--red)',blk:'#111',line:'#fff',blush:'#e7c4bd',paper:'#eee8e1'};
+const PAGES=[['','不連結'],['#about','關於'],['#works','作品'],['#exhibitions','展覽與獎項'],['#journal','日誌'],['#bts','幕後花絮'],['#contact','聯絡']];
 const PRESETS=[{n:'原版・紅',accent:'#c8161d',paper:'#eee8e1',ink:'#111111',blush:'#e7c4bd'},{n:'靛藍',accent:'#2440a8',paper:'#ecebe6',ink:'#111111',blush:'#c9d3ee'},{n:'墨綠',accent:'#1f6b4a',paper:'#ece9e1',ink:'#111111',blush:'#cfe0d2'},{n:'橘',accent:'#e0561b',paper:'#f1ebe2',ink:'#151515',blush:'#f2cdb5'},{n:'黑白',accent:'#111111',paper:'#f2f0ec',ink:'#111111',blush:'#d9d6d0'},{n:'紫紅',accent:'#a3165f',paper:'#efe9ea',ink:'#141014',blush:'#e8c6d6'}];
 const TPL=[['','空白開始'],
  ['創作筆記',{title:'【創作筆記】作品名稱',body:'這件作品的起點是……\n\n## 動機\n\n寫下觸發這件作品的事件、畫面或問題。\n\n## 過程\n\n材料、技法、嘗試與失敗。可以用上方「照片」按鈕插入過程照片。\n\n## 想說的話\n\n希望觀眾帶走的感受或問題。'}],
@@ -280,7 +296,7 @@ const TPL=[['','空白開始'],
  ['日常隨筆',{title:'',body:'今天……'}]];
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const arr=k=>k=='education'?D.about.education:D[k];
-const TRK=new Set(['title','medium','description','award','place','detail','work','school','note','name','statement','contactNote','intro','bio','body','caption']);
+const TRK=new Set(['title','medium','description','award','place','detail','work','school','note','name','statement','contactNote','intro','bio','body','caption','small','big']);
 const LG=[['','中文'],['_en','English'],['_fr','Français']];
 
 /* ---------- draw ---------- */
@@ -289,6 +305,7 @@ function draw(err){
   const m=$('main');
   if(tab=='settings')return drawSettings(m,err);
   pushPreview();
+  if(tab=='layout'){m.innerHTML='';m.onclick=null;m.oninput=m.onchange=null;for(const k of ['blocks','nav']){const box=document.createElement('section');m.append(box);drawList(box,k)}return}
   if(tab=='look'){
     drawForm(m,'外觀','Look',D.theme,[['accent','主色（紅色的地方）','color'],['paper','底色（紙張色）','color'],['ink','文字與黑色區塊','color'],['blush','首頁粉色色塊','color'],['heroWords','首頁三個浮動英文字','text','用逗號分開，例：painting, video, object'],['marquee','首頁跑馬燈文字','textarea','用逗號分開，會自動加上 ✕'],['showJournal','顯示「日誌」區塊','check'],['showBts','顯示「幕後花絮」區塊','check']]);
     const pc=document.createElement('div');pc.className='card';
@@ -307,12 +324,12 @@ function draw(err){
 function drawList(m,k){
   const s=S[k],a=arr(k);
   const isSub=k=='education';
-  const html=`${isSub?`<h2 style="font-size:30px;margin-top:28px">${s.en}<small>${s.label}</small></h2>`:`<h2>${s.en}<small>${s.label}</small></h2>`}
+  const html=`${isSub||s.sub?`<h2 style="font-size:30px;margin-top:28px">${s.en}<small>${s.label}</small></h2>`:`<h2>${s.en}<small>${s.label}</small></h2>`}
   ${s.hint?`<p class="hint">${s.hint}</p>`:''}
-  <div class="row" style="margin-bottom:14px"><button class="btn blk" data-add>＋ 新增${s.label}</button>${k=='bts'?'<label class="btn" style="cursor:pointer">＋ 一次加入多張照片<input type="file" id="multi" accept="image/*" multiple hidden></label>':''}</div>
+  ${s.fixed?'':`<div class="row" style="margin-bottom:14px"><button class="btn blk" data-add>＋ 新增${s.label}</button>${k=='bts'?'<label class="btn" style="cursor:pointer">＋ 一次加入多張照片<input type="file" id="multi" accept="image/*" multiple hidden></label>':''}</div>`}
   <ul class="list">${a.map((x,i)=>`<li class="item ${x.hidden?'off':''}">${s.row(x)}<div class="ctl">
     <button type="button" data-up="${i}" aria-label="上移" ${i==0?'disabled':''}>↑</button><button type="button" class="ed" data-ed="${i}" aria-label="編輯">✎</button>
-    <button type="button" data-dn="${i}" aria-label="下移" ${i==a.length-1?'disabled':''}>↓</button><button type="button" class="del" data-del="${i}" aria-label="刪除">✕</button></div></li>`).join('')||'<p class="hint">目前沒有資料。</p>'}</ul>`;
+    <button type="button" data-dn="${i}" aria-label="下移" ${i==a.length-1?'disabled':''}>↓</button>${s.fixed?'<span></span>':`<button type="button" class="del" data-del="${i}" aria-label="刪除">✕</button>`}</div></li>`).join('')||'<p class="hint">目前沒有資料。</p>'}</ul>`;
   m.innerHTML=html;
   const mu=$('multi');
   if(mu)mu.onchange=async()=>{const fs=[...mu.files];if(!fs.length)return;const st=$('pubSt');let n=0;
@@ -415,8 +432,8 @@ function drawSettings(m,err){
   m.oninput=m.onchange=null;
 }
 /* ---------- live preview ---------- */
-const pvD=$('pvD'),pv=$('pv');let pvReady=false,pvOverride=null,pvTimer=0,pvLast='',pvLoaded=false;
-const HASH={works:'#works',journal:'#journal',bts:'#bts',exhibitions:'#exhibitions',awards:'#exhibitions',about:'#about',site:'#home',look:'#home',categories:'#works',settings:'#home'};
+const pvD=$('pvD'),pv=$('pv');let pvReady=false,pvOverride=null,pvTimer=0,pvLast='',pvLoaded=false,pvFocusLast='';
+const HASH={blocks:'#home',nav:'#home',layout:'#home',works:'#works',journal:'#journal',bts:'#bts',exhibitions:'#exhibitions',awards:'#exhibitions',about:'#about',site:'#home',look:'#home',categories:'#works',settings:'#home'};
 function pvHash(){if(pvOverride){const {k,o}=pvOverride;if(k=='journal')return '#journal/'+o.id;return HASH[k]||'#home'}return HASH[tab]||'#home'}
 function pushPreview(){
   if(!pvD.open||!pvReady||!D)return;clearTimeout(pvTimer);
@@ -425,7 +442,8 @@ function pushPreview(){
     if(pvOverride){const {k,i,o}=pvOverride;const a=k=='education'?c.about.education:c[k];if(a){if(i<0)a.unshift(o);else a[i]=o}}
     let str=JSON.stringify(c);for(const [path,p] of pending)str=str.split(path).join(p.url);
     const h=pvHash(),send=h!==pvLast?h:'';pvLast=h;
-    pv.contentWindow.postMessage({type:'lyj-preview',data:JSON.parse(str),hash:send},location.origin);
+    const fk=pvOverride?pvOverride.k:tab,fo={blocks:'#blocks',layout:'#blocks',nav:'#rule'}[fk]||'',focus=fo&&(fo!==pvFocusLast||send)?fo:'';pvFocusLast=fo;
+    pv.contentWindow.postMessage({type:'lyj-preview',data:JSON.parse(str),hash:send,focus},location.origin);
   },120);
 }
 addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.type=='lyj-preview-ready'){pvReady=true;pvLast='';pushPreview()}});

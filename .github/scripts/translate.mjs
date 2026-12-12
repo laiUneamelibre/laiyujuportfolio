@@ -4,7 +4,7 @@ import fs from "node:fs";
 import Anthropic from "@anthropic-ai/sdk";
 
 const FILE = "data/content.json";
-const KEYS = ["title", "medium", "description", "award", "place", "detail", "work", "school", "note", "name", "statement", "contactNote", "intro", "bio", "body", "caption"];
+const KEYS = ["title", "medium", "description", "award", "place", "detail", "work", "school", "note", "name", "statement", "contactNote", "intro", "bio", "body", "caption", "small", "big"];
 const SKIP = new Set(["site.name", "awards.title"]);
 const CJK = /[㐀-鿿豈-﫿]/;
 

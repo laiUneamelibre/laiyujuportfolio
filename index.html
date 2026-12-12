@@ -92,13 +92,17 @@ body.at-home header,body.at-home footer{display:none}
 .blocks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 .cb{display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:16px;min-height:150px;text-transform:uppercase}
 .cb .disp{font-size:clamp(38px,5vw,66px)}
-.cb-red{grid-column:span 4;background:var(--red);color:#fff;min-height:210px}
+.cb-red{background:var(--red);color:#fff;min-height:210px}
 .cb-red .disp{font-size:clamp(56px,8vw,112px)}
-.cb-blk{grid-column:span 2;background:var(--blk);color:var(--cream)}
+.cb-blk{background:var(--blk);color:var(--cream)}
 .cb-blk .n{font-size:clamp(70px,9vw,120px);color:var(--red)}
-.cb-line{grid-column:span 3;border:2px solid var(--blk)}
-.cb-blush{grid-column:span 3;background:var(--blush)}
-a.cb:hover{filter:brightness(1.05)}
+.cb-line{border:2px solid var(--blk)}
+.cb-blush{background:var(--blush)}
+a.cb{text-decoration:none}a.cb:hover{filter:brightness(1.05)}
+.cb-paper{background:var(--cream);border:1px solid var(--line)}
+.cb-blk .disp{color:var(--red)}
+.cb[data-s="6"]{grid-column:1/-1}.cb[data-s="4"]{grid-column:span 4}.cb[data-s="3"]{grid-column:span 3}.cb[data-s="2"]{grid-column:span 2}
+.cb[data-s="4"] .disp{font-size:clamp(56px,8vw,112px)}.cb[data-s="2"] .disp{font-size:clamp(56px,7vw,110px)}
 .rule{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--blk);text-transform:uppercase}
 .rule a{display:grid;grid-template-columns:3em 1fr auto;align-items:center;min-height:48px;border-bottom:1px solid var(--blk);font-size:14px}
 .rule a:hover{color:var(--red)}
@@ -112,7 +116,7 @@ a.cb:hover{filter:brightness(1.05)}
  .l1{right:8%;top:42%}.l2{right:40%;top:58%}.ast{right:8%;top:4%}
  .bignav{display:grid;grid-template-columns:1fr 1fr}
  .lower{grid-template-columns:1fr}.vword{writing-mode:horizontal-tb;transform:none;font-size:72px}
- .cb-red,.cb-blk,.cb-line,.cb-blush{grid-column:span 6}.cb-blk,.cb-line,.cb-blush{grid-column:span 3}.cb-red{grid-column:1/-1}
+ .cb[data-s]{grid-column:span 3}.cb[data-s="6"],.cb[data-s="4"]{grid-column:1/-1}
  .cb-line{grid-column:1/-1}
  .pfoot{grid-template-columns:1fr 1fr}
 }
@@ -270,7 +274,6 @@ main{flex:1 0 auto}
  .stmt{font-size:12.5px}
  .cb{min-height:128px;padding:14px}
  .cb-red{min-height:170px}
- .cb-line{order:1}
  .rule a{min-height:52px}
  .pfoot{padding:20px 18px;gap:14px}
  .wrap{padding:0 18px}
@@ -330,7 +333,7 @@ header .lang{margin-left:auto}
 @media(max-width:760px){
  .tabbar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--blk);color:var(--cream);padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-top:2px solid var(--red)}
  .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:50px;text-decoration:none;font:400 15px/1 Anton,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#a59d95}
- .tabbar a small{font:400 10px/1 "Space Mono",monospace;letter-spacing:0;text-transform:none}
+ .tabbar a small{font:400 10px/1.15 "Space Mono",monospace;letter-spacing:0;text-transform:none;text-align:center;max-width:100%}
  .tabbar a.on{color:#fff}.tabbar a.on::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);margin-bottom:2px}
  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
  header .wrap{height:56px}
@@ -453,13 +456,13 @@ header .lang{margin-left:auto}
     <div class="vword disp" aria-hidden="true">Selected</div>
     <div class="lright">
       <p class="mono stmt" data-f="statement"></p>
-      <div class="blocks">
+      <div class="blocks" id="blocks">
         <div class="cb cb-red"><span class="mono">Index of works</span><span class="disp">2022—26</span></div>
         <div class="cb cb-blk"><span class="disp n" id="hc"></span><span class="mono">works across <span id="hcat"></span> media<br><span data-f="years"></span></span></div>
         <div class="cb cb-line"><span class="mono">Shows &amp; award</span><span class="disp" id="hshows"></span><span class="mono" id="haward"></span></div>
         <div class="cb cb-blush"><span class="mono">Based in</span><span class="disp">Taipei</span></div>
       </div>
-      <ul class="rule mono">
+      <ul class="rule mono" id="rule">
         <li><a href="#about"><span>01</span><span>About</span><span>→</span></a></li>
         <li><a href="#works"><span>02</span><span>Works</span><span>→</span></a></li>
         <li><a href="#exhibitions"><span>03</span><span>Exhibitions</span><span>→</span></a></li>
@@ -608,11 +611,7 @@ function paint(){
   document.querySelectorAll('[data-f]').forEach(el=>el.textContent=L(S,el.dataset.f));
   W=(D.works||[]).filter(w=>PV||!w.hidden);
   cats=[['all',t('all')],...(D.categories||[]).map(c=>[c.id,L(c,'name')])];
-  $('hc').textContent=W.length;
-  $('hcat').textContent=new Set(W.map(w=>w.category)).size;
   const ex=D.exhibitions||[],aw=D.awards||[];
-  $('hshows').textContent=t('shows').replace('{n}',ex.length);
-  $('haward').textContent=aw[0]?`${aw[0].title} ${aw[0].year}`:'';
   const A=D.about||{};
   $('aboutBody').innerHTML=`${L(A,'intro')?`<p><b>${esc(L(A,'intro'))}</b></p>`:''}${String(L(A,'bio')).split(/\n+/).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')}<div class="facts">${(A.education||[]).map(e=>`<div class="fact"><span class="mono">${esc(e.years)}</span><b>${esc(L(e,'school'))}</b><span class="mono">${esc(L(e,'note'))}</span></div>`).join('')}</div>`;
   $('exh').innerHTML=ex.map(e=>`<li><div class="y">${esc(e.year)}</div><div><b>${lang=='zh'?'《'+esc(e.title)+'》':esc(L(e,'title'))}</b><span>${esc(L(e,'place'))}</span></div></li>`).join('');
@@ -621,10 +620,32 @@ function paint(){
   const em=S.email||'';$('mailto').href='mailto:'+em;
   J=(D.journal||[]).filter(p=>(PV||!p.hidden)&&p.id).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   B=(D.bts||[]).filter(x=>(PV||!x.hidden)&&x.image);
-  applyTheme();
+  renderBlocks();renderNav();applyTheme();
   render();renderJournal();renderBts();
   if(curPost)renderPost(curPost);
 }
+/* ---------- home blocks and menus (editable in the admin) ---------- */
+const BLKDEF=[{style:'red',size:4,small:'Index of works',big:'2022—26',note:'',link:''},{style:'blk',size:2,small:'',big:'{works}',note:'works across {media} media\n{years}',link:''},{style:'line',size:3,small:'Shows & award',big:'{shows} shows',note:'{award}',link:''},{style:'blush',size:3,small:'Based in',big:'Taipei',note:'',link:''}];
+const NAVDEF=[{id:'home',label:'Home',menu:true,bar:false},{id:'about',label:'About',menu:true,bar:true},{id:'works',label:'Works',menu:true,bar:true},{id:'exhibitions',label:'Exhibitions',short:'Shows',menu:true,bar:true},{id:'journal',label:'Journal',menu:true,bar:false},{id:'bts',label:'Behind',menu:true,bar:false},{id:'contact',label:'Contact',menu:true,bar:true}];
+function tok(v){const ex=D.exhibitions||[],aw=D.awards||[],S=D.site||{};
+  return String(v??'').replace(/\{works\}/g,W.length).replace(/\{media\}/g,new Set(W.map(w=>w.category)).size).replace(/\{shows\}/g,ex.length).replace(/\{years\}/g,S.years||'').replace(/\{award\}/g,aw[0]?`${aw[0].title} ${aw[0].year}`:'').replace(/\{city\}/g,S.city||'')}
+function renderBlocks(){
+  const bl=(D.blocks&&D.blocks.length?D.blocks:BLKDEF).filter(b=>!b.hidden);
+  $('blocks').innerHTML=bl.map(b=>{const tag=b.link?'a':'div',href=b.link?` href="${esc(/^(#|https?:)/.test(b.link)?b.link:'#'+b.link)}"${/^https?:/.test(b.link)?' target="_blank" rel="noopener"':''}`:'';
+    return `<${tag} class="cb cb-${esc(b.style||'red')}" data-s="${+b.size||3}"${href}><span class="mono">${esc(tok(L(b,'small')))}</span><span class="disp${b.style=='blk'?' n':''}">${esc(tok(L(b,'big')))}</span>${L(b,'note')?`<span class="mono">${esc(tok(L(b,'note'))).replace(/\n/g,'<br>')}</span>`:''}</${tag}>`}).join('');
+}
+const navList=()=>{const T=D.theme||{};return (D.nav&&D.nav.length?D.nav:NAVDEF).filter(n=>!(n.id=='journal'&&T.showJournal===false)&&!(n.id=='bts'&&T.showBts===false))};
+const sub=n=>L(n,'name')||t(n.id=='exhibitions'?'m_exhibitions':'m_'+n.id);
+function renderNav(){
+  const N=navList(),M=N.filter(n=>n.menu!==false),Bb=N.filter(n=>n.bar);
+  $('topnav').innerHTML=M.filter(n=>n.id!='home').map(n=>`<a href="#${n.id}">${esc(n.label)}</a>`).join('');
+  $('mlist').innerHTML=M.map(n=>`<li><a href="#${n.id}"><span class="disp">${esc(n.label)}</span><span class="mono">${esc(sub(n))}</span></a></li>`).join('');
+  $('rule').innerHTML=M.filter(n=>n.id!='home').map((n,i)=>`<li><a href="#${n.id}"><span>${String(i+1).padStart(2,'0')}</span><span>${esc(n.id=='bts'&&n.label=='Behind'?'Behind the scenes':n.label)}</span><span>→</span></a></li>`).join('');
+  const tb=document.querySelector('.tabbar');tb.innerHTML=Bb.map(n=>`<a href="#${n.id}">${esc(n.short||n.label)}<small>${esc(n.id=='exhibitions'&&!L(n,'name')?t('tab_exh'):sub(n))}</small></a>`).join('');tb.hidden=!Bb.length;
+  markNav();
+}
+function markNav(){const h=(location.hash||'#home').slice(1);const nav=h.startsWith('journal/')?'journal':(pages.includes(h)?h:'home');
+  document.querySelectorAll('#topnav a,#mlist a,.tabbar a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+nav))}
 /* ---------- look (set in the admin's 外觀 tab) ---------- */
 function applyTheme(){
   const T=D.theme||{},rs=document.documentElement.style,hex=v=>/^#[0-9a-f]{6}$/i.test(v||'');
@@ -733,7 +754,7 @@ function route(){
   if(h.startsWith('journal/')){p='post';cKey='';if(D)renderPost(h.slice(8));else curPost=h.slice(8)}else{curPost=null;document.title=(TITLES[p]?TITLES[p]+' — ':'')+'Lai Yu Ju Portfolio'}
   document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==p));document.body.classList.toggle('at-home',p=='home');
   const nav=p=='post'?'journal':p;
-  document.querySelectorAll('#topnav a,#mlist a,.tabbar a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+nav));
+  markNav();
   window.scrollTo(0,0);
   reveal(document.getElementById(p));
 }
@@ -742,7 +763,8 @@ if(PV){
   addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.type!=='lyj-preview')return;
     const y=scrollY,first=!D;D=e.data.data;paint();
     if(e.data.hash&&e.data.hash!==location.hash){history.replaceState(null,'',location.pathname+location.search+e.data.hash);route()}else{if(first)route();scrollTo(0,y)}
-    document.querySelectorAll('.rv').forEach(x=>x.classList.add('in'))});
+    document.querySelectorAll('.rv').forEach(x=>x.classList.add('in'));
+    if(e.data.focus)setTimeout(()=>document.querySelector(e.data.focus)?.scrollIntoView({block:'center',behavior:'smooth'}),60)});
   parent.postMessage({type:'lyj-preview-ready'},location.origin);
 }else load().then(route);
 }
