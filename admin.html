@@ -52,7 +52,8 @@ fieldset.tr legend{font-weight:900;font-size:14px;padding:0 6px}
 fieldset.tr label.f>span{font-weight:400;font-size:12px;color:var(--mute);font-family:'Space Mono',monospace}
 fieldset.tr textarea{min-height:96px}
 label.f>em{display:block;font-style:normal;color:var(--mute);font-size:12px;margin-top:3px}
-input[type=text],input[type=email],input[type=password],input[type=number],select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--ink);background:#fff;border-radius:0}
+#f_body{min-height:320px}#f_body_en,#f_body_fr{min-height:200px}
+input[type=text],input[type=email],input[type=password],input[type=number],input[type=date],select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--ink);background:#fff;border-radius:0}
 textarea{min-height:120px;resize:vertical}
 .chk{display:flex;gap:10px;align-items:center;margin:0 0 14px;font-weight:700}
 .chk input{width:22px;height:22px;accent-color:var(--red)}
@@ -81,6 +82,8 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
   <div class="bar"><span class="disp">LAI YU JU<b>.</b> 後台</span><a class="mono" href="./" target="_blank" rel="noopener">看網站 ↗</a></div>
   <nav class="tabs" id="tabs" hidden>
     <button class="tab on" data-t="works">作品</button>
+    <button class="tab" data-t="journal">日誌</button>
+    <button class="tab" data-t="bts">幕後花絮</button>
     <button class="tab" data-t="exhibitions">展覽</button>
     <button class="tab" data-t="awards">獎項</button>
     <button class="tab" data-t="about">關於</button>
@@ -137,7 +140,7 @@ async function load(){
     const f=await getFile('data/content.json');
     if(!f)throw new Error('找不到 data/content.json');
     sha=f.sha;D=JSON.parse(utf8b64(f.content));
-    for(const k of ['works','exhibitions','awards','categories'])D[k]=D[k]||[];
+    for(const k of ['works','exhibitions','awards','categories','journal','bts'])D[k]=D[k]||[];
     D.site=D.site||{};D.about=D.about||{education:[]};D.about.education=D.about.education||[];
     $('tabs').hidden=false;$('pub').hidden=false;draw();
   }catch(e){tab='settings';draw(e.message)}
@@ -166,7 +169,7 @@ $('pubBtn').onclick=async()=>{
 };
 
 /* ---------- keep translations the robot added meanwhile ---------- */
-const IDK={works:'image',exhibitions:'title',awards:'title',education:'school',categories:'id'};
+const IDK={works:'image',exhibitions:'title',awards:'title',education:'school',categories:'id',journal:'id',bts:'image'};
 function mergeObj(l,r){
   if(!l||!r)return;
   for(const k of TRK){
@@ -179,7 +182,7 @@ function mergeObj(l,r){
 }
 function mergeRemote(L,Rm){
   mergeObj(L.site,Rm.site);mergeObj(L.about,Rm.about);
-  for(const key of ['works','exhibitions','awards','categories','education']){
+  for(const key of ['works','exhibitions','awards','categories','education','journal','bts']){
     const la=key=='education'?(L.about||{}).education:L[key],ra=key=='education'?(Rm.about||{}).education:Rm[key];
     if(!la||!ra)continue;const id=IDK[key];const m=new Map(ra.map(x=>[x[id],x]));
     for(const x of la)mergeObj(x,m.get(x[id]));
@@ -212,6 +215,14 @@ const S={
     blank:()=>({year:String(new Date().getFullYear()),title:'',detail:'',work:''}),
     fields:[['year','年份','text'],['title','獎項短名（英文大字）','text','例：MUSE Silver'],['detail','獎項全名','text','例：MUSE Creative Awards 銀獎'],['work','得獎作品','text','例：《Glimmers of The Cracks》']],
     row:a=>`<span class="y">${esc(a.year)}</span><div><div class="t">${esc(a.title)}</div><div class="s">${esc(a.detail)}　${esc(a.work)}</div></div>`},
+  journal:{label:'日誌',en:'Journal',hint:'寫好按「完成」，再按下方「發布到網站」。網站會依日期排序（新的在前）。內文空一行就是新段落；一行開頭打「## 」會變成小標題，開頭打「> 」是引言。只寫中文也可以，英法文會自動翻譯。',
+    blank:()=>({id:'',date:today(),title:'',image:'',body:'',comments:true,hidden:false}),
+    fields:[['title','標題','text'],['date','日期','date'],['image','封面照片（選填）','image'],['body','內文','textarea','空一行＝新段落；## 小標題；> 引言'],['comments','開放觀眾留言','check'],['hidden','先存成草稿，不在網站顯示','check']],
+    row:p=>`${p.image?`<img src="${esc(imgSrc(p.image))}" alt="">`:'<span class="ph">文</span>'}<div><div class="t">${esc(p.title)||'（未命名）'}</div><div class="s">${esc(p.date)}・約 ${String(p.body||'').length} 字${p.hidden?'・草稿':''}${p.comments===false?'・不開放留言':''}</div></div>`},
+  bts:{label:'幕後花絮',en:'Behind',hint:'照片牆，排在最上面的最先出現。可以按「一次加入多張照片」從手機相簿多選。說明可留白。',
+    blank:()=>({image:'',caption:'',date:today().slice(0,7),hidden:false}),
+    fields:[['image','照片','image'],['caption','照片說明（選填）','text','例：《印》拍攝現場'],['date','日期（選填）','text','例：2026-05'],['hidden','先隱藏','check']],
+    row:x=>`${x.image?`<img src="${esc(imgSrc(x.image))}" alt="">`:'<span class="ph">無圖</span>'}<div><div class="t">${esc(x.caption)||'（無說明）'}</div><div class="s">${esc(x.date)}${x.hidden?'・已隱藏':''}</div></div>`},
   education:{label:'學歷',en:'Education',
     blank:()=>({years:'',school:'',note:''}),
     fields:[['years','期間','text','例：2022–2026'],['school','學校與系所','text'],['note','組別／備註','text']],
@@ -221,8 +232,9 @@ const S={
     fields:[['name','分類名稱','text','例：繪畫'],['id','代號（英文）','text','例：paint']],
     row:c=>`<span class="ph">${esc(c.id)}</span><div><div class="t">${esc(c.name)}</div><div class="s">${D.works.filter(w=>w.category==c.id).length} 件作品</div></div>`}
 };
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const arr=k=>k=='education'?D.about.education:D[k];
-const TRK=new Set(['title','medium','description','award','place','detail','work','school','note','name','statement','contactNote','intro','bio']);
+const TRK=new Set(['title','medium','description','award','place','detail','work','school','note','name','statement','contactNote','intro','bio','body','caption']);
 const LG=[['','中文'],['_en','English'],['_fr','Français']];
 
 /* ---------- draw ---------- */
@@ -230,7 +242,7 @@ function draw(err){
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.t==tab));
   const m=$('main');
   if(tab=='settings')return drawSettings(m,err);
-  if(tab=='site')return drawForm(m,'基本資料','Site',D.site,[['email','聯絡 Email','email'],['statement','首頁英文簡介','textarea'],['years','作品年份範圍','text','例：2022 — 2026'],['city','所在城市','text'],['contactNote','聯絡頁說明文字','text']]);
+  if(tab=='site')return drawForm(m,'基本資料','Site',D.site,[['email','聯絡 Email','email'],['cusdisAppId','日誌留言 Cusdis App ID','text','在 cusdis.com 建立網站後複製 App ID 貼在這裡；留空＝留言區顯示「即將開放」'],['statement','首頁英文簡介','textarea'],['years','作品年份範圍','text','例：2022 — 2026'],['city','所在城市','text'],['contactNote','聯絡頁說明文字','text']]);
   if(tab=='about'){
     drawForm(m,'關於','About',D.about,[['intro','開頭一句（粗體）','text'],['bio','自我介紹','textarea','空一行可以分段']]);
     const box=document.createElement('section');m.append(box);drawList(box,'education');return;
@@ -242,11 +254,16 @@ function drawList(m,k){
   const isSub=k=='education';
   const html=`${isSub?`<h2 style="font-size:30px;margin-top:28px">${s.en}<small>${s.label}</small></h2>`:`<h2>${s.en}<small>${s.label}</small></h2>`}
   ${s.hint?`<p class="hint">${s.hint}</p>`:''}
-  <div class="row" style="margin-bottom:14px"><button class="btn blk" data-add>＋ 新增${s.label}</button></div>
+  <div class="row" style="margin-bottom:14px"><button class="btn blk" data-add>＋ 新增${s.label}</button>${k=='bts'?'<label class="btn" style="cursor:pointer">＋ 一次加入多張照片<input type="file" id="multi" accept="image/*" multiple hidden></label>':''}</div>
   <ul class="list">${a.map((x,i)=>`<li class="item ${x.hidden?'off':''}">${s.row(x)}<div class="ctl">
     <button type="button" data-up="${i}" aria-label="上移" ${i==0?'disabled':''}>↑</button><button type="button" class="ed" data-ed="${i}" aria-label="編輯">✎</button>
     <button type="button" data-dn="${i}" aria-label="下移" ${i==a.length-1?'disabled':''}>↓</button><button type="button" class="del" data-del="${i}" aria-label="刪除">✕</button></div></li>`).join('')||'<p class="hint">目前沒有資料。</p>'}</ul>`;
-  if(isSub){m.innerHTML=html}else m.innerHTML=html;
+  m.innerHTML=html;
+  const mu=$('multi');
+  if(mu)mu.onchange=async()=>{const fs=[...mu.files];if(!fs.length)return;const st=$('pubSt');let n=0;
+    for(const f of fs){st.textContent=`處理照片 ${++n}/${fs.length}…`;const blob=await shrink(f);const path=`img/uploads/${Date.now()}-${n}-${slug(f.name.replace(/\.[^.]+$/,''))}.jpg`;
+      pending.set(path,{blob,url:URL.createObjectURL(blob)});a.unshift({image:path,caption:'',date:today().slice(0,7),hidden:false})}
+    touch();draw()};
   m.onclick=e=>{
     const b=e.target.closest('button');if(!b||!m.contains(b))return;
     if(b.hasAttribute('data-add'))return edit(k,-1);
@@ -254,7 +271,7 @@ function drawList(m,k){
     if(d.ed!=null)return edit(k,+d.ed);
     if(d.up!=null){const i=+d.up;[a[i-1],a[i]]=[a[i],a[i-1]];touch();draw()}
     if(d.dn!=null){const i=+d.dn;[a[i+1],a[i]]=[a[i],a[i+1]];touch();draw()}
-    if(d.del!=null){const i=+d.del,x=a[i];if(confirm(`確定刪除「${x.title||x.name||x.school||'這一筆'}」嗎？\n（按「發布」之前都還可以重新整理放棄）`)){a.splice(i,1);touch();draw()}}
+    if(d.del!=null){const i=+d.del,x=a[i];if(confirm(`確定刪除「${x.title||x.caption||x.name||x.school||'這一筆'}」嗎？\n（按「發布」之前都還可以重新整理放棄）`)){a.splice(i,1);touch();draw()}}
   };
 }
 function fieldHTML(o,f){
@@ -298,6 +315,8 @@ function edit(k,i){
     if(dlg.returnValue!='ok')return;
     readFields(o,s.fields);
     if(k=='categories'&&!o.id)o.id=slug(o.name);
+    if(k=='journal'&&!o.id)o.id=(o.date||today()).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6);
+    if(k=='bts'&&!o.image){alert('請先選一張照片');return}
     if(isNew)a.unshift(o);else a[i]=o;
     touch();draw();
   };

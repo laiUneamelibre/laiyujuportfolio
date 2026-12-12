@@ -4,7 +4,7 @@ import fs from "node:fs";
 import Anthropic from "@anthropic-ai/sdk";
 
 const FILE = "data/content.json";
-const KEYS = ["title", "medium", "description", "award", "place", "detail", "work", "school", "note", "name", "statement", "contactNote", "intro", "bio"];
+const KEYS = ["title", "medium", "description", "award", "place", "detail", "work", "school", "note", "name", "statement", "contactNote", "intro", "bio", "body", "caption"];
 const SKIP = new Set(["site.name", "awards.title"]);
 const CJK = /[㐀-鿿豈-﫿]/;
 
@@ -52,20 +52,21 @@ Standards:
 - Media and dimensions ("medium" fields): use catalogue conventions — "Acrylic on canvas | 116.5 × 91 cm" in English, "Acrylique sur toile | 116,5 × 91 cm" in French (decimal comma). Durations as 1′27″. Keep the "|" separators.
 - Place names: official English names of Taiwanese institutions and cities (Taipei National University of the Arts, New Taipei City; in French "Nouveau Taipei", "Taïwan").
 - Keep line breaks (\\n) where the source has them.
+- Journal articles ("journal.body") are the artist's own first-person writing: keep the voice, tone and paragraphing, keep lines that start with "## " as headings, and keep any URLs unchanged. Photo captions ("bts.caption") stay short and plain.
 
 Return only a JSON object mapping each id to {"en": "...", "fr": "..."}, with no other text.`;
 
 const payload = jobs.map(({ id, field, zh, context }) => ({ id, field, context, zh }));
 const client = new Anthropic();
-const response = await client.beta.messages.create({
+const response = await client.beta.messages.stream({
   model: "claude-opus-5-5",
-  max_tokens: 16000,
+  max_tokens: 64000,
   output_config: { effort: "high" },
   betas: ["server-side-fallback-2026-07-01"],
   fallbacks: "default",
   system: SYSTEM,
   messages: [{ role: "user", content: "Translate these fields:\n" + JSON.stringify(payload, null, 2) }],
-});
+}).finalMessage();
 if (response.stop_reason === "refusal") throw new Error("The translation request was declined.");
 if (response.stop_reason === "max_tokens") throw new Error("Output was cut off; nothing was changed.");
 const text = response.content.filter((b) => b.type === "text").map((b) => b.text).join("");
