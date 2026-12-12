@@ -819,7 +819,8 @@ const TITLES={works:'Works',about:'About',exhibitions:'Exhibitions',journal:'Jou
 let anaOn=false,lastPv='';
 function ana(){
   if(anaOn||PV||!D)return;const S=D.site||{};
-  if(S.umamiId){anaOn=true;const sc=document.createElement('script');sc.defer=true;sc.src=S.umamiSrc||'https://cloud.umami.is/script.js';sc.dataset.websiteId=S.umamiId;sc.dataset.autoPageview='false';sc.onload=()=>pv(true);document.head.append(sc)}
+  const uid=(String(S.umamiId||'').match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i)||[])[0];
+  if(uid){anaOn=true;const sc=document.createElement('script');sc.defer=true;sc.src=S.umamiSrc||'https://cloud.umami.is/script.js';sc.dataset.websiteId=uid;sc.dataset.autoPageview='false';sc.onload=()=>pv(true);document.head.append(sc)}
   else if(/^G-[A-Z0-9]+$/.test(S.gaId||'')){anaOn=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',S.gaId,{send_page_view:false});const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+S.gaId;document.head.append(sc);pv(true)}
 }
 function pv(force){if(!anaOn)return;const h=(location.hash||'#home').slice(1),url='/'+(h=='home'?'':h);if(!force&&url==lastPv)return;lastPv=url;
