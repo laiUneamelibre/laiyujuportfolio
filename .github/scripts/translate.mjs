@@ -52,7 +52,7 @@ Standards:
 - Media and dimensions ("medium" fields): use catalogue conventions — "Acrylic on canvas | 116.5 × 91 cm" in English, "Acrylique sur toile | 116,5 × 91 cm" in French (decimal comma). Durations as 1′27″. Keep the "|" separators.
 - Place names: official English names of Taiwanese institutions and cities (Taipei National University of the Arts, New Taipei City; in French "Nouveau Taipei", "Taïwan").
 - Keep line breaks (\\n) where the source has them.
-- Journal articles ("journal.body") are the artist's own first-person writing: keep the voice, tone and paragraphing, keep lines that start with "## " as headings, and keep any URLs unchanged. Photo captions ("bts.caption") stay short and plain.
+- Journal articles ("journal.body") are the artist's own first-person writing: keep the voice, tone and paragraphing, keep the light markup exactly: "## " headings, "> " quotes, **bold**, "---" dividers, [link text](url) (translate only the text), and image lines ![caption](path) (translate only the caption, never the path), and keep any URLs unchanged. Photo captions ("bts.caption") stay short and plain.
 
 Return only a JSON object mapping each id to {"en": "...", "fr": "..."}, with no other text.`;
 

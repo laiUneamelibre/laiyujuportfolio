@@ -75,11 +75,43 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .msg{padding:10px 12px;margin:0 0 14px;border-left:4px solid var(--red);background:#fff;font-size:14px}
 .msg.ok{border-color:#1a7f37}
 [hidden]{display:none!important}
+input[type=color]{width:72px;height:46px;padding:2px;border:1.5px solid var(--ink);background:#fff;vertical-align:middle}
+.presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.preset{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:10px;border:1.5px solid var(--ink);background:#fff;font-weight:700;font-size:13px}
+.preset i{display:flex;gap:3px}.preset i b{width:22px;height:22px;border:1px solid rgba(0,0,0,.2)}
+.tb{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;position:sticky;top:58px;z-index:1;background:var(--card);padding:6px 0}
+.tb button,.tb label{min-height:36px;padding:0 10px;border:1.5px solid var(--ink);background:#fff;font-weight:700;font-size:13px;display:inline-flex;align-items:center;cursor:pointer}
+.tpl{display:flex;gap:8px;align-items:center;margin:0 0 14px;padding:10px;background:#fff;border:1.5px dashed var(--ink)}
+.tpl select{flex:1}
+.pvbtn{background:none;border:1.5px solid var(--paper);color:var(--paper);border-radius:999px;min-height:34px;padding:0 12px;font-weight:700;font-size:13px}
+.pvbtn.on{background:var(--red);border-color:var(--red)}
+#pvD{position:fixed;padding:0;border:0;background:#2a2626;color:#fff;margin:0;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;display:none;flex-direction:column}
+#pvD[open]{display:flex}
+#pvD::backdrop{background:rgba(0,0,0,.4)}
+.pvbar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 12px;font-size:13px;font-weight:700}
+.pvbar .row{gap:6px}
+.pvbar select{width:auto}
+@media(max-width:1099px){#pvPhone,#pvDesk{display:none}}
+.pvbar button,.pvbar select{min-height:32px;padding:0 10px;border:1.5px solid #fff;background:none;color:#fff;border-radius:999px;font-weight:700;font-size:12px}
+.pvbar button.on{background:#fff;color:#111}
+.pvwrap{flex:1;display:flex;justify-content:center;overflow:auto;background:#2a2626}
+#pv{border:0;background:#eee8e1;width:100%;height:100%}
+#pvD.phone #pv{width:390px;max-width:100%;height:min(844px,100%);margin:auto;box-shadow:0 0 0 8px #111;border-radius:24px}
+.pvfab{position:fixed;right:16px;bottom:84px;z-index:21;min-height:48px;padding:0 18px;border-radius:999px;border:0;background:var(--red);color:#fff;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+@media(min-width:1100px){
+ .pvfab{display:none}
+ body.split .bar,body.split .tabs,body.split main{max-width:none;width:min(640px,44vw);margin:0}
+ body.split .pub{right:auto;width:min(640px,44vw)}
+ body.split .pub .in{max-width:none}
+ body.split #pvD{inset:0 0 0 auto;left:auto;width:calc(100vw - min(640px,44vw));z-index:30}
+ body.split dialog#dlg{margin:0;left:0;top:0;height:100dvh;max-height:100dvh;width:min(640px,44vw)}
+ body.split dialog#dlg::backdrop{background:rgba(0,0,0,.18)}
+}
 </style>
 </head>
 <body>
 <header>
-  <div class="bar"><span class="disp">LAI YU JU<b>.</b> 後台</span><a class="mono" href="./" target="_blank" rel="noopener">看網站 ↗</a></div>
+  <div class="bar"><span class="disp">LAI YU JU<b>.</b> 後台</span><span class="row"><button class="pvbtn" id="pvT" hidden>預覽</button><a class="mono" href="./" target="_blank" rel="noopener">看網站 ↗</a></span></div>
   <nav class="tabs" id="tabs" hidden>
     <button class="tab on" data-t="works">作品</button>
     <button class="tab" data-t="journal">日誌</button>
@@ -87,6 +119,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
     <button class="tab" data-t="exhibitions">展覽</button>
     <button class="tab" data-t="awards">獎項</button>
     <button class="tab" data-t="about">關於</button>
+    <button class="tab" data-t="look">外觀</button>
     <button class="tab" data-t="site">基本資料</button>
     <button class="tab" data-t="categories">分類</button>
     <button class="tab" data-t="settings">設定</button>
@@ -100,8 +133,15 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
   <button class="btn pri" id="pubBtn" disabled>發布到網站</button>
 </div></div>
 
+<button class="pvfab" id="pvFab" hidden>👁 預覽</button>
+<dialog id="pvD" aria-label="預覽">
+  <div class="pvbar"><span>即時預覽（還沒發布）</span><span class="row">
+    <select id="pvLang" aria-label="語言"><option value="zh">中</option><option value="en">EN</option><option value="fr">FR</option></select>
+    <button id="pvPhone">手機</button><button id="pvDesk">電腦</button><button id="pvX">✕ 關閉</button></span></div>
+  <div class="pvwrap"><iframe id="pv" title="網站預覽"></iframe></div>
+</dialog>
 <dialog id="dlg"><form method="dialog" id="dform">
-  <div class="dh"><span class="disp" id="dTitle">編輯</span><button value="cancel" formnovalidate>✕ 取消</button></div>
+  <div class="dh"><span class="disp" id="dTitle">編輯</span><span class="row"><button type="button" id="dPv">👁 預覽</button><button value="cancel" formnovalidate>✕ 取消</button></span></div>
   <div class="db" id="dBody"></div>
   <div class="df"><button class="btn" value="cancel" formnovalidate>取消</button><button class="btn pri" value="ok" id="dOk">完成</button></div>
 </form></dialog>
@@ -141,11 +181,11 @@ async function load(){
     if(!f)throw new Error('找不到 data/content.json');
     sha=f.sha;D=JSON.parse(utf8b64(f.content));
     for(const k of ['works','exhibitions','awards','categories','journal','bts'])D[k]=D[k]||[];
-    D.site=D.site||{};D.about=D.about||{education:[]};D.about.education=D.about.education||[];
-    $('tabs').hidden=false;$('pub').hidden=false;draw();
+    D.site=D.site||{};D.theme=Object.assign({accent:'#c8161d',paper:'#eee8e1',ink:'#111111',blush:'#e7c4bd',heroWords:'painting, video, object',marquee:'Non-representational painting, Experimental video, Mixed media, New media, Taipei',showJournal:true,showBts:true},D.theme||{});D.about=D.about||{education:[]};D.about.education=D.about.education||[];
+    $('tabs').hidden=false;$('pub').hidden=false;$('pvT').hidden=false;$('pvFab').hidden=false;draw();if(wide()&&localStorage.getItem('lyj-pv')!=='0')pvOpen(false);
   }catch(e){tab='settings';draw(e.message)}
 }
-function touch(){dirty=true;$('pubSt').innerHTML=`<b>●</b> 有未發布的修改${pending.size?`（含 ${pending.size} 張新圖片）`:''}`;$('pubBtn').disabled=false}
+function touch(){dirty=true;pushPreview();$('pubSt').innerHTML=`<b>●</b> 有未發布的修改${pending.size?`（含 ${pending.size} 張新圖片）`:''}`;$('pubBtn').disabled=false}
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 
 /* ---------- publish ---------- */
@@ -232,6 +272,12 @@ const S={
     fields:[['name','分類名稱','text','例：繪畫'],['id','代號（英文）','text','例：paint']],
     row:c=>`<span class="ph">${esc(c.id)}</span><div><div class="t">${esc(c.name)}</div><div class="s">${D.works.filter(w=>w.category==c.id).length} 件作品</div></div>`}
 };
+const PRESETS=[{n:'原版・紅',accent:'#c8161d',paper:'#eee8e1',ink:'#111111',blush:'#e7c4bd'},{n:'靛藍',accent:'#2440a8',paper:'#ecebe6',ink:'#111111',blush:'#c9d3ee'},{n:'墨綠',accent:'#1f6b4a',paper:'#ece9e1',ink:'#111111',blush:'#cfe0d2'},{n:'橘',accent:'#e0561b',paper:'#f1ebe2',ink:'#151515',blush:'#f2cdb5'},{n:'黑白',accent:'#111111',paper:'#f2f0ec',ink:'#111111',blush:'#d9d6d0'},{n:'紫紅',accent:'#a3165f',paper:'#efe9ea',ink:'#141014',blush:'#e8c6d6'}];
+const TPL=[['','空白開始'],
+ ['創作筆記',{title:'【創作筆記】作品名稱',body:'這件作品的起點是……\n\n## 動機\n\n寫下觸發這件作品的事件、畫面或問題。\n\n## 過程\n\n材料、技法、嘗試與失敗。可以用上方「照片」按鈕插入過程照片。\n\n## 想說的話\n\n希望觀眾帶走的感受或問題。'}],
+ ['展覽紀錄',{title:'【展覽】展覽名稱',body:'展期：\n地點：\n展出作品：\n\n## 關於這次展覽\n\n……\n\n## 現場\n\n（用「照片」按鈕插入現場照片）\n\n## 謝謝\n\n感謝……'}],
+ ['觀展／閱讀心得',{title:'【觀後】名稱',body:'## 看了什麼\n\n……\n\n## 印象最深的一刻\n\n> 一句讓我停下來的話或畫面\n\n## 和我的創作有什麼關係\n\n……'}],
+ ['日常隨筆',{title:'',body:'今天……'}]];
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const arr=k=>k=='education'?D.about.education:D[k];
 const TRK=new Set(['title','medium','description','award','place','detail','work','school','note','name','statement','contactNote','intro','bio','body','caption']);
@@ -242,6 +288,15 @@ function draw(err){
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.t==tab));
   const m=$('main');
   if(tab=='settings')return drawSettings(m,err);
+  pushPreview();
+  if(tab=='look'){
+    drawForm(m,'外觀','Look',D.theme,[['accent','主色（紅色的地方）','color'],['paper','底色（紙張色）','color'],['ink','文字與黑色區塊','color'],['blush','首頁粉色色塊','color'],['heroWords','首頁三個浮動英文字','text','用逗號分開，例：painting, video, object'],['marquee','首頁跑馬燈文字','textarea','用逗號分開，會自動加上 ✕'],['showJournal','顯示「日誌」區塊','check'],['showBts','顯示「幕後花絮」區塊','check']]);
+    const pc=document.createElement('div');pc.className='card';
+    pc.innerHTML=`<p style="margin-top:0"><b>配色模板</b>　點一下套用，右邊預覽會馬上變。不喜歡再點「原版」就回來。</p><div class="presets">${PRESETS.map((x,i)=>`<button type="button" class="preset" data-p="${i}"><i>${[x.accent,x.paper,x.ink,x.blush].map(c=>`<b style="background:${c}"></b>`).join('')}</i>${x.n}</button>`).join('')}</div>`;
+    m.querySelector('.card').before(pc);
+    pc.onclick=e=>{const b=e.target.closest('.preset');if(!b)return;const x=PRESETS[+b.dataset.p];Object.assign(D.theme,{accent:x.accent,paper:x.paper,ink:x.ink,blush:x.blush});touch();draw()};
+    return;
+  }
   if(tab=='site')return drawForm(m,'基本資料','Site',D.site,[['email','聯絡 Email','email'],['cusdisAppId','日誌留言 Cusdis App ID','text','在 cusdis.com 建立網站後複製 App ID 貼在這裡；留空＝留言區顯示「即將開放」'],['statement','首頁英文簡介','textarea'],['years','作品年份範圍','text','例：2022 — 2026'],['city','所在城市','text'],['contactNote','聯絡頁說明文字','text']]);
   if(tab=='about'){
     drawForm(m,'關於','About',D.about,[['intro','開頭一句（粗體）','text'],['bio','自我介紹','textarea','空一行可以分段']]);
@@ -281,7 +336,7 @@ function fieldHTML(o,f){
   }
   const v=o[key]??'';const id='f_'+key;
   if(type=='check')return `<label class="chk"><input type="checkbox" id="${id}" ${v?'checked':''}>${label}</label>`;
-  if(type=='image')return `<div class="imgbox"><img id="${id}_pv" src="${esc(imgSrc(v))}" alt="" ${v?'':'style="visibility:hidden"'}><div><label class="btn sm" style="cursor:pointer">選擇圖片<input type="file" id="${id}" accept="image/*" hidden></label><div class="hint" style="margin:6px 0 0" id="${id}_n">${v?esc(v.split('/').pop()):'尚未選擇'}</div></div></div>`;
+  if(type=='image')return `<span style="display:block;font-weight:700;font-size:14px;margin-bottom:4px">${label}</span><div class="imgbox"><img id="${id}_pv" src="${esc(imgSrc(v))}" alt="" ${v?'':'style="visibility:hidden"'}><div><label class="btn sm" style="cursor:pointer">選擇圖片<input type="file" id="${id}" accept="image/*" hidden></label><div class="hint" style="margin:6px 0 0" id="${id}_n">${v?esc(v.split('/').pop()):'尚未選擇'}</div></div></div>`;
   let inp;
   if(type=='textarea')inp=`<textarea id="${id}">${esc(v)}</textarea>`;
   else if(type=='select')inp=`<select id="${id}">${ph().map(([val,n])=>`<option value="${esc(val)}" ${val==v?'selected':''}>${esc(n)}</option>`).join('')}</select>`;
@@ -298,8 +353,12 @@ function readFields(o,fields){
 function edit(k,i){
   const s=S[k],a=arr(k),isNew=i<0;
   const o=isNew?s.blank():JSON.parse(JSON.stringify(a[i]));
+  if(k=='journal'&&!o.id)o.id=(o.date||today()).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6);
   $('dTitle').textContent=(isNew?'新增':'編輯')+s.label;
-  $('dBody').innerHTML=s.fields.map(f=>fieldHTML(o,f)).join('');
+  $('dBody').innerHTML=(k=='journal'?`<div class="tpl"><b>模板</b><select id="tplSel">${TPL.map(([n,x],j)=>`<option value="${j}">${j?n:'從模板開始寫…'}</option>`).join('')}</select></div>`:'')+s.fields.map(f=>fieldHTML(o,f)).join('');
+  const live=()=>{const c=JSON.parse(JSON.stringify(o));readFields(c,s.fields);pvOverride={k,i,o:c};pushPreview()};
+  $('dBody').oninput=$('dBody').onchange=live;
+  if(k=='journal')journalTools(o,live);
   const fi=$('f_image');
   if(fi)fi.onchange=async()=>{
     const file=fi.files[0];if(!file)return;
@@ -307,12 +366,13 @@ function edit(k,i){
     const blob=await shrink(file);
     const path=`img/uploads/${Date.now()}-${slug(($('f_title')||{}).value||file.name)}.jpg`;
     pending.set(path,{blob,url:URL.createObjectURL(blob)});
-    o.image=path;const pv=$('f_image_pv');pv.src=pending.get(path).url;pv.style.visibility='';
+    o.image=path;live();const pv=$('f_image_pv');pv.src=pending.get(path).url;pv.style.visibility='';
     $('f_image_n').textContent=`新圖片（${Math.round(blob.size/1024)} KB）`;
   };
   const dlg=$('dlg');
   dlg.onclose=()=>{
-    if(dlg.returnValue!='ok')return;
+    pvOverride=null;
+    if(dlg.returnValue!='ok'){pushPreview();return}
     readFields(o,s.fields);
     if(k=='categories'&&!o.id)o.id=slug(o.name);
     if(k=='journal'&&!o.id)o.id=(o.date||today()).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6);
@@ -320,7 +380,7 @@ function edit(k,i){
     if(isNew)a.unshift(o);else a[i]=o;
     touch();draw();
   };
-  $('dform').onsubmit=null;dlg.returnValue='';dlg.showModal();
+  $('dform').onsubmit=null;dlg.returnValue='';dlg.showModal();live();
 }
 function drawForm(m,label,en,obj,fields){
   m.innerHTML=`<h2>${en}<small>${label}</small></h2><p class="hint">改完會自動記下，最後按下方「發布到網站」。</p><div class="card">${fields.map(f=>fieldHTML(obj,f)).join('')}</div>`;
@@ -353,6 +413,65 @@ function drawSettings(m,err){
   if($('out'))$('out').onclick=()=>{if(dirty&&!confirm('還有未發布的修改，確定登出？'))return;cfg.token='';saveCfg();location.reload()};
   if($('bk'))$('bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,2)],{type:'application/json'}));a.download=`content-backup-${new Date().toISOString().slice(0,10)}.json`;a.click()};
   m.oninput=m.onchange=null;
+}
+/* ---------- live preview ---------- */
+const pvD=$('pvD'),pv=$('pv');let pvReady=false,pvOverride=null,pvTimer=0,pvLast='',pvLoaded=false;
+const HASH={works:'#works',journal:'#journal',bts:'#bts',exhibitions:'#exhibitions',awards:'#exhibitions',about:'#about',site:'#home',look:'#home',categories:'#works',settings:'#home'};
+function pvHash(){if(pvOverride){const {k,o}=pvOverride;if(k=='journal')return '#journal/'+o.id;return HASH[k]||'#home'}return HASH[tab]||'#home'}
+function pushPreview(){
+  if(!pvD.open||!pvReady||!D)return;clearTimeout(pvTimer);
+  pvTimer=setTimeout(()=>{
+    const c=JSON.parse(JSON.stringify(D));
+    if(pvOverride){const {k,i,o}=pvOverride;const a=k=='education'?c.about.education:c[k];if(a){if(i<0)a.unshift(o);else a[i]=o}}
+    let str=JSON.stringify(c);for(const [path,p] of pending)str=str.split(path).join(p.url);
+    const h=pvHash(),send=h!==pvLast?h:'';pvLast=h;
+    pv.contentWindow.postMessage({type:'lyj-preview',data:JSON.parse(str),hash:send},location.origin);
+  },120);
+}
+addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.type=='lyj-preview-ready'){pvReady=true;pvLast='';pushPreview()}});
+function pvLoad(){pvReady=false;pv.src=`./?preview=1&lang=${$('pvLang').value}#home`;pvLoaded=true}
+const wide=()=>matchMedia('(min-width:1100px)').matches;
+function pvOpen(modal){
+  if(!pvLoaded)pvLoad();
+  if(pvD.open)pvD.close();
+  pvD.classList.toggle('phone',!wide()?false:pvD.classList.contains('phone'));
+  if(modal||!wide()){document.body.classList.remove('split');pvD.showModal()}else{document.body.classList.add('split');pvD.show()}
+  $('pvT').classList.add('on');pvLast='';pushPreview();
+}
+function pvClose(){pvD.close();document.body.classList.remove('split');$('pvT').classList.remove('on')}
+$('pvT').onclick=()=>pvD.open?pvClose():pvOpen(false);
+$('pvFab').onclick=()=>pvOpen(true);
+$('dPv').onclick=()=>{if(wide()&&document.body.classList.contains('split'))return;pvOpen(true)};
+$('pvX').onclick=()=>{if(wide()&&document.body.classList.contains('split'))pvClose();else{pvD.close();if(wide()&&$('pvT').classList.contains('on'))pvOpen(false);else $('pvT').classList.remove('on')}};
+$('pvLang').onchange=pvLoad;
+$('pvPhone').onclick=()=>{pvD.classList.add('phone');$('pvPhone').classList.add('on');$('pvDesk').classList.remove('on')};
+$('pvDesk').onclick=()=>{pvD.classList.remove('phone');$('pvDesk').classList.add('on');$('pvPhone').classList.remove('on')};
+pvD.addEventListener('cancel',e=>{if(document.body.classList.contains('split'))e.preventDefault()});
+$('pvT').addEventListener('click',()=>localStorage.setItem('lyj-pv',pvD.open?'1':'0'));
+
+/* ---------- journal writing tools ---------- */
+function journalTools(o,live){
+  const ta=$('f_body');if(!ta)return;
+  const tb=document.createElement('div');tb.className='tb';
+  tb.innerHTML=`<button type="button" data-x="h">小標題</button><button type="button" data-x="b">粗體</button><button type="button" data-x="q">引言</button><button type="button" data-x="a">連結</button><label>照片<input type="file" accept="image/*" hidden id="bodyImg"></label><button type="button" data-x="hr">分隔線</button>`;
+  ta.before(tb);
+  const put=(before,after='',ph='')=>{const a=ta.selectionStart,b=ta.selectionEnd,sel=ta.value.slice(a,b)||ph;
+    ta.setRangeText(before+sel+after,a,b,'end');ta.focus();ta.dispatchEvent(new Event('input',{bubbles:true}))};
+  const blk=()=>{const a=ta.selectionStart;const pre=ta.value.slice(0,a);return pre&&!/\n\n$/.test(pre)?(pre.endsWith('\n')?'\n':'\n\n'):''};
+  tb.onclick=e=>{const x=e.target.closest('button')?.dataset.x;if(!x)return;
+    if(x=='h')put(blk()+'## ','\n\n','小標題');
+    if(x=='b')put('**','**','粗體文字');
+    if(x=='q')put(blk()+'> ','\n\n','引用的一句話');
+    if(x=='hr')put(blk()+'---\n\n');
+    if(x=='a'){const u=prompt('貼上網址（https://…）');if(u&&/^https?:\/\//.test(u.trim()))put('[',`](${u.trim()})`,'連結文字')}
+  };
+  $('bodyImg').onchange=async e=>{const f=e.target.files[0];if(!f)return;const blob=await shrink(f);
+    const path=`img/uploads/${Date.now()}-${slug(f.name.replace(/\.[^.]+$/,''))}.jpg`;pending.set(path,{blob,url:URL.createObjectURL(blob)});
+    put(blk()+'![','](' + path + ')\n\n','照片說明（可留白）');e.target.value=''};
+  const ts=$('tplSel');
+  if(ts)ts.onchange=()=>{const x=(TPL[+ts.value]||[])[1];if(!x){return}
+    if(ta.value.trim()&&!confirm('套用模板會取代目前的內文，確定嗎？')){ts.value='0';return}
+    ta.value=x.body;if(x.title&&!$('f_title').value.trim())$('f_title').value=x.title;live()};
 }
 $('tabs').onclick=e=>{const t=e.target.closest('.tab');if(!t)return;tab=t.dataset.t;draw();scrollTo(0,0)};
 load();

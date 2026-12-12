@@ -328,7 +328,7 @@ header .lang{margin-left:auto}
 /* ---- mobile version: bottom tab bar ---- */
 .tabbar{display:none}
 @media(max-width:760px){
- .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--blk);color:var(--cream);padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-top:2px solid var(--red)}
+ .tabbar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--blk);color:var(--cream);padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-top:2px solid var(--red)}
  .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:50px;text-decoration:none;font:400 15px/1 Anton,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#a59d95}
  .tabbar a small{font:400 10px/1 "Space Mono",monospace;letter-spacing:0;text-transform:none}
  .tabbar a.on{color:#fff}.tabbar a.on::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);margin-bottom:2px}
@@ -365,6 +365,8 @@ header .lang{margin-left:auto}
 .pbody h3{font:900 24px/1.4 "Noto Sans TC",sans-serif;margin:1.8em 0 .6em;padding-left:12px;border-left:4px solid var(--red)}
 .pbody blockquote{margin:1.4em 0;padding:4px 0 4px 18px;border-left:2px solid var(--ink);font-weight:700}
 .pbody a{color:var(--red);word-break:break-all}
+.pbody figure.inl{margin:2em 0}.pbody figure.inl figcaption{color:var(--mute);margin-top:8px}
+.pbody hr{border:0;margin:2.4em auto;width:60px;border-top:3px solid var(--red)}
 .ptools{max-width:760px;margin:28px auto 0;display:flex;gap:10px;flex-wrap:wrap;padding-top:22px;border-top:1px solid var(--line)}
 .cmt{max-width:760px;margin:48px auto 0}
 .cmt h3{font-size:clamp(40px,6vw,72px);margin:0;border-bottom:2px solid var(--ink);padding-bottom:6px}
@@ -435,7 +437,7 @@ header .lang{margin-left:auto}
   <div class="hero2">
     <div class="haze2 disp" aria-hidden="true">LAIYUJU</div>
     <h1 class="crisp">lai yu ju</h1>
-    <span class="lbl l1">painting</span><span class="lbl l2">video</span><span class="lbl l3">object</span>
+    <span class="lbl l1" id="hl1">painting</span><span class="lbl l2" id="hl2">video</span><span class="lbl l3" id="hl3">object</span>
     <span class="big2 disp" aria-hidden="true">artist</span>
     <svg class="ast draw" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path pathLength="1" d="M8 30c12-10 26-16 40-12M12 14c14 8 30 20 44 36M40 6c-4 16-2 34 6 48M6 46c18-8 40-22 66-28M20 8c10 18 32 34 52 36M14 34c18 4 38 2 56-10"/></svg>
   </div>
@@ -445,7 +447,7 @@ header .lang{margin-left:auto}
     <a href="#about">about</a><a href="#exhibitions">exhibitions</a><a href="#journal">journal</a><a href="#contact">contact</a>
   </nav>
 
-  <div class="band" aria-hidden="true"><div class="track mono"><span>Non-representational painting ✕ Experimental video ✕ Mixed media ✕ New media ✕ Taipei ✕ </span><span>Non-representational painting ✕ Experimental video ✕ Mixed media ✕ New media ✕ Taipei ✕ </span></div></div>
+  <div class="band" aria-hidden="true"><div class="track mono" id="mq"><span>Non-representational painting ✕ Experimental video ✕ Mixed media ✕ New media ✕ Taipei ✕ </span><span>Non-representational painting ✕ Experimental video ✕ Mixed media ✕ New media ✕ Taipei ✕ </span></div></div>
 
   <div class="lower">
     <div class="vword disp" aria-hidden="true">Selected</div>
@@ -560,6 +562,7 @@ header .lang{margin-left:auto}
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let D=null,W=[],cats=[];
+const PV=new URLSearchParams(location.search).has('preview');
 const UI={
  zh:{s_works2:'作品',s_exh2:'展覽',m_home:'首頁',m_works:'作品',m_about:'關於',m_exhibitions:'展覽與獎項',m_contact:'聯絡',s_works:'作品',s_exh:'展覽',all:'全部',count:'{n} 件作品｜點作品看大圖與說明',view:'看作品 →',seeAward:'看得獎作品 →',copy:'複製 Email',copied:'已複製 ✓',copyFail:'請長按 Email 複製',back:'← 回到作品',prev:'← 上一件',close:'關閉',next:'下一件 →',shows:'{n} shows',awardLbl:'Award',m_journal:'日誌',m_bts:'幕後花絮',s_journal:'日誌',s_bts:'幕後花絮',journalLead:'創作筆記與想法分享',read:'閱讀全文 →',noPosts:'第一篇日誌即將發布。',noPhotos:'幕後照片即將更新。',photos:'{n} 張照片',share:'分享這篇',shared:'已複製連結 ✓',allPosts:'← 所有日誌',s_cmt:'留言',cmtSoon:'留言功能即將開放，想聊聊可以先寫信給我。',cmtOff:'這篇文章沒有開放留言。',cmtHint:'歡迎留下你的想法，留言經審核後顯示。',cmtHintG:'使用 GitHub 帳號登入即可留言。',newer:'← 較新',older:'較舊 →',prev2:'← 上一張',next2:'下一張 →',write:'寫信給我',min:'{n} 分鐘閱讀',notFound:'找不到這篇文章。'},
  en:{s_works2:'Works',s_exh2:'Shows',m_home:'Index',m_works:'Selected works',m_about:'Profile',m_exhibitions:'Shows & awards',m_contact:'Get in touch',s_works:'',s_exh:'',all:'All',count:'{n} works | tap a work to view',view:'View work →',seeAward:'See the awarded work →',copy:'Copy email',copied:'Copied ✓',copyFail:'Press and hold to copy',back:'← Back to works',prev:'← Previous',close:'Close',next:'Next →',shows:'{n} shows',awardLbl:'Award',m_journal:'Notes & essays',m_bts:'In the studio',s_journal:'',s_bts:'',journalLead:'Studio notes and essays',read:'Read more →',noPosts:'The first entry is coming soon.',noPhotos:'Studio photos are coming soon.',photos:'{n} photos',share:'Share',shared:'Link copied ✓',allPosts:'← All entries',s_cmt:'',cmtSoon:'Comments open soon. In the meantime, feel free to write to me.',cmtOff:'Comments are closed for this entry.',cmtHint:'Leave a note. Comments appear after approval.',cmtHintG:'Sign in with GitHub to comment.',newer:'← Newer',older:'Older →',prev2:'← Previous',next2:'Next →',write:'Write to me',min:'{n} min read',notFound:'Entry not found.'},
@@ -603,7 +606,7 @@ function paint(){
   document.querySelectorAll('.lang button').forEach(b=>{b.classList.toggle('on',b.dataset.lang==lang);b.setAttribute('aria-pressed',b.dataset.lang==lang)});
   const S=D.site||{};
   document.querySelectorAll('[data-f]').forEach(el=>el.textContent=L(S,el.dataset.f));
-  W=(D.works||[]).filter(w=>!w.hidden);
+  W=(D.works||[]).filter(w=>PV||!w.hidden);
   cats=[['all',t('all')],...(D.categories||[]).map(c=>[c.id,L(c,'name')])];
   $('hc').textContent=W.length;
   $('hcat').textContent=new Set(W.map(w=>w.category)).size;
@@ -616,22 +619,44 @@ function paint(){
   $('awardBox').innerHTML=aw.map(a=>`<div class="award" style="margin-bottom:12px"><div class="mono">${esc(t('awardLbl'))} · ${esc(a.year)}</div><div class="disp">${esc(a.title)}</div><p style="margin:0">${esc(L(a,'detail'))}<br>${lang=='zh'?esc(a.work):'<i>'+esc(L(a,'work')).replace(/^《|》$/g,'')+'</i>'}</p></div>`).join('');
   $('seeAward').hidden=!W.some(w=>w.award);
   const em=S.email||'';$('mailto').href='mailto:'+em;
-  J=(D.journal||[]).filter(p=>!p.hidden&&p.id).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
-  B=(D.bts||[]).filter(x=>!x.hidden&&x.image);
+  J=(D.journal||[]).filter(p=>(PV||!p.hidden)&&p.id).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  B=(D.bts||[]).filter(x=>(PV||!x.hidden)&&x.image);
+  applyTheme();
   render();renderJournal();renderBts();
   if(curPost)renderPost(curPost);
+}
+/* ---------- look (set in the admin's 外觀 tab) ---------- */
+function applyTheme(){
+  const T=D.theme||{},rs=document.documentElement.style,hex=v=>/^#[0-9a-f]{6}$/i.test(v||'');
+  if(hex(T.accent))rs.setProperty('--red',T.accent);else rs.removeProperty('--red');
+  if(hex(T.paper)){rs.setProperty('--cream',T.paper);rs.setProperty('--paper',`light-dark(${T.paper},#151312)`)}else{rs.removeProperty('--cream');rs.removeProperty('--paper')}
+  if(hex(T.blush))rs.setProperty('--blush',T.blush);else rs.removeProperty('--blush');
+  if(hex(T.ink)){rs.setProperty('--blk',T.ink);rs.setProperty('--ink',`light-dark(${T.ink},#f1ebe4)`)}else{rs.removeProperty('--blk');rs.removeProperty('--ink')}
+  const lb=String(T.heroWords||'').split(/[,，、]/).map(x=>x.trim()).filter(Boolean);
+  ['hl1','hl2','hl3'].forEach((id,i)=>{const el=$(id);el.dataset.d=el.dataset.d||el.textContent;el.textContent=lb[i]||el.dataset.d});
+  const mq=$('mq');mq.dataset.d=mq.dataset.d||mq.firstElementChild.textContent;
+  const mt=T.marquee?String(T.marquee).split(/[,，、\n]/).map(x=>x.trim()).filter(Boolean).join(' ✕ ')+' ✕ ':mq.dataset.d;
+  mq.querySelectorAll('span').forEach(x=>x.textContent=mt);
+  const sh={journal:T.showJournal!==false,bts:T.showBts!==false};
+  for(const k in sh)document.querySelectorAll(`a[href="#${k}"]`).forEach(a=>{(a.closest('li')||a).hidden=!sh[k]});
+  document.querySelector('a.next[href="#journal"]')?.setAttribute('href',sh.journal?'#journal':sh.bts?'#bts':'#contact');
+  document.querySelector('#journal a.next')?.setAttribute('href',sh.bts?'#bts':'#contact');
 }
 /* ---------- journal ---------- */
 let J=[],B=[],curPost=null,bi=0;
 const fmtDate=d=>{if(!d)return'';const x=new Date(d+'T12:00:00');if(isNaN(x))return esc(d);return x.toLocaleDateString(lang=='zh'?'zh-TW':lang=='fr'?'fr-FR':'en-GB',{year:'numeric',month:'long',day:'numeric'})};
-const plain=s=>String(s||'').replace(/^##\s*/gm,'').replace(/\s+/g,' ').trim();
+const plain=s=>String(s||'').replace(/^!\[[^\]]*\]\([^)]*\)$/gm,'').replace(/\*\*/g,'').replace(/^(##|>)\s*/gm,'').replace(/^-{3,}$/gm,'').replace(/\s+/g,' ').trim();
 const excerpt=s=>{const t=plain(s);const n=lang=='zh'?80:180;return t.length>n?t.slice(0,n).replace(/[\s,，。.;；:：]+$/,'')+'…':t};
 const readMin=s=>{const t=plain(s);return Math.max(1,Math.round(lang=='zh'?t.length/400:t.split(' ').length/220))};
+const inl=b=>esc(b).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/(^|[^"=])(https?:\/\/[^\s<]+)/g,'$1<a href="$2" target="_blank" rel="noopener">$2</a>').replace(/\n/g,'<br>');
 function bodyHTML(s){
   return String(s||'').split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean).map(b=>{
     if(/^##\s+/.test(b))return `<h3>${esc(b.replace(/^##\s+/,''))}</h3>`;
+    const im=b.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
+    if(im)return `<figure class="inl"><img src="${esc(im[2])}" alt="${esc(im[1])}" loading="lazy">${im[1]?`<figcaption class="mono">${esc(im[1])}</figcaption>`:''}</figure>`;
+    if(/^(-{3,}|\*{3,})$/.test(b))return '<hr>';
     if(/^>\s?/.test(b))return `<blockquote>${esc(b.replace(/^>\s?/gm,'')).replace(/\n/g,'<br>')}</blockquote>`;
-    return `<p>${esc(b).replace(/\n/g,'<br>').replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')}</p>`}).join('');
+    return `<p>${inl(b)}</p>`}).join('');
 }
 function renderJournal(){
   $('jlist').innerHTML=J.length?J.map((p,i)=>`<a class="jcard${p.image?'':' noimg'}" href="#journal/${esc(p.id)}">${p.image?`<figure><img src="${esc(p.image)}" alt="" loading="lazy"></figure>`:''}<div class="jt"><span class="mono">${String(J.length-i).padStart(2,'0')} · ${fmtDate(p.date)}</span><h3>${esc(L(p,'title'))}</h3><p>${esc(excerpt(L(p,'body')))}</p><span class="go">${esc(t('read'))}</span></div></a>`).join(''):`<p class="empty mono">${esc(t('noPosts'))}</p>`;
@@ -713,7 +738,13 @@ function route(){
   reveal(document.getElementById(p));
 }
 addEventListener('hashchange',route);
-load().then(route);
+if(PV){
+  addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.type!=='lyj-preview')return;
+    const y=scrollY,first=!D;D=e.data.data;paint();
+    if(e.data.hash&&e.data.hash!==location.hash){history.replaceState(null,'',location.pathname+location.search+e.data.hash);route()}else{if(first)route();scrollTo(0,y)}
+    document.querySelectorAll('.rv').forEach(x=>x.classList.add('in'))});
+  parent.postMessage({type:'lyj-preview-ready'},location.origin);
+}else load().then(route);
 }
 </script>
 </body>
