@@ -12,22 +12,24 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#c8161d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8161d'/%3E%3Ctext x='32' y='45' font-family='Arial Black,Arial,sans-serif' font-size='34' font-weight='900' text-anchor='middle' fill='%23eee8e1'%3EL.%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Lai Yu Ju","alternateName":"賴昱汝","jobTitle":"Artist","birthDate":"2004","nationality":"Taiwan","url":"https://laiuneamelibre.github.io/laiyujuportfolio/","alumniOf":"Yuan Ze University","affiliation":"Taipei National University of the Arts"}</script>
 <meta name="claude:search" content="An artist portfolio website in an editorial poster style. A standalone home page of English type set in flat red, black and off-white colour blocks leads through a menu to separate Works, About, Exhibitions, Journal, Behind the Scenes and Contact pages; journal posts take reader comments. Visitors filter works by category, open each in a full-screen viewer and copy the contact email.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans:wght@400;700;900&family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--paper:light-dark(#eee8e1,#151312);--ink:light-dark(#111,#f1ebe4);--mute:light-dark(#6d655e,#a59d95);--line:light-dark(#d6cdc3,#2e2a27);--red:#c8161d;--blk:#111;--cream:#eee8e1;--blush:#e7c4bd}
+:root{--sans:"Noto Sans TC";color-scheme:light dark;--paper:light-dark(#eee8e1,#151312);--ink:light-dark(#111,#f1ebe4);--mute:light-dark(#6d655e,#a59d95);--line:light-dark(#d6cdc3,#2e2a27);--red:#c8161d;--blk:#111;--cream:#eee8e1;--blush:#e7c4bd}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root:lang(en),:root:lang(fr){--sans:"Noto Sans","Noto Sans TC"}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 var(--sans),system-ui,sans-serif;overflow-x:clip}
 img{display:block;width:100%;height:auto}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .mono{font:400 12px/1.5 "Space Mono",monospace}
-.disp{font-family:Anton,"Noto Sans TC",sans-serif;font-weight:400;line-height:.95;text-transform:uppercase}
+.disp{font-family:Anton,var(--sans),sans-serif;font-weight:400;line-height:.95;text-transform:uppercase}
 .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
 .note{background:var(--blk);color:var(--cream);text-align:center;padding:7px 12px}
 .note label{display:inline-flex;align-items:center;gap:6px;margin-inline-start:10px;cursor:pointer}
@@ -78,7 +80,7 @@ body.at-home header,body.at-home footer{display:none}
 .big2{position:absolute;right:20px;top:10px;font-size:13px;letter-spacing:.3em;color:var(--blk)}
 .ast{position:absolute;width:clamp(56px,7vw,90px);right:30%;top:4%;color:var(--blk)}
 .bignav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px;padding:12px 22px;border-bottom:1px solid var(--blk)}
-.bignav a{position:relative;font:700 clamp(22px,3.2vw,40px)/1 "Noto Sans TC",sans-serif;letter-spacing:-.01em;min-height:48px;display:flex;align-items:center;padding:0 6px}
+.bignav a{position:relative;font:700 clamp(22px,3.2vw,40px)/1 var(--sans),sans-serif;letter-spacing:-.01em;min-height:48px;display:flex;align-items:center;padding:0 6px}
 .bignav a:hover{color:var(--red)}
 .bignav svg{position:absolute;left:-14%;top:-18%;width:128%;height:136%;color:var(--red);pointer-events:none}
 .band{background:var(--red);color:#fff;overflow:hidden;border-radius:999px;margin:16px 22px}
@@ -130,7 +132,7 @@ a.cb{text-decoration:none}a.cb:hover{filter:brightness(1.05)}
 .ph .mono a{color:var(--mute)}
 .head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:6px 0 24px;border-bottom:2px solid var(--ink);padding-bottom:10px}
 .head h2{font-size:clamp(56px,12vw,128px);margin:0}
-.head h2 small{font:900 .26em/1 "Noto Sans TC";margin-inline-start:12px;letter-spacing:.08em;vertical-align:middle}
+.head h2 small{font:900 .26em/1 var(--sans);margin-inline-start:12px;letter-spacing:.08em;vertical-align:middle}
 .next{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:56px 0 24px;padding:22px;background:var(--blk);color:var(--cream);text-decoration:none}
 .next .disp{font-size:clamp(36px,7vw,72px)}
 .next:hover .arr{transform:translateX(6px)}
@@ -338,7 +340,7 @@ header .lang{margin-left:auto}
  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
  header .wrap{height:56px}
  header .lang button{min-width:34px;min-height:30px;padding:0 6px}
- .pright .lang button{min-width:34px;min-height:30px}
+ .pright .lang button{min-width:38px;min-height:36px}
  .pmedia{display:none}
  .next{margin-bottom:12px}
  dialog{max-height:calc(100dvh - 0px)}
@@ -354,18 +356,18 @@ header .lang{margin-left:auto}
 .jcard img{height:100%;object-fit:cover;transition:transform .6s var(--ease,ease)}
 .jcard:hover img{transform:scale(1.04)}
 .jcard .mono{color:var(--red)}
-.jcard h3{font:900 clamp(24px,3.2vw,44px)/1.2 "Noto Sans TC",sans-serif;margin:8px 0 10px;letter-spacing:.01em}
+.jcard h3{font:900 clamp(24px,3.2vw,44px)/1.2 var(--sans),sans-serif;margin:8px 0 10px;letter-spacing:.01em}
 .jcard p{margin:0 0 12px;color:var(--mute);max-width:62ch}
 .jcard .go{font-weight:700;color:var(--red)}
 .jcard:hover h3{color:var(--red)}
 .empty{padding:48px 0;color:var(--mute);font-size:14px}
 .post{max-width:760px;margin:20px auto 0}
 .post header .mono{color:var(--red)}
-.post h1{font:900 clamp(34px,5.4vw,72px)/1.15 "Noto Sans TC",sans-serif;margin:10px 0 28px;letter-spacing:.01em}
+.post h1{font:900 clamp(34px,5.4vw,72px)/1.15 var(--sans),sans-serif;margin:10px 0 28px;letter-spacing:.01em}
 .post .cover{margin:0 0 32px}
 .pbody{font-size:18px;line-height:1.95}
 .pbody p{margin:0 0 1.3em}
-.pbody h3{font:900 24px/1.4 "Noto Sans TC",sans-serif;margin:1.8em 0 .6em;padding-left:12px;border-left:4px solid var(--red)}
+.pbody h3{font:900 24px/1.4 var(--sans),sans-serif;margin:1.8em 0 .6em;padding-left:12px;border-left:4px solid var(--red)}
 .pbody blockquote{margin:1.4em 0;padding:4px 0 4px 18px;border-left:2px solid var(--ink);font-weight:700}
 .pbody a{color:var(--red);word-break:break-all}
 .pbody figure.inl{margin:2em 0}.pbody figure.inl figcaption{color:var(--mute);margin-top:8px}
@@ -373,7 +375,7 @@ header .lang{margin-left:auto}
 .ptools{max-width:760px;margin:28px auto 0;display:flex;gap:10px;flex-wrap:wrap;padding-top:22px;border-top:1px solid var(--line)}
 .cmt{max-width:760px;margin:48px auto 0}
 .cmt h3{font-size:clamp(40px,6vw,72px);margin:0;border-bottom:2px solid var(--ink);padding-bottom:6px}
-.cmt h3 small{font:900 .3em/1 "Noto Sans TC";margin-inline-start:10px}
+.cmt h3 small{font:900 .3em/1 var(--sans);margin-inline-start:10px}
 .cnote{color:var(--mute);margin:12px 0 18px}
 #cbox{min-height:40px}
 .pnav{max-width:760px;margin:40px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -402,6 +404,12 @@ header .lang{margin-left:auto}
  .heart{display:none}
 }
 @media(min-width:761px) and (max-width:1100px){nav.top a{padding:0 8px;font-size:15px}}
+
+.lang button{min-height:36px}
+.jcard p,.jcard h3,.post h1,.pbody{overflow-wrap:anywhere}
+@media(min-width:761px) and (max-width:1100px){.hero2{height:min(calc(100vh - 250px),72vw);min-height:420px}}
+.cb[data-m="6"]{}
+@media(max-width:760px){.blocks .cb[data-m="6"]{grid-column:1/-1}.blocks .cb[data-m="3"]{grid-column:span 3}}
 </style>
 </head>
 <body>
@@ -569,7 +577,7 @@ const PV=new URLSearchParams(location.search).has('preview');
 const UI={
  zh:{tab_exh:'展覽與獎項',s_works2:'作品',s_exh2:'展覽',m_home:'首頁',m_works:'作品',m_about:'關於',m_exhibitions:'展覽與獎項',m_contact:'聯絡',s_works:'作品',s_exh:'展覽',all:'全部',count:'{n} 件作品｜點作品看大圖與說明',view:'看作品 →',seeAward:'看得獎作品 →',copy:'複製 Email',copied:'已複製 ✓',copyFail:'請長按 Email 複製',back:'← 回到作品',prev:'← 上一件',close:'關閉',next:'下一件 →',shows:'{n} shows',awardLbl:'Award',m_journal:'日誌',m_bts:'幕後花絮',s_journal:'日誌',s_bts:'幕後花絮',journalLead:'創作筆記與想法分享',read:'閱讀全文 →',noPosts:'第一篇日誌即將發布。',noPhotos:'幕後照片即將更新。',photos:'{n} 張照片',share:'分享這篇',shared:'已複製連結 ✓',allPosts:'← 所有日誌',s_cmt:'留言',cmtSoon:'留言功能即將開放，想聊聊可以先寫信給我。',cmtOff:'這篇文章沒有開放留言。',cmtHint:'歡迎留下你的想法，留言經審核後顯示。',cmtHintG:'使用 GitHub 帳號登入即可留言。',newer:'← 較新',older:'較舊 →',prev2:'← 上一張',next2:'下一張 →',write:'寫信給我',min:'{n} 分鐘閱讀',notFound:'找不到這篇文章。'},
  en:{tab_exh:'Shows & awards',s_works2:'Works',s_exh2:'Shows',m_home:'Index',m_works:'Selected works',m_about:'Profile',m_exhibitions:'Shows & awards',m_contact:'Get in touch',s_works:'',s_exh:'',all:'All',count:'{n} works | tap a work to view',view:'View work →',seeAward:'See the awarded work →',copy:'Copy email',copied:'Copied ✓',copyFail:'Press and hold to copy',back:'← Back to works',prev:'← Previous',close:'Close',next:'Next →',shows:'{n} shows',awardLbl:'Award',m_journal:'Notes & essays',m_bts:'In the studio',s_journal:'',s_bts:'',journalLead:'Studio notes and essays',read:'Read more →',noPosts:'The first entry is coming soon.',noPhotos:'Studio photos are coming soon.',photos:'{n} photos',share:'Share',shared:'Link copied ✓',allPosts:'← All entries',s_cmt:'',cmtSoon:'Comments open soon. In the meantime, feel free to write to me.',cmtOff:'Comments are closed for this entry.',cmtHint:'Leave a note. Comments appear after approval.',cmtHintG:'Sign in with GitHub to comment.',newer:'← Newer',older:'Older →',prev2:'← Previous',next2:'Next →',write:'Write to me',min:'{n} min read',notFound:'Entry not found.'},
- fr:{tab_exh:'Expos et prix',s_works2:'Œuvres',s_exh2:'Expos',m_home:'Accueil',m_works:'Œuvres',m_about:'À propos',m_exhibitions:'Expositions et prix',m_contact:'Contact',s_works:'Œuvres',s_exh:'Expositions',all:'Tout',count:'{n} œuvres | touchez une œuvre pour la voir',view:"Voir l'œuvre →",seeAward:"Voir l'œuvre primée →",copy:"Copier l'e-mail",copied:'Copié ✓',copyFail:'Appuyez longuement pour copier',back:'← Retour aux œuvres',prev:'← Précédente',close:'Fermer',next:'Suivante →',shows:'{n} expos',awardLbl:'Prix',m_journal:'Journal',m_bts:'Coulisses',s_journal:'Journal',s_bts:'Coulisses',journalLead:'Notes d’atelier et réflexions',read:'Lire la suite →',noPosts:'Le premier texte arrive bientôt.',noPhotos:'Les photos d’atelier arrivent bientôt.',photos:'{n} photos',share:'Partager',shared:'Lien copié ✓',allPosts:'← Tous les textes',s_cmt:'Commentaires',cmtSoon:'Les commentaires ouvrent bientôt. En attendant, écrivez-moi.',cmtOff:'Les commentaires sont fermés pour ce texte.',cmtHint:'Laissez un mot. Les commentaires s’affichent après validation.',cmtHintG:'Connectez-vous avec GitHub pour commenter.',newer:'← Plus récent',older:'Plus ancien →',prev2:'← Précédente',next2:'Suivante →',write:'M’écrire',min:'{n} min de lecture',notFound:'Texte introuvable.'}
+ fr:{tab_exh:'Expos et prix',s_works2:'Œuvres',s_exh2:'Expos',m_home:'Accueil',m_works:'Œuvres',m_about:'À propos',m_exhibitions:'Expositions et prix',m_contact:'Contact',s_works:'Œuvres',s_exh:'Expositions',all:'Tout',count:'{n} œuvres | touchez une œuvre pour la voir',view:'Voir l’œuvre →',seeAward:'Voir l’œuvre primée →',copy:'Copier l’e-mail',copied:'Copié ✓',copyFail:'Appuyez longuement pour copier',back:'← Retour aux œuvres',prev:'← Précédente',close:'Fermer',next:'Suivante →',shows:'{n} expos',awardLbl:'Prix',m_journal:'Journal',m_bts:'Coulisses',s_journal:'Journal',s_bts:'Coulisses',journalLead:'Notes d’atelier et réflexions',read:'Lire la suite →',noPosts:'Le premier texte arrive bientôt.',noPhotos:'Les photos d’atelier arrivent bientôt.',photos:'{n} photos',share:'Partager',shared:'Lien copié ✓',allPosts:'← Tous les textes',s_cmt:'Commentaires',cmtSoon:'Les commentaires ouvrent bientôt. En attendant, écrivez-moi.',cmtOff:'Les commentaires sont fermés pour ce texte.',cmtHint:'Laissez un mot. Les commentaires s’affichent après validation.',cmtHintG:'Connectez-vous avec GitHub pour commenter.',newer:'← Plus récent',older:'Plus ancien →',prev2:'← Précédente',next2:'Suivante →',write:'M’écrire',min:'{n} min de lecture',notFound:'Texte introuvable.'}
 };
 const LANGS=['zh','en','fr'];
 let lang=(()=>{const q=new URLSearchParams(location.search).get('lang');if(LANGS.includes(q))return q;
@@ -631,8 +639,9 @@ function tok(v){const ex=D.exhibitions||[],aw=D.awards||[],S=D.site||{};
   return String(v??'').replace(/\{works\}/g,W.length).replace(/\{media\}/g,new Set(W.map(w=>w.category)).size).replace(/\{shows\}/g,ex.length).replace(/\{years\}/g,S.years||'').replace(/\{award\}/g,aw[0]?`${aw[0].title} ${aw[0].year}`:'').replace(/\{city\}/g,S.city||'')}
 function renderBlocks(){
   const bl=(D.blocks&&D.blocks.length?D.blocks:BLKDEF).filter(b=>!b.hidden);
-  $('blocks').innerHTML=bl.map(b=>{const tag=b.link?'a':'div',href=b.link?` href="${esc(/^(#|https?:)/.test(b.link)?b.link:'#'+b.link)}"${/^https?:/.test(b.link)?' target="_blank" rel="noopener"':''}`:'';
-    return `<${tag} class="cb cb-${esc(b.style||'red')}" data-s="${+b.size||3}"${href}><span class="mono">${esc(tok(L(b,'small')))}</span><span class="disp${b.style=='blk'?' n':''}">${esc(tok(L(b,'big')))}</span>${L(b,'note')?`<span class="mono">${esc(tok(L(b,'note'))).replace(/\n/g,'<br>')}</span>`:''}</${tag}>`}).join('');
+  let half=0;const ms=bl.map((b,i)=>{const full=+b.size>=4;if(full){half=0;return 6}half++;const nx=bl[i+1];if(half%2==1&&(!nx||+nx.size>=4))return 6;return 3});
+  $('blocks').innerHTML=bl.map((b,bi)=>{const tag=b.link?'a':'div',href=b.link?` href="${esc(/^(#|https?:)/.test(b.link)?b.link:'#'+b.link)}"${/^https?:/.test(b.link)?' target="_blank" rel="noopener"':''}`:'';
+    return `<${tag} class="cb cb-${esc(b.style||'red')}" data-s="${+b.size||3}" data-m="${ms[bi]}"${href}><span class="mono">${esc(tok(L(b,'small')))}</span><span class="disp${b.style=='blk'?' n':''}">${esc(tok(L(b,'big')))}</span>${L(b,'note')?`<span class="mono">${esc(tok(L(b,'note'))).replace(/\n/g,'<br>')}</span>`:''}</${tag}>`}).join('');
 }
 const navList=()=>{const T=D.theme||{};return (D.nav&&D.nav.length?D.nav:NAVDEF).filter(n=>!(n.id=='journal'&&T.showJournal===false)&&!(n.id=='bts'&&T.showBts===false))};
 const sub=n=>L(n,'name')||t(n.id=='exhibitions'?'m_exhibitions':'m_'+n.id);
