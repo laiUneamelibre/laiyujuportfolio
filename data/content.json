@@ -7,10 +7,14 @@
     "years": "2022 — 2026",
     "statement": "生於2004年，新北市，現就讀於國立台北藝術大學新媒體藝術碩士。\n創作以非具象為基礎，延伸至實驗影像，探索形式與語言的邊界。關注哲學、歷史與社會議題，致力於透過視覺語彙回應時代與結構壓力，並在個體與集體之間尋找批判性的觀看立場。",
     "contactNote": "展覽邀約、合作或作品詢問，歡迎來信。",
-    "statement_en": "",
-    "statement_fr": "",
-    "contactNote_en": "",
-    "contactNote_fr": ""
+    "statement_en": "Lai Yu Ju (b. 2004, New Taipei City) is currently pursuing an MFA in New Media Art at Taipei National University of the Arts.\nGrounded in non-representational practice and extending into experimental moving image, the work probes the boundaries of form and language. Engaging with philosophy, history and social issues, it responds to its time and to structural pressures through a visual vocabulary, seeking a critical way of looking between the individual and the collective.",
+    "statement_fr": "Lai Yu Ju (Nouveau Taipei, 2004) poursuit actuellement un master en arts des nouveaux médias à l’Université nationale des arts de Taipei.\nAncré dans le non-figuratif et prolongé par l’image en mouvement expérimentale, le travail sonde les frontières de la forme et du langage. Attentif à la philosophie, à l’histoire et aux enjeux sociaux, il répond à son époque et aux pressions structurelles par un vocabulaire visuel, en quête d’un regard critique entre l’individu et le collectif.",
+    "contactNote_en": "For exhibitions, collaborations or enquiries about the work, feel free to write.",
+    "contactNote_fr": "Pour une exposition, une collaboration ou une question sur les œuvres, n’hésitez pas à écrire.",
+    "_src": {
+      "statement": "生於2004年，新北市，現就讀於國立台北藝術大學新媒體藝術碩士。\n創作以非具象為基礎，延伸至實驗影像，探索形式與語言的邊界。關注哲學、歷史與社會議題，致力於透過視覺語彙回應時代與結構壓力，並在個體與集體之間尋找批判性的觀看立場。",
+      "contactNote": "展覽邀約、合作或作品詢問，歡迎來信。"
+    }
   },
   "about": {
     "intro": "賴昱汝 LAI YU JU，2004 年生於新北市。",
@@ -19,31 +23,75 @@
       {
         "years": "2026–",
         "school": "國立臺北藝術大學 新媒體藝術學系碩士班",
-        "note": "創新科技組"
+        "note": "創新科技組",
+        "school_en": "Taipei National University of the Arts, MFA in New Media Art",
+        "school_fr": "Université nationale des arts de Taipei, master en arts des nouveaux médias",
+        "note_en": "Innovative Technology track",
+        "note_fr": "Parcours technologies innovantes",
+        "_src": {
+          "school": "國立臺北藝術大學 新媒體藝術學系碩士班",
+          "note": "創新科技組"
+        }
       },
       {
         "years": "2022–2026",
         "school": "元智大學 藝術與設計學系",
-        "note": "藝術組"
+        "note": "藝術組",
+        "school_en": "Yuan Ze University, Department of Art and Design",
+        "school_fr": "Université Yuan Ze, département d’art et de design",
+        "note_en": "Fine Art track",
+        "note_fr": "Parcours arts plastiques",
+        "_src": {
+          "school": "元智大學 藝術與設計學系",
+          "note": "藝術組"
+        }
       }
-    ]
+    ],
+    "intro_en": "Lai Yu Ju (賴昱汝), b. 2004, New Taipei City, Taiwan.",
+    "intro_fr": "Lai Yu Ju (賴昱汝), Nouveau Taipei (Taïwan), 2004.",
+    "bio_en": "Grounded in non-representational painting and extending into experimental moving image, Lai Yu Ju’s practice probes the boundaries of form and language. Drawing on philosophy, history and social questions, the work develops a visual vocabulary that responds to its time and to structural pressures, seeking a critical vantage point between the individual and the collective.",
+    "bio_fr": "Ancrée dans la peinture non figurative et prolongée par l’image en mouvement expérimentale, la pratique de Lai Yu Ju sonde les frontières de la forme et du langage. Nourrie de philosophie, d’histoire et de questions sociales, elle développe un vocabulaire visuel qui répond à son époque et aux pressions structurelles, en quête d’un point de vue critique entre l’individu et le collectif.",
+    "_src": {
+      "intro": "賴昱汝 LAI YU JU，2004 年生於新北市。",
+      "bio": "創作以非具象繪畫為基礎，延伸至實驗影像，探索形式與語言的邊界。關注哲學、歷史與社會議題，致力於透過視覺語彙回應時代與結構壓力，並在個體與集體之間尋找批判性的觀看立場。"
+    }
   },
   "categories": [
     {
       "id": "mixed",
-      "name": "綜合媒材"
+      "name": "綜合媒材",
+      "name_en": "Mixed Media",
+      "name_fr": "Techniques mixtes",
+      "_src": {
+        "name": "綜合媒材"
+      }
     },
     {
       "id": "new",
-      "name": "新媒體裝置"
+      "name": "新媒體裝置",
+      "name_en": "New Media Installation",
+      "name_fr": "Installation nouveaux médias",
+      "_src": {
+        "name": "新媒體裝置"
+      }
     },
     {
       "id": "video",
-      "name": "錄像藝術"
+      "name": "錄像藝術",
+      "name_en": "Video Art",
+      "name_fr": "Art vidéo",
+      "_src": {
+        "name": "錄像藝術"
+      }
     },
     {
       "id": "paint",
-      "name": "繪畫"
+      "name": "繪畫",
+      "name_en": "Painting",
+      "name_fr": "Peinture",
+      "_src": {
+        "name": "繪畫"
+      }
     }
   ],
   "works": [
@@ -58,13 +106,18 @@
       "featured": true,
       "hidden": false,
       "title_en": "IMPRINT",
-      "title_fr": "",
-      "medium_en": "",
-      "medium_fr": "",
-      "description_en": "",
-      "description_fr": "",
+      "title_fr": "IMPRINT",
+      "medium_en": "Single-channel colour video, sound | 1′00″",
+      "medium_fr": "Vidéo couleur monocanal, son | 1′00″",
+      "description_en": "Taking Taiwan's White Terror as its starting point, the work presses a plastic mould into sand again and again, reproducing rows of rectangular imprints. It shows how the body, in actions that seem free, takes part step by step in building its own confinement.",
+      "description_fr": "À partir de l’histoire de la Terreur blanche à Taïwan, un moule en plastique est pressé encore et encore dans le sable, reproduisant des rangées d’empreintes rectangulaires. L’œuvre montre comment le corps, par des gestes en apparence libres, participe pas à pas à la construction de son propre enfermement.",
       "award_en": "",
-      "award_fr": ""
+      "award_fr": "",
+      "_src": {
+        "title": "印",
+        "medium": "單頻道彩色錄像，有聲｜1′00″",
+        "description": "以台灣白色恐怖歷史為起點。以塑料模具反覆按壓沙地，複製出成列的長方形印痕，呈現身體如何在看似自由的行動中，一步步參與建構自身的禁錮。"
+      }
     },
     {
       "title": "如果時間會生鏽",
@@ -76,14 +129,19 @@
       "award": "",
       "featured": false,
       "hidden": false,
-      "title_en": "",
-      "title_fr": "",
-      "medium_en": "",
-      "medium_fr": "",
-      "description_en": "",
-      "description_fr": "",
+      "title_en": "If Time Could Rust",
+      "title_fr": "Si le temps pouvait rouiller",
+      "medium_en": "Aluminium, tin",
+      "medium_fr": "Aluminium, étain",
+      "description_en": "Using ordinary aluminium car radiators, the series sets industrial standardisation against the improvisation of the hand through 'deconstruction' and 'welded reconstruction', turning cold industrial fragments into an organic, emotionally expressive sculptural language.",
+      "description_fr": "À partir de radiateurs automobiles en aluminium ordinaires, la série confronte la standardisation industrielle à l’improvisation de la main par la « déconstruction » et la « reconstruction soudée », transformant des fragments industriels froids en un langage sculptural organique et expressif.",
       "award_en": "",
-      "award_fr": ""
+      "award_fr": "",
+      "_src": {
+        "title": "如果時間會生鏽",
+        "medium": "鋁、錫",
+        "description": "以常見的鋁製汽車水箱為媒材，透過「拆解」與「焊接重構」，將工業的標準化與手工的即興性並置，把冷硬的工業碎片轉化為有機、具情感表現力的雕塑語彙。"
+      }
     },
     {
       "title": "運動軌跡",
@@ -96,13 +154,19 @@
       "featured": false,
       "hidden": false,
       "title_en": "Glimmers of The Cracks",
-      "title_fr": "",
-      "medium_en": "",
-      "medium_fr": "",
-      "description_en": "",
-      "description_fr": "",
-      "award_en": "",
-      "award_fr": ""
+      "title_fr": "Glimmers of The Cracks",
+      "medium_en": "Video | 1′27″",
+      "medium_fr": "Vidéo | 1′27″",
+      "description_en": "A tennis ball is taken off the court to street corners, abandoned factories and natural landscapes. The work explores the relationship between body, space and the everyday, and questions the functions and boundaries we assume places have.",
+      "description_fr": "Une balle de tennis quitte le court pour des coins de rue, des usines abandonnées et des paysages naturels. L’œuvre explore les liens entre le corps, l’espace et le quotidien, et interroge les fonctions et les limites que l’on prête aux lieux.",
+      "award_en": "2025 MUSE Creative Awards — Silver",
+      "award_fr": "MUSE Creative Awards 2025 — Argent",
+      "_src": {
+        "title": "運動軌跡",
+        "medium": "影像｜1 分 27 秒",
+        "description": "把網球帶到城市街角、廢棄工廠、自然風景等非球場場景，探索身體、空間與日常的關係，反思人們對地點既有的功能認知與界限。",
+        "award": "2025 MUSE Creative Awards 銀獎"
+      }
     },
     {
       "title": "《空間的服從》",
@@ -113,7 +177,18 @@
       "description": "探討戰爭與權力如何重構與命名空間。拼貼 40 張美軍於二戰與冷戰時期繪製的台灣空拍地圖，線條與戰鬥機交錯。",
       "award": "",
       "featured": false,
-      "hidden": false
+      "hidden": false,
+      "medium_en": "Acrylic on canvas | 116.5 × 91 cm",
+      "medium_fr": "Acrylique sur toile | 116,5 × 91 cm",
+      "description_en": "How war and power reshape and name space. A collage of 40 aerial maps of Taiwan drawn by the US military during the Second World War and the Cold War, with lines crossing fighter planes.",
+      "description_fr": "Comment la guerre et le pouvoir remodèlent et nomment l’espace. Un collage de 40 cartes aériennes de Taïwan dressées par l’armée américaine pendant la Seconde Guerre mondiale et la guerre froide, où les lignes croisent des avions de chasse.",
+      "title_en": "The Obedience of Space",
+      "title_fr": "L’obéissance de l’espace",
+      "_src": {
+        "title": "《空間的服從》",
+        "medium": "壓克力、畫布｜116.5 × 91 cm",
+        "description": "探討戰爭與權力如何重構與命名空間。拼貼 40 張美軍於二戰與冷戰時期繪製的台灣空拍地圖，線條與戰鬥機交錯。"
+      }
     },
     {
       "title": "RADIATOR_重構之間",
@@ -124,7 +199,18 @@
       "description": "水箱象徵與家庭直覺的連結，汽車代表理性的解構與整合。以數位媒體結合實體物件，重現童年記憶與家族歷史，尋求直覺與理性的共存之道。",
       "award": "",
       "featured": false,
-      "hidden": false
+      "hidden": false,
+      "medium_en": "Projection mapping, video | 46″",
+      "medium_fr": "Mapping vidéo, vidéo | 46″",
+      "description_en": "The radiator stands for an intuitive bond with family; the car for rational deconstruction and integration. Combining digital media with physical objects, the work revisits childhood memory and family history, looking for a way for intuition and reason to coexist.",
+      "description_fr": "Le radiateur évoque un lien intuitif avec la famille ; la voiture, la déconstruction et l’intégration rationnelles. En associant médias numériques et objets physiques, l’œuvre revisite la mémoire d’enfance et l’histoire familiale, à la recherche d’une coexistence entre intuition et raison.",
+      "title_en": "RADIATOR: In Between Reconstruction",
+      "title_fr": "RADIATOR : entre les reconstructions",
+      "_src": {
+        "title": "RADIATOR_重構之間",
+        "medium": "光雕、影像｜46 秒",
+        "description": "水箱象徵與家庭直覺的連結，汽車代表理性的解構與整合。以數位媒體結合實體物件，重現童年記憶與家族歷史，尋求直覺與理性的共存之道。"
+      }
     },
     {
       "title": "《未竟之聲》",
@@ -135,7 +221,18 @@
       "description": "以台北中山區「條通」為對象，交織重構的對話旁白、街區錄像與抽象線條，構築一座殖民記憶的聲影場域。",
       "award": "",
       "featured": false,
-      "hidden": false
+      "hidden": false,
+      "medium_en": "Video | 1′15″",
+      "medium_fr": "Vidéo | 1′15″",
+      "description_en": "Focusing on the 'Tiaotong' alleys of Taipei's Zhongshan district, the work weaves reconstructed dialogue, street footage and abstract lines into a field of sound and image holding colonial memory.",
+      "description_fr": "Autour des ruelles « Tiaotong » du district de Zhongshan à Taipei, l’œuvre tisse dialogues reconstitués, images de rue et lignes abstraites en un champ sonore et visuel de la mémoire coloniale.",
+      "title_en": "Unfinished Voices",
+      "title_fr": "Voix inachevées",
+      "_src": {
+        "title": "《未竟之聲》",
+        "medium": "影像｜1 分 15 秒",
+        "description": "以台北中山區「條通」為對象，交織重構的對話旁白、街區錄像與抽象線條，構築一座殖民記憶的聲影場域。"
+      }
     },
     {
       "title": "《席地而坐》",
@@ -146,7 +243,18 @@
       "description": "將泡茶與品茗的日常儀式壓縮進電梯，探討速度與儀式、移動與停駐之間的矛盾。",
       "award": "",
       "featured": false,
-      "hidden": false
+      "hidden": false,
+      "medium_en": "Video | 1′00″",
+      "medium_fr": "Vidéo | 1′00″",
+      "description_en": "The everyday ritual of brewing and drinking tea is compressed into a lift, exploring the tension between speed and ritual, moving and staying still.",
+      "description_fr": "Le rituel quotidien de l’infusion et de la dégustation du thé est comprimé dans un ascenseur, pour explorer la tension entre vitesse et rituel, mouvement et arrêt.",
+      "title_en": "Sitting on the Floor",
+      "title_fr": "Assis à même le sol",
+      "_src": {
+        "title": "《席地而坐》",
+        "medium": "影像｜1 分鐘",
+        "description": "將泡茶與品茗的日常儀式壓縮進電梯，探討速度與儀式、移動與停駐之間的矛盾。"
+      }
     },
     {
       "title": "《兩面性》",
@@ -157,7 +265,18 @@
       "description": "探索顏料不規則性中可控與不可控的雙重性，體現有意識與無意識的角色特質。",
       "award": "",
       "featured": true,
-      "hidden": false
+      "hidden": false,
+      "medium_en": "Cotton cloth, ink | 540 × 90 cm, 60 × 40 cm",
+      "medium_fr": "Toile de coton, encre | 540 × 90 cm, 60 × 40 cm",
+      "description_en": "Explores the controllable and uncontrollable sides of paint's irregularity, embodying conscious and unconscious qualities.",
+      "description_fr": "Explore la part maîtrisable et non maîtrisable de l’irrégularité de la peinture, entre conscient et inconscient.",
+      "title_en": "Duality",
+      "title_fr": "Dualité",
+      "_src": {
+        "title": "《兩面性》",
+        "medium": "棉布、墨汁｜540 × 90 cm、60 × 40 cm",
+        "description": "探索顏料不規則性中可控與不可控的雙重性，體現有意識與無意識的角色特質。"
+      }
     },
     {
       "title": "《尋找方法》",
@@ -168,7 +287,18 @@
       "description": "以非具象語言把「尋找方法」的內在行動轉化為線條、色彩與肌理的動態關係。",
       "award": "",
       "featured": false,
-      "hidden": false
+      "hidden": false,
+      "medium_en": "Acrylic on canvas | 72.5 × 60.5 cm",
+      "medium_fr": "Acrylique sur toile | 72,5 × 60,5 cm",
+      "description_en": "A non-representational language turns the inner act of 'searching for a method' into a dynamic play of line, colour and texture.",
+      "description_fr": "Un langage non figuratif transforme l’acte intérieur de « chercher une méthode » en un jeu dynamique de lignes, de couleurs et de textures.",
+      "title_en": "Searching for a Method",
+      "title_fr": "À la recherche d’une méthode",
+      "_src": {
+        "title": "《尋找方法》",
+        "medium": "壓克力、畫布｜72.5 × 60.5 cm",
+        "description": "以非具象語言把「尋找方法」的內在行動轉化為線條、色彩與肌理的動態關係。"
+      }
     },
     {
       "title": "《illusion》",
@@ -179,7 +309,18 @@
       "description": "以壓克力的流動、畫布肌理與石膏堆疊，編織既熟悉又陌生的幻象場域。",
       "award": "",
       "featured": false,
-      "hidden": false
+      "hidden": false,
+      "medium_en": "Acrylic, plaster | 53 × 45.5 cm",
+      "medium_fr": "Acrylique, plâtre | 53 × 45,5 cm",
+      "description_en": "The flow of acrylic, the texture of canvas and layers of plaster weave a field of illusion that feels both familiar and strange.",
+      "description_fr": "La fluidité de l’acrylique, la texture de la toile et les couches de plâtre tissent un champ d’illusion à la fois familier et étrange.",
+      "title_en": "illusion",
+      "title_fr": "illusion",
+      "_src": {
+        "title": "《illusion》",
+        "medium": "壓克力、石膏｜53 × 45.5 cm",
+        "description": "以壓克力的流動、畫布肌理與石膏堆疊，編織既熟悉又陌生的幻象場域。"
+      }
     },
     {
       "title": "《U•260B 降交點》",
@@ -190,7 +331,18 @@
       "description": "借用天文符號「降交點」，探討生命軌跡穿越既定模式的臨界瞬間。",
       "award": "",
       "featured": false,
-      "hidden": false
+      "hidden": false,
+      "medium_en": "Acrylic, plaster | 53 × 45.5 cm",
+      "medium_fr": "Acrylique, plâtre | 53 × 45,5 cm",
+      "description_en": "Borrowing the astronomical symbol of the 'descending node', the work looks at the critical moment when a life's path crosses an established pattern.",
+      "description_fr": "Empruntant le symbole astronomique du « nœud descendant », l’œuvre saisit l’instant critique où une trajectoire de vie traverse un schéma établi.",
+      "title_en": "U•260B Descending Node",
+      "title_fr": "U•260B Nœud descendant",
+      "_src": {
+        "title": "《U•260B 降交點》",
+        "medium": "壓克力、石膏｜53 × 45.5 cm",
+        "description": "借用天文符號「降交點」，探討生命軌跡穿越既定模式的臨界瞬間。"
+      }
     },
     {
       "title": "《漫無目的》",
@@ -201,44 +353,111 @@
       "description": "將親手完成的考試卷納入畫面，反思升學壓力、單一價值觀與教育制度。",
       "award": "",
       "featured": false,
-      "hidden": false
+      "hidden": false,
+      "medium_en": "Acrylic, mixed media | 116.5 × 80 cm",
+      "medium_fr": "Acrylique, techniques mixtes | 116,5 × 80 cm",
+      "description_en": "Exam papers the artist completed by hand are worked into the painting, reflecting on exam pressure, a single set of values and the education system.",
+      "description_fr": "Des copies d’examen remplies de la main de l’artiste sont intégrées au tableau, comme une réflexion sur la pression scolaire, les valeurs uniques et le système éducatif.",
+      "title_en": "Aimless",
+      "title_fr": "Sans but",
+      "_src": {
+        "title": "《漫無目的》",
+        "medium": "壓克力、複合媒材｜116.5 × 80 cm",
+        "description": "將親手完成的考試卷納入畫面，反思升學壓力、單一價值觀與教育制度。"
+      }
     }
   ],
   "exhibitions": [
     {
       "year": "2026",
       "title": "有效證明",
-      "place": "中原文創園區，桃園"
+      "place": "中原文創園區，桃園",
+      "title_en": "Valid Proof",
+      "title_fr": "Preuve valable",
+      "place_en": "Chung Yuan Cultural and Creative Park, Taoyuan",
+      "place_fr": "Parc culturel et créatif Chung Yuan, Taoyuan",
+      "_src": {
+        "title": "有效證明",
+        "place": "中原文創園區，桃園"
+      }
     },
     {
       "year": "2026",
       "title": "藝術新聲",
-      "place": "臺中市大墩文化中心，臺中"
+      "place": "臺中市大墩文化中心，臺中",
+      "title_en": "New Voices in Art",
+      "title_fr": "Nouvelles voix de l’art",
+      "place_en": "Taichung City Dadun Cultural Center, Taichung",
+      "place_fr": "Centre culturel Dadun de Taichung, Taichung",
+      "_src": {
+        "title": "藝術新聲",
+        "place": "臺中市大墩文化中心，臺中"
+      }
     },
     {
       "year": "2025",
       "title": "人類訓練中心",
-      "place": "新樂園藝術空間，桃園｜參展藝術家／協同策展人"
+      "place": "新樂園藝術空間，桃園｜參展藝術家／協同策展人",
+      "title_en": "Human Training Center",
+      "title_fr": "Centre d’entraînement humain",
+      "place_en": "Xin Le Yuan Art Space, Taoyuan | Exhibiting artist and co-curator",
+      "place_fr": "Espace d’art Xin Le Yuan, Taoyuan | Artiste et co-commissariat",
+      "_src": {
+        "title": "人類訓練中心",
+        "place": "新樂園藝術空間，桃園｜參展藝術家／協同策展人"
+      }
     },
     {
       "year": "2025",
       "title": "躲家貓 Do-Ja-Cat",
-      "place": "天空競技場，臺北"
+      "place": "天空競技場，臺北",
+      "title_en": "Do-Ja-Cat",
+      "title_fr": "Do-Ja-Cat",
+      "place_en": "Sky Arena, Taipei",
+      "place_fr": "Sky Arena, Taipei",
+      "_src": {
+        "title": "躲家貓 Do-Ja-Cat",
+        "place": "天空競技場，臺北"
+      }
     },
     {
       "year": "2025",
       "title": "第30屆臺大藝術季：潮汐",
-      "place": "國立臺灣大學，臺北"
+      "place": "國立臺灣大學，臺北",
+      "title_en": "30th NTU Arts Festival: Tides",
+      "title_fr": "30e Festival des arts de NTU : Marées",
+      "place_en": "National Taiwan University, Taipei",
+      "place_fr": "Université nationale de Taïwan, Taipei",
+      "_src": {
+        "title": "第30屆臺大藝術季：潮汐",
+        "place": "國立臺灣大學，臺北"
+      }
     },
     {
       "year": "2025",
       "title": "秘密武器",
-      "place": "國立臺灣藝術大學，新北"
+      "place": "國立臺灣藝術大學，新北",
+      "title_en": "Secret Weapon",
+      "title_fr": "Arme secrète",
+      "place_en": "National Taiwan University of Arts, New Taipei",
+      "place_fr": "Université nationale des arts de Taïwan, Nouveau Taipei",
+      "_src": {
+        "title": "秘密武器",
+        "place": "國立臺灣藝術大學，新北"
+      }
     },
     {
       "year": "2025",
       "title": "繪畫大OK",
-      "place": "國立臺灣藝術大學，新北"
+      "place": "國立臺灣藝術大學，新北",
+      "title_en": "Painting Is OK",
+      "title_fr": "La peinture, c’est OK",
+      "place_en": "National Taiwan University of Arts, New Taipei",
+      "place_fr": "Université nationale des arts de Taïwan, Nouveau Taipei",
+      "_src": {
+        "title": "繪畫大OK",
+        "place": "國立臺灣藝術大學，新北"
+      }
     }
   ],
   "awards": [
@@ -246,7 +465,20 @@
       "year": "2025",
       "title": "MUSE Silver",
       "detail": "MUSE Creative Awards 銀獎",
-      "work": "《Glimmers of The Cracks》"
+      "work": "《Glimmers of The Cracks》",
+      "detail_en": "MUSE Creative Awards — Silver Winner",
+      "detail_fr": "MUSE Creative Awards — Prix d’argent",
+      "work_en": "Glimmers of The Cracks",
+      "work_fr": "Glimmers of The Cracks",
+      "_src": {
+        "detail": "MUSE Creative Awards 銀獎",
+        "work": "《Glimmers of The Cracks》"
+      }
     }
+  ],
+  "languages": [
+    "zh",
+    "en",
+    "fr"
   ]
 }

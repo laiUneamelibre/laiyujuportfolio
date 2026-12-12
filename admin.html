@@ -157,11 +157,34 @@ $('pubBtn').onclick=async()=>{
       pending.delete(path);
     }
     $('pubSt').textContent='儲存內容…';
+    const latest=await getFile('data/content.json');
+    if(latest&&latest.sha!==sha){mergeRemote(D,JSON.parse(utf8b64(latest.content)));sha=latest.sha}
     const r=await putFile('data/content.json',b64utf8(JSON.stringify(D,null,2)+'\n'),'後台：更新網站內容',sha);
     sha=r.content.sha;dirty=false;
-    $('pubSt').innerHTML='✓ 已發布，網站約 1 分鐘後更新';
+    $('pubSt').innerHTML='✓ 已發布，網站約 1 分鐘後更新（英法翻譯約 2 分鐘）';
   }catch(e){$('pubSt').innerHTML=`<b>發布失敗：</b>${esc(e.message)}`;b.disabled=false}
 };
+
+/* ---------- keep translations the robot added meanwhile ---------- */
+const IDK={works:'image',exhibitions:'title',awards:'title',education:'school',categories:'id'};
+function mergeObj(l,r){
+  if(!l||!r)return;
+  for(const k of TRK){
+    if(typeof l[k]!='string'||l[k]!==r[k])continue;           // Chinese text changed here: let the robot redo it
+    if(!(r._src&&r._src[k]===r[k]))continue;                   // remote translation is not for this text
+    const localFresh=l._src&&l._src[k]===l[k]&&l[k+'_en']&&l[k+'_fr'];
+    if(localFresh)continue;                                    // keep what was edited here
+    l[k+'_en']=r[k+'_en'];l[k+'_fr']=r[k+'_fr'];(l._src||(l._src={}))[k]=r[k];
+  }
+}
+function mergeRemote(L,Rm){
+  mergeObj(L.site,Rm.site);mergeObj(L.about,Rm.about);
+  for(const key of ['works','exhibitions','awards','categories','education']){
+    const la=key=='education'?(L.about||{}).education:L[key],ra=key=='education'?(Rm.about||{}).education:Rm[key];
+    if(!la||!ra)continue;const id=IDK[key];const m=new Map(ra.map(x=>[x[id],x]));
+    for(const x of la)mergeObj(x,m.get(x[id]));
+  }
+}
 
 /* ---------- image ---------- */
 function slug(s){return String(s||'work').normalize('NFKD').replace(/[^\w]+/g,'-').replace(/^-|-$/g,'').toLowerCase().slice(0,30)||'work'}
@@ -177,7 +200,7 @@ const imgSrc=p=>pending.get(p)?.url||(p?`./${p}`:'');
 /* ---------- schemas ---------- */
 const catOpts=()=>D.categories.map(c=>[c.id,c.name]);
 const S={
-  works:{label:'作品',en:'Works',hint:'排在最上面的作品會最先出現。「隱藏」可以暫時不在網站上顯示。英文、法文欄位空白時，網站會改顯示中文。',
+  works:{label:'作品',en:'Works',hint:'排在最上面的作品會最先出現。「隱藏」可以暫時不在網站上顯示。只要填中文，發布後約 2 分鐘會自動翻譯成英文、法文；改了中文，英法也會跟著重新翻譯。想自己微調英法文字時，中文不要動即可。',
     blank:()=>({title:'',year:new Date().getFullYear(),category:(D.categories[0]||{}).id||'',medium:'',image:'',description:'',award:'',featured:false,hidden:false}),
     fields:[['image','作品圖片','image'],['title','作品名稱','text','例：《印 IMPRINT》'],['year','年份','number'],['category','分類','select',catOpts],['medium','媒材／尺寸／長度','text','例：壓克力、畫布｜116.5 × 91 cm'],['description','作品說明','textarea'],['award','得獎（選填）','text','例：2025 MUSE Creative Awards 銀獎'],['featured','在作品頁放大顯示','check'],['hidden','先隱藏，不在網站顯示','check']],
     row:w=>`${w.image?`<img src="${esc(imgSrc(w.image))}" alt="">`:'<span class="ph">無圖</span>'}<div><div class="t">${esc(w.title)||'（未命名）'}</div><div class="s">${esc(w.year)}・${esc((D.categories.find(c=>c.id==w.category)||{}).name||'未分類')}${w.hidden?'・已隱藏':''}${w.featured?'・放大':''}</div></div>`},
