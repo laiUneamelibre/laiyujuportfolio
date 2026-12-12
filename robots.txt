@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /laiyujuportfolio/admin.html
+Disallow: /admin.html
+
+Sitemap: https://laiuneamelibre.github.io/laiyujuportfolio/sitemap.xml
