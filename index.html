@@ -405,7 +405,7 @@ header .lang{margin-left:auto}
 
 <header><div class="wrap">
   <a class="logo" href="#home">LAI YU JU<b>.</b></a>
-  <nav class="top" id="topnav"><a href="#works">Works</a><a href="#about">About</a><a href="#exhibitions">Exhibitions</a><a href="#journal">Journal</a><a href="#bts">Behind</a><a href="#contact">Contact</a></nav>
+  <nav class="top" id="topnav"><a href="#about">About</a><a href="#works">Works</a><a href="#exhibitions">Exhibitions</a><a href="#journal">Journal</a><a href="#bts">Behind</a><a href="#contact">Contact</a></nav>
   <div class="lang" role="group" aria-label="Language"><button data-lang="zh">中</button><button data-lang="en">EN</button><button data-lang="fr">FR</button></div>
   <button class="mbtn" id="open" aria-expanded="false" aria-controls="menu">MENU <i></i></button>
 </div></header>
@@ -414,8 +414,8 @@ header .lang{margin-left:auto}
   <div class="row"><a class="logo" href="#home" style="color:#fff">LAI YU JU.</a><button class="mbtn" id="shut">CLOSE ✕</button></div>
   <ol id="mlist">
     <li><a href="#home"><span class="disp">Home</span><span class="mono" data-l="m_home"></span></a></li>
-    <li><a href="#works"><span class="disp">Works</span><span class="mono" data-l="m_works"></span></a></li>
     <li><a href="#about"><span class="disp">About</span><span class="mono" data-l="m_about"></span></a></li>
+    <li><a href="#works"><span class="disp">Works</span><span class="mono" data-l="m_works"></span></a></li>
     <li><a href="#exhibitions"><span class="disp">Exhibitions</span><span class="mono" data-l="m_exhibitions"></span></a></li>
     <li><a href="#journal"><span class="disp">Journal</span><span class="mono" data-l="m_journal"></span></a></li>
     <li><a href="#bts"><span class="disp">Behind</span><span class="mono" data-l="m_bts"></span></a></li>
@@ -460,8 +460,8 @@ header .lang{margin-left:auto}
         <div class="cb cb-blush"><span class="mono">Based in</span><span class="disp">Taipei</span></div>
       </div>
       <ul class="rule mono">
-        <li><a href="#works"><span>01</span><span>Works</span><span>→</span></a></li>
-        <li><a href="#about"><span>02</span><span>About</span><span>→</span></a></li>
+        <li><a href="#about"><span>01</span><span>About</span><span>→</span></a></li>
+        <li><a href="#works"><span>02</span><span>Works</span><span>→</span></a></li>
         <li><a href="#exhibitions"><span>03</span><span>Exhibitions</span><span>→</span></a></li>
         <li><a href="#journal"><span>04</span><span>Journal</span><span>→</span></a></li>
         <li><a href="#bts"><span>05</span><span>Behind the scenes</span><span>→</span></a></li>
@@ -485,7 +485,7 @@ header .lang{margin-left:auto}
   <div class="head"><h2 class="disp" data-t="Works">Works<small data-l="s_works"></small></h2><span class="mono" id="count"></span></div>
   <div class="chips" id="chips" role="tablist" aria-label="Categories"></div>
   <div class="grid" id="grid"></div>
-  <a class="next" href="#about"><span class="mono">Next page</span><span class="disp">About <span class="arr">→</span></span></a>
+  <a class="next" href="#exhibitions"><span class="mono">Next page</span><span class="disp">Exhibitions <span class="arr">→</span></span></a>
 </div></section>
 
 <section class="page" id="about"><div class="wrap">
@@ -494,7 +494,7 @@ header .lang{margin-left:auto}
     <h2 class="disp vert">About</h2>
     <div id="aboutBody"></div>
   </div>
-  <a class="next" href="#exhibitions"><span class="mono">Next page</span><span class="disp">Exhibitions <span class="arr">→</span></span></a>
+  <a class="next" href="#works"><span class="mono">Next page</span><span class="disp">Works <span class="arr">→</span></span></a>
 </div></section>
 
 <section class="page" id="exhibitions"><div class="wrap">
@@ -544,7 +544,7 @@ header .lang{margin-left:auto}
   <a class="btn" href="#works" style="margin-top:20px" data-l="back"></a>
 </div></section>
 </main>
-<nav class="tabbar" aria-label="Pages"><a href="#works">Works<small data-l="s_works2"></small></a><a href="#journal">Journal<small data-l="m_journal"></small></a><a href="#bts">Behind<small data-l="m_bts"></small></a><a href="#about">About<small data-l="m_about"></small></a><a href="#contact">Mail<small data-l="m_contact"></small></a></nav>
+<nav class="tabbar" aria-label="Pages"><a href="#about">About<small data-l="m_about"></small></a><a href="#works">Works<small data-l="s_works2"></small></a><a href="#exhibitions">Shows<small data-l="tab_exh"></small></a><a href="#contact">Contact<small data-l="m_contact"></small></a></nav>
 <footer class="mono">© 2026 LAI YU JU</footer>
 
 <dialog id="dlg" aria-label="Work">
@@ -564,9 +564,9 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 let D=null,W=[],cats=[];
 const PV=new URLSearchParams(location.search).has('preview');
 const UI={
- zh:{s_works2:'作品',s_exh2:'展覽',m_home:'首頁',m_works:'作品',m_about:'關於',m_exhibitions:'展覽與獎項',m_contact:'聯絡',s_works:'作品',s_exh:'展覽',all:'全部',count:'{n} 件作品｜點作品看大圖與說明',view:'看作品 →',seeAward:'看得獎作品 →',copy:'複製 Email',copied:'已複製 ✓',copyFail:'請長按 Email 複製',back:'← 回到作品',prev:'← 上一件',close:'關閉',next:'下一件 →',shows:'{n} shows',awardLbl:'Award',m_journal:'日誌',m_bts:'幕後花絮',s_journal:'日誌',s_bts:'幕後花絮',journalLead:'創作筆記與想法分享',read:'閱讀全文 →',noPosts:'第一篇日誌即將發布。',noPhotos:'幕後照片即將更新。',photos:'{n} 張照片',share:'分享這篇',shared:'已複製連結 ✓',allPosts:'← 所有日誌',s_cmt:'留言',cmtSoon:'留言功能即將開放，想聊聊可以先寫信給我。',cmtOff:'這篇文章沒有開放留言。',cmtHint:'歡迎留下你的想法，留言經審核後顯示。',cmtHintG:'使用 GitHub 帳號登入即可留言。',newer:'← 較新',older:'較舊 →',prev2:'← 上一張',next2:'下一張 →',write:'寫信給我',min:'{n} 分鐘閱讀',notFound:'找不到這篇文章。'},
- en:{s_works2:'Works',s_exh2:'Shows',m_home:'Index',m_works:'Selected works',m_about:'Profile',m_exhibitions:'Shows & awards',m_contact:'Get in touch',s_works:'',s_exh:'',all:'All',count:'{n} works | tap a work to view',view:'View work →',seeAward:'See the awarded work →',copy:'Copy email',copied:'Copied ✓',copyFail:'Press and hold to copy',back:'← Back to works',prev:'← Previous',close:'Close',next:'Next →',shows:'{n} shows',awardLbl:'Award',m_journal:'Notes & essays',m_bts:'In the studio',s_journal:'',s_bts:'',journalLead:'Studio notes and essays',read:'Read more →',noPosts:'The first entry is coming soon.',noPhotos:'Studio photos are coming soon.',photos:'{n} photos',share:'Share',shared:'Link copied ✓',allPosts:'← All entries',s_cmt:'',cmtSoon:'Comments open soon. In the meantime, feel free to write to me.',cmtOff:'Comments are closed for this entry.',cmtHint:'Leave a note. Comments appear after approval.',cmtHintG:'Sign in with GitHub to comment.',newer:'← Newer',older:'Older →',prev2:'← Previous',next2:'Next →',write:'Write to me',min:'{n} min read',notFound:'Entry not found.'},
- fr:{s_works2:'Œuvres',s_exh2:'Expos',m_home:'Accueil',m_works:'Œuvres',m_about:'À propos',m_exhibitions:'Expositions et prix',m_contact:'Contact',s_works:'Œuvres',s_exh:'Expositions',all:'Tout',count:'{n} œuvres | touchez une œuvre pour la voir',view:"Voir l'œuvre →",seeAward:"Voir l'œuvre primée →",copy:"Copier l'e-mail",copied:'Copié ✓',copyFail:'Appuyez longuement pour copier',back:'← Retour aux œuvres',prev:'← Précédente',close:'Fermer',next:'Suivante →',shows:'{n} expos',awardLbl:'Prix',m_journal:'Journal',m_bts:'Coulisses',s_journal:'Journal',s_bts:'Coulisses',journalLead:'Notes d’atelier et réflexions',read:'Lire la suite →',noPosts:'Le premier texte arrive bientôt.',noPhotos:'Les photos d’atelier arrivent bientôt.',photos:'{n} photos',share:'Partager',shared:'Lien copié ✓',allPosts:'← Tous les textes',s_cmt:'Commentaires',cmtSoon:'Les commentaires ouvrent bientôt. En attendant, écrivez-moi.',cmtOff:'Les commentaires sont fermés pour ce texte.',cmtHint:'Laissez un mot. Les commentaires s’affichent après validation.',cmtHintG:'Connectez-vous avec GitHub pour commenter.',newer:'← Plus récent',older:'Plus ancien →',prev2:'← Précédente',next2:'Suivante →',write:'M’écrire',min:'{n} min de lecture',notFound:'Texte introuvable.'}
+ zh:{tab_exh:'展覽與獎項',s_works2:'作品',s_exh2:'展覽',m_home:'首頁',m_works:'作品',m_about:'關於',m_exhibitions:'展覽與獎項',m_contact:'聯絡',s_works:'作品',s_exh:'展覽',all:'全部',count:'{n} 件作品｜點作品看大圖與說明',view:'看作品 →',seeAward:'看得獎作品 →',copy:'複製 Email',copied:'已複製 ✓',copyFail:'請長按 Email 複製',back:'← 回到作品',prev:'← 上一件',close:'關閉',next:'下一件 →',shows:'{n} shows',awardLbl:'Award',m_journal:'日誌',m_bts:'幕後花絮',s_journal:'日誌',s_bts:'幕後花絮',journalLead:'創作筆記與想法分享',read:'閱讀全文 →',noPosts:'第一篇日誌即將發布。',noPhotos:'幕後照片即將更新。',photos:'{n} 張照片',share:'分享這篇',shared:'已複製連結 ✓',allPosts:'← 所有日誌',s_cmt:'留言',cmtSoon:'留言功能即將開放，想聊聊可以先寫信給我。',cmtOff:'這篇文章沒有開放留言。',cmtHint:'歡迎留下你的想法，留言經審核後顯示。',cmtHintG:'使用 GitHub 帳號登入即可留言。',newer:'← 較新',older:'較舊 →',prev2:'← 上一張',next2:'下一張 →',write:'寫信給我',min:'{n} 分鐘閱讀',notFound:'找不到這篇文章。'},
+ en:{tab_exh:'Shows & awards',s_works2:'Works',s_exh2:'Shows',m_home:'Index',m_works:'Selected works',m_about:'Profile',m_exhibitions:'Shows & awards',m_contact:'Get in touch',s_works:'',s_exh:'',all:'All',count:'{n} works | tap a work to view',view:'View work →',seeAward:'See the awarded work →',copy:'Copy email',copied:'Copied ✓',copyFail:'Press and hold to copy',back:'← Back to works',prev:'← Previous',close:'Close',next:'Next →',shows:'{n} shows',awardLbl:'Award',m_journal:'Notes & essays',m_bts:'In the studio',s_journal:'',s_bts:'',journalLead:'Studio notes and essays',read:'Read more →',noPosts:'The first entry is coming soon.',noPhotos:'Studio photos are coming soon.',photos:'{n} photos',share:'Share',shared:'Link copied ✓',allPosts:'← All entries',s_cmt:'',cmtSoon:'Comments open soon. In the meantime, feel free to write to me.',cmtOff:'Comments are closed for this entry.',cmtHint:'Leave a note. Comments appear after approval.',cmtHintG:'Sign in with GitHub to comment.',newer:'← Newer',older:'Older →',prev2:'← Previous',next2:'Next →',write:'Write to me',min:'{n} min read',notFound:'Entry not found.'},
+ fr:{tab_exh:'Expos et prix',s_works2:'Œuvres',s_exh2:'Expos',m_home:'Accueil',m_works:'Œuvres',m_about:'À propos',m_exhibitions:'Expositions et prix',m_contact:'Contact',s_works:'Œuvres',s_exh:'Expositions',all:'Tout',count:'{n} œuvres | touchez une œuvre pour la voir',view:"Voir l'œuvre →",seeAward:"Voir l'œuvre primée →",copy:"Copier l'e-mail",copied:'Copié ✓',copyFail:'Appuyez longuement pour copier',back:'← Retour aux œuvres',prev:'← Précédente',close:'Fermer',next:'Suivante →',shows:'{n} expos',awardLbl:'Prix',m_journal:'Journal',m_bts:'Coulisses',s_journal:'Journal',s_bts:'Coulisses',journalLead:'Notes d’atelier et réflexions',read:'Lire la suite →',noPosts:'Le premier texte arrive bientôt.',noPhotos:'Les photos d’atelier arrivent bientôt.',photos:'{n} photos',share:'Partager',shared:'Lien copié ✓',allPosts:'← Tous les textes',s_cmt:'Commentaires',cmtSoon:'Les commentaires ouvrent bientôt. En attendant, écrivez-moi.',cmtOff:'Les commentaires sont fermés pour ce texte.',cmtHint:'Laissez un mot. Les commentaires s’affichent après validation.',cmtHintG:'Connectez-vous avec GitHub pour commenter.',newer:'← Plus récent',older:'Plus ancien →',prev2:'← Précédente',next2:'Suivante →',write:'M’écrire',min:'{n} min de lecture',notFound:'Texte introuvable.'}
 };
 const LANGS=['zh','en','fr'];
 let lang=(()=>{const q=new URLSearchParams(location.search).get('lang');if(LANGS.includes(q))return q;
