@@ -423,6 +423,23 @@ header .lang{margin-left:auto}
 .cb[data-m="6"]{}
 @media(max-width:760px){.blocks .cb[data-m="6"]{grid-column:1/-1}.blocks .cb[data-m="3"]{grid-column:span 3}}
 .zhn{font-family:var(--sans);font-size:11px;letter-spacing:.08em;opacity:.8}
+
+.vmed{display:flex;flex-direction:column;background:#111;min-height:0}
+.vmed img{flex:1}
+#vMedia:empty,#lbMedia:empty{display:none}
+#vMedia video,#lbMedia video{display:block;width:100%;max-height:80dvh;background:#000}
+#vMedia audio,#lbMedia audio{display:block;width:100%;padding:10px;background:#111}
+.emb{position:relative;width:100%;aspect-ratio:16/9;background:#000}.emb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.emb.sc{aspect-ratio:auto;height:166px}
+.vmed.only img{display:none}
+.mt{position:absolute;right:0;top:0;background:var(--blk);color:var(--cream);padding:3px 8px;font-size:11px;letter-spacing:.06em}
+.ph2 .mt{right:6px;top:6px}
+.ph2 video{display:block;width:100%;background:#000}
+.ph2 .aud{display:flex;align-items:center;justify-content:center;aspect-ratio:1;background:var(--blk);color:var(--red);font:400 64px/1 Anton,sans-serif}
+.pmedia2{margin:0 0 28px}.pmedia2 video{width:100%;background:#000}.pmedia2 audio{width:100%}
+.pbody video{width:100%;background:#000}.pbody audio{width:100%}.pbody .emb{margin:2em 0}
+.rows a.x,.award a.x{text-decoration:none}.rows a.x:hover b,.award a.x:hover{color:var(--red)}
+#vU{margin-top:12px}
 </style>
 </head>
 <body>
@@ -582,12 +599,12 @@ Grounded in non-representational practice and extending into experimental moving
 <footer class="mono">© 2026 LAI YU JU</footer>
 
 <dialog id="dlg" aria-label="Work">
-  <div class="vw"><img id="vImg" alt=""><div class="txt"><div class="mono" id="vCat"></div><h3 id="vT"></h3><div class="m mono" id="vM"></div><div id="vA" style="color:var(--red);font-weight:700"></div><p id="vD"></p></div></div>
+  <div class="vw"><div class="vmed"><img id="vImg" alt=""><div id="vMedia"></div></div><div class="txt"><div class="mono" id="vCat"></div><h3 id="vT"></h3><div class="m mono" id="vM"></div><div id="vA" style="color:var(--red);font-weight:700"></div><p id="vD"></p><a class="btn" id="vU" target="_blank" rel="noopener" hidden></a></div></div>
   <div class="vnav"><button id="prev" data-l="prev"></button><button class="x" id="close" data-l="close"></button><button id="next" data-l="next"></button></div>
 </dialog>
 
 <dialog id="lb" aria-label="Photo" class="lb">
-  <figure><img id="lbImg" alt=""><figcaption><span class="mono" id="lbN"></span><span id="lbC"></span></figcaption></figure>
+  <figure><img id="lbImg" alt=""><div id="lbMedia"></div><figcaption><span class="mono" id="lbN"></span><span id="lbC"></span></figcaption></figure>
   <div class="vnav"><button id="lbP" data-l="prev2"></button><button class="x" id="lbX" data-l="close"></button><button id="lbN2" data-l="next2"></button></div>
 </dialog>
 
@@ -598,9 +615,9 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 let D=null,W=[],cats=[];
 const PV=new URLSearchParams(location.search).has('preview');
 const UI={
- zh:{tab_exh:'展覽與獎項',s_works2:'作品',s_exh2:'展覽',m_home:'首頁',m_works:'作品',m_about:'關於',m_exhibitions:'展覽與獎項',m_contact:'聯絡',s_works:'作品',s_exh:'展覽',all:'全部',count:'{n} 件作品｜點作品看大圖與說明',view:'看作品 →',seeAward:'看得獎作品 →',copy:'複製 Email',copied:'已複製 ✓',copyFail:'請長按 Email 複製',back:'← 回到作品',prev:'← 上一件',close:'關閉',next:'下一件 →',shows:'{n} shows',awardLbl:'Award',m_journal:'日誌',m_bts:'幕後花絮',s_journal:'日誌',s_bts:'幕後花絮',journalLead:'創作筆記與想法分享',read:'閱讀全文 →',noPosts:'第一篇日誌即將發布。',noPhotos:'幕後照片即將更新。',photos:'{n} 張照片',share:'分享這篇',shared:'已複製連結 ✓',allPosts:'← 所有日誌',s_cmt:'留言',cmtSoon:'留言功能即將開放，想聊聊可以先寫信給我。',cmtOff:'這篇文章沒有開放留言。',cmtHint:'歡迎留下你的想法，留言經審核後顯示。',cmtHintG:'使用 GitHub 帳號登入即可留言。',newer:'← 較新',older:'較舊 →',prev2:'← 上一張',next2:'下一張 →',write:'寫信給我',min:'{n} 分鐘閱讀',notFound:'找不到這篇文章。'},
- en:{tab_exh:'Shows & awards',s_works2:'Works',s_exh2:'Shows',m_home:'Index',m_works:'Selected works',m_about:'Profile',m_exhibitions:'Shows & awards',m_contact:'Get in touch',s_works:'',s_exh:'',all:'All',count:'{n} works | tap a work to view',view:'View work →',seeAward:'See the awarded work →',copy:'Copy email',copied:'Copied ✓',copyFail:'Press and hold to copy',back:'← Back to works',prev:'← Previous',close:'Close',next:'Next →',shows:'{n} shows',awardLbl:'Award',m_journal:'Notes & essays',m_bts:'In the studio',s_journal:'',s_bts:'',journalLead:'Studio notes and essays',read:'Read more →',noPosts:'The first entry is coming soon.',noPhotos:'Studio photos are coming soon.',photos:'{n} photos',share:'Share',shared:'Link copied ✓',allPosts:'← All entries',s_cmt:'',cmtSoon:'Comments open soon. In the meantime, feel free to write to me.',cmtOff:'Comments are closed for this entry.',cmtHint:'Leave a note. Comments appear after approval.',cmtHintG:'Sign in with GitHub to comment.',newer:'← Newer',older:'Older →',prev2:'← Previous',next2:'Next →',write:'Write to me',min:'{n} min read',notFound:'Entry not found.'},
- fr:{tab_exh:'Expos et prix',s_works2:'Œuvres',s_exh2:'Expos',m_home:'Accueil',m_works:'Œuvres',m_about:'À propos',m_exhibitions:'Expositions et prix',m_contact:'Contact',s_works:'Œuvres',s_exh:'Expositions',all:'Tout',count:'{n} œuvres | touchez une œuvre pour la voir',view:'Voir l’œuvre →',seeAward:'Voir l’œuvre primée →',copy:'Copier l’e-mail',copied:'Copié ✓',copyFail:'Appuyez longuement pour copier',back:'← Retour aux œuvres',prev:'← Précédente',close:'Fermer',next:'Suivante →',shows:'{n} expos',awardLbl:'Prix',m_journal:'Journal',m_bts:'Coulisses',s_journal:'Journal',s_bts:'Coulisses',journalLead:'Notes d’atelier et réflexions',read:'Lire la suite →',noPosts:'Le premier texte arrive bientôt.',noPhotos:'Les photos d’atelier arrivent bientôt.',photos:'{n} photos',share:'Partager',shared:'Lien copié ✓',allPosts:'← Tous les textes',s_cmt:'Commentaires',cmtSoon:'Les commentaires ouvrent bientôt. En attendant, écrivez-moi.',cmtOff:'Les commentaires sont fermés pour ce texte.',cmtHint:'Laissez un mot. Les commentaires s’affichent après validation.',cmtHintG:'Connectez-vous avec GitHub pour commenter.',newer:'← Plus récent',older:'Plus ancien →',prev2:'← Précédente',next2:'Suivante →',write:'M’écrire',min:'{n} min de lecture',notFound:'Texte introuvable.'}
+ zh:{openLink:'開啟連結 ↗',tab_exh:'展覽與獎項',s_works2:'作品',s_exh2:'展覽',m_home:'首頁',m_works:'作品',m_about:'關於',m_exhibitions:'展覽與獎項',m_contact:'聯絡',s_works:'作品',s_exh:'展覽',all:'全部',count:'{n} 件作品｜點作品看大圖與說明',view:'看作品 →',seeAward:'看得獎作品 →',copy:'複製 Email',copied:'已複製 ✓',copyFail:'請長按 Email 複製',back:'← 回到作品',prev:'← 上一件',close:'關閉',next:'下一件 →',shows:'{n} shows',awardLbl:'Award',m_journal:'日誌',m_bts:'幕後花絮',s_journal:'日誌',s_bts:'幕後花絮',journalLead:'創作筆記與想法分享',read:'閱讀全文 →',noPosts:'第一篇日誌即將發布。',noPhotos:'幕後照片即將更新。',photos:'{n} 張照片',share:'分享這篇',shared:'已複製連結 ✓',allPosts:'← 所有日誌',s_cmt:'留言',cmtSoon:'留言功能即將開放，想聊聊可以先寫信給我。',cmtOff:'這篇文章沒有開放留言。',cmtHint:'歡迎留下你的想法，留言經審核後顯示。',cmtHintG:'使用 GitHub 帳號登入即可留言。',newer:'← 較新',older:'較舊 →',prev2:'← 上一張',next2:'下一張 →',write:'寫信給我',min:'{n} 分鐘閱讀',notFound:'找不到這篇文章。'},
+ en:{openLink:'Open link ↗',tab_exh:'Shows & awards',s_works2:'Works',s_exh2:'Shows',m_home:'Index',m_works:'Selected works',m_about:'Profile',m_exhibitions:'Shows & awards',m_contact:'Get in touch',s_works:'',s_exh:'',all:'All',count:'{n} works | tap a work to view',view:'View work →',seeAward:'See the awarded work →',copy:'Copy email',copied:'Copied ✓',copyFail:'Press and hold to copy',back:'← Back to works',prev:'← Previous',close:'Close',next:'Next →',shows:'{n} shows',awardLbl:'Award',m_journal:'Notes & essays',m_bts:'In the studio',s_journal:'',s_bts:'',journalLead:'Studio notes and essays',read:'Read more →',noPosts:'The first entry is coming soon.',noPhotos:'Studio photos are coming soon.',photos:'{n} photos',share:'Share',shared:'Link copied ✓',allPosts:'← All entries',s_cmt:'',cmtSoon:'Comments open soon. In the meantime, feel free to write to me.',cmtOff:'Comments are closed for this entry.',cmtHint:'Leave a note. Comments appear after approval.',cmtHintG:'Sign in with GitHub to comment.',newer:'← Newer',older:'Older →',prev2:'← Previous',next2:'Next →',write:'Write to me',min:'{n} min read',notFound:'Entry not found.'},
+ fr:{openLink:'Ouvrir le lien ↗',tab_exh:'Expos et prix',s_works2:'Œuvres',s_exh2:'Expos',m_home:'Accueil',m_works:'Œuvres',m_about:'À propos',m_exhibitions:'Expositions et prix',m_contact:'Contact',s_works:'Œuvres',s_exh:'Expositions',all:'Tout',count:'{n} œuvres | touchez une œuvre pour la voir',view:'Voir l’œuvre →',seeAward:'Voir l’œuvre primée →',copy:'Copier l’e-mail',copied:'Copié ✓',copyFail:'Appuyez longuement pour copier',back:'← Retour aux œuvres',prev:'← Précédente',close:'Fermer',next:'Suivante →',shows:'{n} expos',awardLbl:'Prix',m_journal:'Journal',m_bts:'Coulisses',s_journal:'Journal',s_bts:'Coulisses',journalLead:'Notes d’atelier et réflexions',read:'Lire la suite →',noPosts:'Le premier texte arrive bientôt.',noPhotos:'Les photos d’atelier arrivent bientôt.',photos:'{n} photos',share:'Partager',shared:'Lien copié ✓',allPosts:'← Tous les textes',s_cmt:'Commentaires',cmtSoon:'Les commentaires ouvrent bientôt. En attendant, écrivez-moi.',cmtOff:'Les commentaires sont fermés pour ce texte.',cmtHint:'Laissez un mot. Les commentaires s’affichent après validation.',cmtHintG:'Connectez-vous avec GitHub pour commenter.',newer:'← Plus récent',older:'Plus ancien →',prev2:'← Précédente',next2:'Suivante →',write:'M’écrire',min:'{n} min de lecture',notFound:'Texte introuvable.'}
 };
 const LANGS=['zh','en','fr'];
 let lang=(()=>{const q=new URLSearchParams(location.search).get('lang');if(LANGS.includes(q))return q;
@@ -609,6 +626,16 @@ let lang=(()=>{const q=new URLSearchParams(location.search).get('lang');if(LANGS
 const t=k=>(UI[lang]&&UI[lang][k]!=null?UI[lang][k]:UI.zh[k]);
 const L=(o,k)=>(lang!='zh'&&o&&o[k+'_'+lang])||(o&&o[k])||'';
 const ttl=s=>String(s??'').replace(/^《(.*)》$/,'$1');
+const isA=p=>/\.(mp3|m4a|wav|aac|ogg|oga)(\?|$)/i.test(p||'')||/^blob:/.test(p||'')&&false;
+const isV=p=>/\.(mp4|webm|mov|m4v)(\?|$)/i.test(p||'');
+function embedSrc(u){u=String(u||'').trim();let m;
+  if(m=u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/))return 'https://www.youtube-nocookie.com/embed/'+m[1];
+  if(m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/))return 'https://player.vimeo.com/video/'+m[1];
+  if(/soundcloud\.com\//.test(u))return 'https://w.soundcloud.com/player/?url='+encodeURIComponent(u)+'&color=%23c8161d';
+  return ''}
+const embHTML=u=>{const e=embedSrc(u);return e?`<div class="emb${/soundcloud/.test(e)?' sc':''}"><iframe src="${esc(e)}" title="media" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>`:''};
+const medHTML=(p,poster)=>!p?'':isA(p)||(!isV(p)&&/audio/.test(p))?`<audio controls preload="metadata" src="${esc(p)}"></audio>`:`<video controls playsinline preload="metadata" src="${esc(p)}"${poster?` poster="${esc(poster)}"`:''}></video>`;
+const mkind=x=>x.media?(isA(x.media)?'audio':'video'):(embedSrc(x.url)?(/soundcloud/.test(embedSrc(x.url))?'audio':'video'):'');
 const name=k=>(cats.find(c=>c[0]==k)||[0,''])[1];
 let cur='all',list=[],idx=0;
 const chips=$('chips'),grid=$('grid');
@@ -616,12 +643,15 @@ function render(){
   chips.innerHTML=cats.filter(([k])=>k=='all'||W.some(w=>w.category==k)).map(([k,n])=>{const c=k=='all'?W.length:W.filter(w=>w.category==k).length;return `<button class="chip ${k==cur?'on':''}" role="tab" aria-selected="${k==cur}" data-k="${esc(k)}">${esc(n)}<i>${c}</i></button>`}).join('');
   list=W.filter(w=>cur=='all'||w.category==cur);
   $('count').textContent=t('count').replace('{n}',list.length);
-  grid.innerHTML=list.map((w,i)=>`<button class="w ${w.featured&&cur=='all'?'big':''}" data-i="${i}"><figure><img src="${esc(w.image)}" alt="${esc(ttl(L(w,'title')))}" loading="lazy"><span class="yr mono">${esc(w.year)}</span></figure><h3>${esc(ttl(L(w,'title')))}</h3><div class="m mono">${esc(name(w.category))}｜${esc(L(w,'medium'))}</div>${w.award?`<div class="mono" style="color:var(--red)">${esc(L(w,'award'))}</div>`:''}<span class="go">${esc(t('view'))}</span></button>`).join('');
+  grid.innerHTML=list.map((w,i)=>`<button class="w ${w.featured&&cur=='all'?'big':''}" data-i="${i}"><figure><img src="${esc(w.image)}" alt="${esc(ttl(L(w,'title')))}" loading="lazy"><span class="yr mono">${esc(w.year)}</span>${mkind(w)?`<span class="mt mono">${mkind(w)=='audio'?'♪ AUDIO':'▶ VIDEO'}</span>`:''}</figure><h3>${esc(ttl(L(w,'title')))}</h3><div class="m mono">${esc(name(w.category))}｜${esc(L(w,'medium'))}</div>${w.award?`<div class="mono" style="color:var(--red)">${esc(L(w,'award'))}</div>`:''}<span class="go">${esc(t('view'))}</span></button>`).join('');
 }
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){ev('作品分類',{分類:b.dataset.k});cur=b.dataset.k;render();if(typeof reveal=='function')reveal(grid)}});
 const dlg=$('dlg');
 function show(i){if(!list.length)return;idx=(i+list.length)%list.length;const w=list[idx];
-  const im=$('vImg');im.src=w.image;im.alt=ttl(L(w,'title'));
+  const im=$('vImg');im.src=w.image||'';im.alt=ttl(L(w,'title'));
+  const vm=$('vMedia');vm.innerHTML=w.media?medHTML(w.media,w.image):embHTML(w.url);
+  vm.parentElement.classList.toggle('only',!!vm.innerHTML&&(!w.media||!isA(w.media)));
+  const vu=$('vU');vu.hidden=!w.url;if(w.url){vu.href=w.url;vu.textContent=t('openLink')}
   $('vCat').textContent=`${name(w.category)} · ${w.year} · ${idx+1}/${list.length}`;
   $('vT').textContent=ttl(L(w,'title'));$('vM').textContent=L(w,'medium');
   $('vA').textContent=w.award?L(w,'award'):'';$('vD').textContent=L(w,'description');}
@@ -629,6 +659,7 @@ grid.addEventListener('click',e=>{const b=e.target.closest('.w');if(b){show(+b.d
 $('prev').onclick=()=>show(idx-1);
 $('next').onclick=()=>show(idx+1);
 $('close').onclick=()=>dlg.close();
+dlg.addEventListener('close',()=>{$('vMedia').innerHTML=''});
 dlg.addEventListener('click',e=>{if(e.target==dlg)dlg.close()});
 dlg.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')show(idx-1);if(e.key=='ArrowRight')show(idx+1)});
 $('seeAward').onclick=()=>{const k=W.findIndex(w=>w.award);if(k<0)return;location.hash='#works';cur='all';render();show(list.findIndex(w=>w.award));dlg.showModal()};
@@ -645,12 +676,12 @@ function paint(){
   const ex=D.exhibitions||[],aw=D.awards||[];
   const A=D.about||{};
   $('aboutBody').innerHTML=`${L(A,'intro')?`<p><b>${esc(L(A,'intro'))}</b></p>`:''}${String(L(A,'bio')).split(/\n+/).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')}<div class="facts">${(A.education||[]).map(e=>`<div class="fact"><span class="mono">${esc(e.years)}</span><b>${esc(L(e,'school'))}</b><span class="mono">${esc(L(e,'note'))}</span></div>`).join('')}</div>`;
-  $('exh').innerHTML=ex.map(e=>`<li><div class="y">${esc(e.year)}</div><div><b>${lang=='zh'?'《'+esc(e.title)+'》':esc(L(e,'title'))}</b><span>${esc(L(e,'place'))}</span></div></li>`).join('');
-  $('awardBox').innerHTML=aw.map(a=>`<div class="award" style="margin-bottom:12px"><div class="mono">${esc(t('awardLbl'))} · ${esc(a.year)}</div><div class="disp">${esc(a.title)}</div><p style="margin:0">${esc(L(a,'detail'))}<br>${lang=='zh'?esc(a.work):'<i>'+esc(L(a,'work')).replace(/^《|》$/g,'')+'</i>'}</p></div>`).join('');
+  $('exh').innerHTML=ex.map(e=>`<li><div class="y">${esc(e.year)}</div><div>${e.url?`<a class="x" href="${esc(e.url)}" target="_blank" rel="noopener">`:''}<b>${lang=='zh'?'《'+esc(e.title)+'》':esc(L(e,'title'))}${e.url?' ↗':''}</b>${e.url?'</a>':''}<span>${esc(L(e,'place'))}</span></div></li>`).join('');
+  $('awardBox').innerHTML=aw.map(a=>`<div class="award" style="margin-bottom:12px"><div class="mono">${esc(t('awardLbl'))} · ${esc(a.year)}</div><div class="disp">${a.url?`<a class="x" href="${esc(a.url)}" target="_blank" rel="noopener" style="color:inherit">${esc(a.title)} ↗</a>`:esc(a.title)}</div><p style="margin:0">${esc(L(a,'detail'))}<br>${lang=='zh'?esc(a.work):'<i>'+esc(L(a,'work')).replace(/^《|》$/g,'')+'</i>'}</p></div>`).join('');
   $('seeAward').hidden=!W.some(w=>w.award);
   const em=S.email||'';$('mailto').href='mailto:'+em;
   J=(D.journal||[]).filter(p=>(PV||!p.hidden)&&p.id).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
-  B=(D.bts||[]).filter(x=>(PV||!x.hidden)&&x.image);
+  B=(D.bts||[]).filter(x=>(PV||!x.hidden)&&(x.image||x.media||x.url));
   renderBlocks();renderNav();applyTheme();
   render();renderJournal();renderBts();
   if(curPost)renderPost(curPost);
@@ -706,6 +737,8 @@ function bodyHTML(s){
   return String(s||'').split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean).map(b=>{
     if(/^##\s+/.test(b))return `<h3>${esc(b.replace(/^##\s+/,''))}</h3>`;
     const im=b.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
+    if(im&&(isV(im[2])||isA(im[2])))return `<figure class="inl">${medHTML(im[2])}${im[1]?`<figcaption class="mono">${esc(im[1])}</figcaption>`:''}</figure>`;
+    if(/^https?:\/\/\S+$/.test(b)&&embedSrc(b))return embHTML(b);
     if(im)return `<figure class="inl"><img src="${esc(im[2])}" alt="${esc(im[1])}" loading="lazy">${im[1]?`<figcaption class="mono">${esc(im[1])}</figcaption>`:''}</figure>`;
     if(/^(-{3,}|\*{3,})$/.test(b))return '<hr>';
     if(/^>\s?/.test(b))return `<blockquote>${esc(b.replace(/^>\s?/gm,'')).replace(/\n/g,'<br>')}</blockquote>`;
@@ -718,7 +751,7 @@ function renderPost(id){
   curPost=id;const i=J.findIndex(p=>p.id==id),p=J[i];
   if(!p){$('postBody').innerHTML=`<p class="empty mono">${esc(t('notFound'))}</p>`;$('pnav').innerHTML='';$('cbox').innerHTML='';$('cnote').textContent='';return}
   document.title=`${L(p,'title')} — Lai Yu Ju 賴昱汝`;
-  $('postBody').innerHTML=`<header><span class="mono">${fmtDate(p.date)} · ${esc(t('min').replace('{n}',readMin(L(p,'body'))))}</span><h1>${esc(L(p,'title'))}</h1></header>${p.image?`<figure class="cover"><img src="${esc(p.image)}" alt=""></figure>`:''}<div class="pbody">${bodyHTML(L(p,'body'))}</div>`;
+  $('postBody').innerHTML=`<header><span class="mono">${fmtDate(p.date)} · ${esc(t('min').replace('{n}',readMin(L(p,'body'))))}</span><h1>${esc(L(p,'title'))}</h1></header>${p.media?`<div class="pmedia2">${medHTML(p.media,p.image)}</div>`:p.image?`<figure class="cover"><img src="${esc(p.image)}" alt=""></figure>`:''}${embHTML(p.url)?`<div class="pmedia2">${embHTML(p.url)}</div>`:p.url?`<p><a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(t('openLink'))}</a></p>`:''}<div class="pbody">${bodyHTML(L(p,'body'))}</div>`;
   const nw=J[i-1],od=J[i+1];
   $('pnav').innerHTML=`${nw?`<a href="#journal/${esc(nw.id)}"><span class="mono">${esc(t('newer'))}</span><b>${esc(L(nw,'title'))}</b></a>`:'<span></span>'}${od?`<a class="r" href="#journal/${esc(od.id)}"><span class="mono">${esc(t('older'))}</span><b>${esc(L(od,'title'))}</b></a>`:''}`;
   comments(p);
@@ -753,12 +786,13 @@ $('share').onclick=async()=>{ev('分享日誌',{文章:curPost});const p=J.find(
 /* ---------- behind the scenes ---------- */
 function renderBts(){
   $('bcount').textContent=B.length?t('photos').replace('{n}',B.length):'';
-  $('bgrid').innerHTML=B.length?B.map((x,i)=>`<button class="ph2" data-b="${i}"><img src="${esc(x.image)}" alt="${esc(L(x,'caption'))}" loading="lazy">${L(x,'caption')||x.date?`<span class="cap"><b class="mono">${esc(x.date||'')}</b>${esc(L(x,'caption'))}</span>`:''}</button>`).join(''):`<p class="empty mono">${esc(t('noPhotos'))}</p>`;
+  $('bgrid').innerHTML=B.length?B.map((x,i)=>`<button class="ph2" data-b="${i}">${x.image?`<img src="${esc(x.image)}" alt="${esc(L(x,'caption'))}" loading="lazy">`:x.media&&!isA(x.media)?`<video muted playsinline preload="metadata" src="${esc(x.media)}#t=0.1"></video>`:'<span class="aud">♪</span>'}${mkind(x)?`<span class="mt mono">${mkind(x)=='audio'?'♪':'▶'}</span>`:''}${L(x,'caption')||x.date?`<span class="cap"><b class="mono">${esc(x.date||'')}</b>${esc(L(x,'caption'))}</span>`:''}</button>`).join(''):`<p class="empty mono">${esc(t('noPhotos'))}</p>`;
 }
 const lb=$('lb');
-function lbShow(i){if(!B.length)return;bi=(i+B.length)%B.length;const x=B[bi];$('lbImg').src=x.image;$('lbImg').alt=L(x,'caption');$('lbN').textContent=`${bi+1}/${B.length}${x.date?' · '+x.date:''}`;$('lbC').textContent=L(x,'caption')}
+function lbShow(i){if(!B.length)return;bi=(i+B.length)%B.length;const x=B[bi];$('lbImg').src=x.image||'';
+  const mh=x.media?medHTML(x.media,x.image):embHTML(x.url);$('lbMedia').innerHTML=mh;$('lbImg').hidden=!x.image||(!!mh&&!(x.media&&isA(x.media)));$('lbImg').alt=L(x,'caption');$('lbN').textContent=`${bi+1}/${B.length}${x.date?' · '+x.date:''}`;$('lbC').textContent=L(x,'caption')}
 $('bgrid').addEventListener('click',e=>{const b=e.target.closest('.ph2');if(b){ev('花絮照片點開');lbShow(+b.dataset.b);lb.showModal()}});
-$('lbP').onclick=()=>lbShow(bi-1);$('lbN2').onclick=()=>lbShow(bi+1);$('lbX').onclick=()=>lb.close();
+$('lbP').onclick=()=>lbShow(bi-1);$('lbN2').onclick=()=>lbShow(bi+1);$('lbX').onclick=()=>lb.close();lb.addEventListener('close',()=>{$('lbMedia').innerHTML=''});
 lb.addEventListener('click',e=>{if(e.target==lb)lb.close()});
 lb.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')lbShow(bi-1);if(e.key=='ArrowRight')lbShow(bi+1)});
 let tx=null;for(const [d,f] of [[dlg,i=>show(idx+i)],[lb,i=>lbShow(bi+i)]]){d.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});d.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50)f(dx<0?1:-1)})}

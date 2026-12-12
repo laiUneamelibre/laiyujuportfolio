@@ -54,7 +54,7 @@ fieldset.tr label.f>span{font-weight:400;font-size:12px;color:var(--mute);font-f
 fieldset.tr textarea{min-height:96px}
 label.f>em{display:block;font-style:normal;color:var(--mute);font-size:12px;margin-top:3px}
 #f_body{min-height:320px}#f_body_en,#f_body_fr{min-height:200px}
-input[type=text],input[type=email],input[type=password],input[type=number],input[type=date],select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--ink);background:#fff;border-radius:0}
+input[type=url],input[type=text],input[type=email],input[type=password],input[type=number],input[type=date],select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--ink);background:#fff;border-radius:0}
 textarea{min-height:120px;resize:vertical}
 .chk{display:flex;gap:10px;align-items:center;margin:0 0 14px;font-weight:700}
 .chk input{width:22px;height:22px;accent-color:var(--red)}
@@ -200,8 +200,8 @@ $('pubBtn').onclick=async()=>{
     let n=0;
     for(const [path,p] of pending){
       if(!JSON.stringify(D).includes(path)){pending.delete(path);continue}
-      $('pubSt').textContent=`上傳圖片 ${++n}/${pending.size}…`;
-      await putFile(path,await blobB64(p.blob),`後台：新增圖片 ${path.split('/').pop()}`);
+      $('pubSt').textContent=`上傳${path.startsWith('media/')?'影音（較大，請稍候）':'圖片'} ${++n}/${pending.size}…`;
+      await putFile(path,await blobB64(p.blob),`後台：新增${path.startsWith('media/')?'影音':'圖片'} ${path.split('/').pop()}`);
       pending.delete(path);
     }
     $('pubSt').textContent='儲存內容…';
@@ -250,24 +250,24 @@ const catOpts=()=>D.categories.map(c=>[c.id,c.name]);
 const S={
   works:{label:'作品',en:'Works',hint:'排在最上面的作品會最先出現。「隱藏」可以暫時不在網站上顯示。只要填中文，發布後約 2 分鐘會自動翻譯成英文、法文；改了中文，英法也會跟著重新翻譯。想自己微調英法文字時，中文不要動即可。',
     blank:()=>({title:'',year:new Date().getFullYear(),category:(D.categories[0]||{}).id||'',medium:'',image:'',description:'',award:'',featured:false,hidden:false}),
-    fields:[['image','作品圖片','image'],['title','作品名稱','text','例：《印 IMPRINT》'],['year','年份','number'],['category','分類','select',catOpts],['medium','媒材／尺寸／長度','text','例：壓克力、畫布｜116.5 × 91 cm'],['description','作品說明','textarea'],['award','得獎（選填）','text','例：2025 MUSE Creative Awards 銀獎'],['featured','在作品頁放大顯示','check'],['hidden','先隱藏，不在網站顯示','check']],
-    row:w=>`${w.image?`<img src="${esc(imgSrc(w.image))}" alt="">`:'<span class="ph">無圖</span>'}<div><div class="t">${esc(w.title)||'（未命名）'}</div><div class="s">${esc(w.year)}・${esc((D.categories.find(c=>c.id==w.category)||{}).name||'未分類')}${w.hidden?'・已隱藏':''}${w.featured?'・放大':''}</div></div>`},
+    fields:[['image','作品圖片（封面）','image'],['media','影片或聲音檔（選填）','media'],['url','網址（選填）','url','YouTube、Vimeo、SoundCloud 或任何網頁連結'],['title','作品名稱','text','例：《印 IMPRINT》'],['year','年份','number'],['category','分類','select',catOpts],['medium','媒材／尺寸／長度','text','例：壓克力、畫布｜116.5 × 91 cm'],['description','作品說明','textarea'],['award','得獎（選填）','text','例：2025 MUSE Creative Awards 銀獎'],['featured','在作品頁放大顯示','check'],['hidden','先隱藏，不在網站顯示','check']],
+    row:w=>`${w.image?`<img src="${esc(imgSrc(w.image))}" alt="">`:'<span class="ph">無圖</span>'}<div><div class="t">${esc(w.title)||'（未命名）'}</div><div class="s">${esc(w.year)}・${esc((D.categories.find(c=>c.id==w.category)||{}).name||'未分類')}${w.hidden?'・已隱藏':''}${w.featured?'・放大':''}${w.media?'・有影音':''}${w.url?'・有網址':''}</div></div>`},
   exhibitions:{label:'展覽',en:'Exhibitions',hint:'由上到下就是網站上的順序（建議新的在上）。',
     blank:()=>({year:String(new Date().getFullYear()),title:'',place:''}),
-    fields:[['year','年份','text'],['title','展覽名稱','text','不用加《》，網站會自動加'],['place','地點／角色','text','例：中原文創園區，桃園']],
+    fields:[['year','年份','text'],['title','展覽名稱','text','不用加《》，網站會自動加'],['url','網址（選填）','url','YouTube、Vimeo、SoundCloud 或任何網頁連結'],['place','地點／角色','text','例：中原文創園區，桃園']],
     row:e=>`<span class="y">${esc(e.year)}</span><div><div class="t">《${esc(e.title)}》</div><div class="s">${esc(e.place)}</div></div>`},
   awards:{label:'獎項',en:'Awards',hint:'顯示在展覽頁右側的紅色卡片，第一個也會出現在首頁。',
     blank:()=>({year:String(new Date().getFullYear()),title:'',detail:'',work:''}),
-    fields:[['year','年份','text'],['title','獎項短名（英文大字）','text','例：MUSE Silver'],['detail','獎項全名','text','例：MUSE Creative Awards 銀獎'],['work','得獎作品','text','例：《Glimmers of The Cracks》']],
+    fields:[['year','年份','text'],['title','獎項短名（英文大字）','text','例：MUSE Silver'],['url','網址（選填）','url','YouTube、Vimeo、SoundCloud 或任何網頁連結'],['detail','獎項全名','text','例：MUSE Creative Awards 銀獎'],['work','得獎作品','text','例：《Glimmers of The Cracks》']],
     row:a=>`<span class="y">${esc(a.year)}</span><div><div class="t">${esc(a.title)}</div><div class="s">${esc(a.detail)}　${esc(a.work)}</div></div>`},
   journal:{label:'日誌',en:'Journal',hint:'寫好按「完成」，再按下方「發布到網站」。網站會依日期排序（新的在前）。內文空一行就是新段落；一行開頭打「## 」會變成小標題，開頭打「> 」是引言。只寫中文也可以，英法文會自動翻譯。',
     blank:()=>({id:'',date:today(),title:'',image:'',body:'',comments:true,hidden:false}),
-    fields:[['title','標題','text'],['date','日期','date'],['image','封面照片（選填）','image'],['body','內文','textarea','空一行＝新段落；## 小標題；> 引言'],['comments','開放觀眾留言','check'],['hidden','先存成草稿，不在網站顯示','check']],
+    fields:[['title','標題','text'],['date','日期','date'],['image','封面照片（選填）','image'],['media','影片或聲音檔（選填）','media'],['url','網址（選填）','url','YouTube、Vimeo、SoundCloud 或任何網頁連結'],['body','內文','textarea','空一行＝新段落；## 小標題；> 引言'],['comments','開放觀眾留言','check'],['hidden','先存成草稿，不在網站顯示','check']],
     row:p=>`${p.image?`<img src="${esc(imgSrc(p.image))}" alt="">`:'<span class="ph">文</span>'}<div><div class="t">${esc(p.title)||'（未命名）'}</div><div class="s">${esc(p.date)}・約 ${String(p.body||'').length} 字${p.hidden?'・草稿':''}${p.comments===false?'・不開放留言':''}</div></div>`},
   bts:{label:'幕後花絮',en:'Behind',hint:'照片牆，排在最上面的最先出現。可以按「一次加入多張照片」從手機相簿多選。說明可留白。',
     blank:()=>({image:'',caption:'',date:today().slice(0,7),hidden:false}),
-    fields:[['image','照片','image'],['caption','照片說明（選填）','text','例：《印》拍攝現場'],['date','日期（選填）','text','例：2026-05'],['hidden','先隱藏','check']],
-    row:x=>`${x.image?`<img src="${esc(imgSrc(x.image))}" alt="">`:'<span class="ph">無圖</span>'}<div><div class="t">${esc(x.caption)||'（無說明）'}</div><div class="s">${esc(x.date)}${x.hidden?'・已隱藏':''}</div></div>`},
+    fields:[['image','照片（放影片時可當封面）','image'],['media','影片或聲音檔（選填）','media'],['url','網址（選填）','url','YouTube、Vimeo、SoundCloud 或任何網頁連結'],['caption','照片說明（選填）','text','例：《印》拍攝現場'],['date','日期（選填）','text','例：2026-05'],['hidden','先隱藏','check']],
+    row:x=>`${x.image?`<img src="${esc(imgSrc(x.image))}" alt="">`:x.media?'<span class="ph">影音</span>':'<span class="ph">無圖</span>'}<div><div class="t">${x.media?'▶ ':''}${esc(x.caption)||'（無說明）'}</div><div class="s">${esc(x.date)}${x.hidden?'・已隱藏':''}</div></div>`},
   blocks:{label:'首頁方塊',en:'Blocks',hint:'首頁「SELECTED」右邊的色塊。可以寫自己的字，也可以用自動數字：{works} 作品數、{media} 分類數、{shows} 展覽數、{years} 年份範圍、{award} 第一個獎項、{city} 城市。大小：電腦版一排是 6 格，排在一起的方塊加起來剛好 6 最整齊（例如 4+2、3+3）。',
     blank:()=>({style:'paper',size:'3',small:'',big:'',note:'',link:'',hidden:false}),
     fields:[['style','顏色','select',()=>STY],['size','大小','select',()=>[['6','整排（6）'],['4','大（4）'],['3','一半（3）'],['2','小（2）']]],['small','上方小字','text','例：Based in'],['big','大字','text','例：Taipei，或 {works}'],['note','下方小字（選填）','textarea','可換行'],['link','點了要去哪裡','select',()=>PAGES],['hidden','先隱藏','check']],
@@ -371,6 +371,10 @@ function fieldHTML(o,f){
   }
   const v=o[key]??'';const id='f_'+key;
   if(type=='check')return `<label class="chk"><input type="checkbox" id="${id}" ${v?'checked':''}>${label}</label>`;
+  if(type=='media'){const isA=/\.(mp3|m4a|wav|aac|ogg)$/i.test(v);const src=esc(imgSrc(v));
+    return `<span style="display:block;font-weight:700;font-size:14px;margin-bottom:4px">${label}</span><div class="card" style="padding:10px"><div id="${id}_pv">${v?(isA?`<audio controls src="${src}" style="width:100%"></audio>`:`<video controls playsinline preload="metadata" src="${src}" style="width:100%;max-height:240px;background:#111"></video>`):''}</div>
+    <div class="row" style="margin-top:8px"><label class="btn sm" style="cursor:pointer">選擇影片／聲音<input type="file" id="${id}" accept="video/mp4,video/webm,video/quicktime,audio/*" hidden></label>${v?`<button type="button" class="btn sm" id="${id}_rm">移除</button>`:''}<span class="hint" style="margin:0" id="${id}_n">${v?esc(v.split('/').pop()):'MP4、MP3、M4A、WAV，單檔 25 MB 以內'}</span></div>
+    <em class="hint" style="display:block;margin:6px 0 0;font-style:normal;font-size:12px">較長或較大的影片建議上傳到 YouTube／Vimeo，再把網址貼到下方「網址」，網站會直接嵌入播放。</em></div>`}
   if(type=='image')return `<span style="display:block;font-weight:700;font-size:14px;margin-bottom:4px">${label}</span><div class="imgbox"><img id="${id}_pv" src="${esc(imgSrc(v))}" alt="" ${v?'':'style="visibility:hidden"'}><div><label class="btn sm" style="cursor:pointer">選擇圖片<input type="file" id="${id}" accept="image/*" hidden></label><div class="hint" style="margin:6px 0 0" id="${id}_n">${v?esc(v.split('/').pop()):'尚未選擇'}</div></div></div>`;
   let inp;
   if(type=='textarea')inp=`<textarea id="${id}">${esc(v)}</textarea>`;
@@ -379,9 +383,9 @@ function fieldHTML(o,f){
   return `<label class="f"><span>${label}</span>${inp}${ph&&type!='select'?`<em>${esc(ph)}</em>`:''}</label>`;
 }
 function readFields(o,fields){
-  fields=fields.flatMap(f=>TRK.has(f[0])&&!['select','check','image'].includes(f[2])?LG.map(([sx])=>[f[0]+sx,'',f[2]]):[f]);
+  fields=fields.flatMap(f=>TRK.has(f[0])&&!['select','check','image','media'].includes(f[2])?LG.map(([sx])=>[f[0]+sx,'',f[2]]):[f]);
   for(const [key,,type] of fields){
-    const el=$('f_'+key);if(!el||type=='image')continue;
+    const el=$('f_'+key);if(!el||type=='image'||type=='media')continue;
     o[key]=type=='check'?el.checked:type=='number'?(parseInt(el.value,10)||el.value):el.value.trim();
   }
 }
@@ -404,6 +408,17 @@ function edit(k,i){
     o.image=path;live();const pv=$('f_image_pv');pv.src=pending.get(path).url;pv.style.visibility='';
     $('f_image_n').textContent=`新圖片（${Math.round(blob.size/1024)} KB）`;
   };
+  const fm=$('f_media');
+  if(fm){
+    fm.onchange=()=>{const file=fm.files[0];if(!file)return;
+      if(file.size>25*1024*1024){alert(`這個檔案 ${(file.size/1048576).toFixed(1)} MB，超過 25 MB。\n請先壓縮（手機可用「影片壓縮」類 App），或上傳到 YouTube／Vimeo 後把網址貼到「網址」欄。`);fm.value='';return}
+      const ext=(file.name.match(/\.([a-z0-9]+)$/i)||[,file.type.startsWith('audio')?'mp3':'mp4'])[1].toLowerCase();
+      const path=`media/${Date.now()}-${slug(($('f_title')||{}).value||file.name.replace(/\.[^.]+$/,''))}.${ext}`;
+      pending.set(path,{blob:file,url:URL.createObjectURL(file)});o.media=path;live();
+      const isA=file.type.startsWith('audio');$('f_media_pv').innerHTML=isA?`<audio controls src="${pending.get(path).url}" style="width:100%"></audio>`:`<video controls playsinline preload="metadata" src="${pending.get(path).url}" style="width:100%;max-height:240px;background:#111"></video>`;
+      $('f_media_n').textContent=`新檔案（${(file.size/1048576).toFixed(1)} MB）`;};
+    const rm=$('f_media_rm');if(rm)rm.onclick=()=>{o.media='';$('f_media_pv').innerHTML='';$('f_media_n').textContent='已移除';rm.remove();live()};
+  }
   const dlg=$('dlg');
   dlg.onclose=()=>{
     pvOverride=null;
@@ -411,7 +426,7 @@ function edit(k,i){
     readFields(o,s.fields);
     if(k=='categories'&&!o.id)o.id=slug(o.name);
     if(k=='journal'&&!o.id)o.id=(o.date||today()).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6);
-    if(k=='bts'&&!o.image){alert('請先選一張照片');return}
+    if(k=='bts'&&!o.image&&!o.media){alert('請先選一張照片或一個影音檔');return}
     if(isNew)a.unshift(o);else a[i]=o;
     touch();draw();
   };
@@ -458,7 +473,7 @@ function pushPreview(){
   pvTimer=setTimeout(()=>{
     const c=JSON.parse(JSON.stringify(D));
     if(pvOverride){const {k,i,o}=pvOverride;const a=k=='education'?c.about.education:c[k];if(a){if(i<0)a.unshift(o);else a[i]=o}}
-    let str=JSON.stringify(c);for(const [path,p] of pending)str=str.split(path).join(p.url);
+    let str=JSON.stringify(c);for(const [path,p] of pending)str=str.split(path).join(p.url+(path.startsWith('media/')?'#f.'+path.split('.').pop():''));
     const h=pvHash(),send=h!==pvLast?h:'';pvLast=h;
     const fk=pvOverride?pvOverride.k:tab,fo={blocks:'#blocks',layout:'#blocks',nav:'#rule'}[fk]||'',focus=fo&&(fo!==pvFocusLast||send)?fo:'';pvFocusLast=fo;
     pv.contentWindow.postMessage({type:'lyj-preview',data:JSON.parse(str),hash:send,focus},location.origin);
@@ -489,7 +504,7 @@ $('pvT').addEventListener('click',()=>localStorage.setItem('lyj-pv',pvD.open?'1'
 function journalTools(o,live){
   const ta=$('f_body');if(!ta)return;
   const tb=document.createElement('div');tb.className='tb';
-  tb.innerHTML=`<button type="button" data-x="h">小標題</button><button type="button" data-x="b">粗體</button><button type="button" data-x="q">引言</button><button type="button" data-x="a">連結</button><label>照片<input type="file" accept="image/*" hidden id="bodyImg"></label><button type="button" data-x="hr">分隔線</button>`;
+  tb.innerHTML=`<button type="button" data-x="h">小標題</button><button type="button" data-x="b">粗體</button><button type="button" data-x="q">引言</button><button type="button" data-x="a">連結</button><label>照片<input type="file" accept="image/*" hidden id="bodyImg"></label><label>影音<input type="file" accept="video/mp4,video/webm,audio/*" hidden id="bodyMedia"></label><button type="button" data-x="yt">嵌入 YouTube</button><button type="button" data-x="hr">分隔線</button>`;
   ta.before(tb);
   const put=(before,after='',ph='')=>{const a=ta.selectionStart,b=ta.selectionEnd,sel=ta.value.slice(a,b)||ph;
     ta.setRangeText(before+sel+after,a,b,'end');ta.focus();ta.dispatchEvent(new Event('input',{bubbles:true}))};
@@ -499,11 +514,16 @@ function journalTools(o,live){
     if(x=='b')put('**','**','粗體文字');
     if(x=='q')put(blk()+'> ','\n\n','引用的一句話');
     if(x=='hr')put(blk()+'---\n\n');
+    if(x=='yt'){const u=prompt('貼上 YouTube、Vimeo 或 SoundCloud 網址');if(u&&/^https?:\/\//.test(u.trim()))put(blk()+u.trim()+'\n\n')}
     if(x=='a'){const u=prompt('貼上網址（https://…）');if(u&&/^https?:\/\//.test(u.trim()))put('[',`](${u.trim()})`,'連結文字')}
   };
   $('bodyImg').onchange=async e=>{const f=e.target.files[0];if(!f)return;const blob=await shrink(f);
     const path=`img/uploads/${Date.now()}-${slug(f.name.replace(/\.[^.]+$/,''))}.jpg`;pending.set(path,{blob,url:URL.createObjectURL(blob)});
     put(blk()+'![','](' + path + ')\n\n','照片說明（可留白）');e.target.value=''};
+  $('bodyMedia').onchange=e=>{const f=e.target.files[0];if(!f)return;
+    if(f.size>25*1024*1024){alert('檔案超過 25 MB，請先壓縮，或上傳到 YouTube 後用「嵌入 YouTube」。');e.target.value='';return}
+    const ext=(f.name.match(/\.([a-z0-9]+)$/i)||[,'mp4'])[1].toLowerCase();const path=`media/${Date.now()}-${slug(f.name.replace(/\.[^.]+$/,''))}.${ext}`;
+    pending.set(path,{blob:f,url:URL.createObjectURL(f)});put(blk()+'![','](' + path + ')\n\n','影音說明（可留白）');e.target.value=''};
   const ts=$('tplSel');
   if(ts)ts.onchange=()=>{const x=(TPL[+ts.value]||[])[1];if(!x){return}
     if(ta.value.trim()&&!confirm('套用模板會取代目前的內文，確定嗎？')){ts.value='0';return}
