@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>後台｜Lai Yu Ju Portfolio</title>
-<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+TC:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -75,6 +75,8 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .steps{padding-left:20px;margin:6px 0 14px}.steps li{margin-bottom:6px}
 .msg{padding:10px 12px;margin:0 0 14px;border-left:4px solid var(--red);background:#fff;font-size:14px}
 .msg.ok{border-color:#1a7f37}
+.gate{max-width:420px;margin:8vh auto 0}.gate h2{margin-bottom:14px}.gate input{width:100%}
+.lock{font-size:13px;color:var(--mute);margin-top:10px}
 [hidden]{display:none!important}
 input[type=color]{width:72px;height:46px;padding:2px;border:1.5px solid var(--ink);background:#fff;vertical-align:middle}
 .presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
@@ -112,7 +114,7 @@ input[type=color]{width:72px;height:46px;padding:2px;border:1.5px solid var(--in
 </head>
 <body>
 <header>
-  <div class="bar"><span class="disp">LAI YU JU<b>.</b> 後台</span><span class="row"><button class="pvbtn" id="pvT" hidden>預覽</button><a class="mono" href="./" target="_blank" rel="noopener">看網站 ↗</a></span></div>
+  <div class="bar"><span class="disp">LAI YU JU<b>.</b> 後台</span><span class="row"><button class="pvbtn" id="pvT" hidden>預覽</button><button class="pvbtn" id="outT" hidden>登出</button><a class="mono" href="./" target="_blank" rel="noopener">看網站 ↗</a></span></div>
   <nav class="tabs" id="tabs" hidden>
     <button class="tab" data-t="stats">數據</button>
     <button class="tab on" data-t="works">作品</button>
@@ -125,7 +127,7 @@ input[type=color]{width:72px;height:46px;padding:2px;border:1.5px solid var(--in
     <button class="tab" data-t="look">外觀</button>
     <button class="tab" data-t="site">基本資料</button>
     <button class="tab" data-t="categories">分類</button>
-    <button class="tab" data-t="settings">設定</button>
+    <button class="tab" data-t="settings">帳號與安全</button>
   </nav>
 </header>
 
@@ -154,8 +156,134 @@ input[type=color]{width:72px;height:46px;padding:2px;border:1.5px solid var(--in
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS='lyj-admin';
-const cfg=Object.assign({owner:'laiUneamelibre',repo:'laiyujuportfolio',branch:'main',token:''},JSON.parse(localStorage.getItem(LS)||'{}'));
-const saveCfg=()=>localStorage.setItem(LS,JSON.stringify(cfg));
+const legacy=(()=>{try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return {}}})(); // older versions kept the GitHub key here
+const cfg={owner:legacy.owner||'laiUneamelibre',repo:legacy.repo||'laiyujuportfolio',branch:legacy.branch||'main',token:''};
+const saveCfg=()=>localStorage.setItem(LS,JSON.stringify({owner:cfg.owner,repo:cfg.repo,branch:cfg.branch})); // no key on disk
+
+/* ---------- account + password login ----------
+   The GitHub key (and other private settings) live only inside data/admin-vault.json,
+   encrypted with AES-256-GCM. The AES key is derived from account + password with
+   PBKDF2-SHA256 (600,000 rounds), so the file is useless without both.
+   After login the key stays in this tab only (sessionStorage) and is cleared on logout,
+   when the tab closes, or after 30 minutes without activity. */
+const VPATH='data/admin-vault.json',SS='lyj-admin-session',ITER=600000,IDLE=30*60*1000,AAD=new TextEncoder().encode('lyj-admin-vault-v1');
+let SEC=null,vault=null,lastAct=Date.now();
+const enc=new TextEncoder(),dec=new TextDecoder();
+const b64=u=>{let o='';for(const c of u)o+=String.fromCharCode(c);return btoa(o)};
+const ub64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+async function deriveKey(acct,pw,salt,iter){
+  const base=await crypto.subtle.importKey('raw',enc.encode(acct.trim().toLowerCase()+'\u0000'+pw),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:iter},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function seal(acct,pw,obj){
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const key=await deriveKey(acct,pw,salt,ITER);
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:AAD},key,enc.encode(JSON.stringify(obj))));
+  return {v:1,kdf:'PBKDF2-SHA256',iter:ITER,cipher:'AES-256-GCM',salt:b64(salt),iv:b64(iv),ct:b64(ct)};
+}
+async function unseal(acct,pw,v){
+  const key=await deriveKey(acct,pw,ub64(v.salt),v.iter||ITER);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(v.iv),additionalData:AAD},key,ub64(v.ct));
+  return JSON.parse(dec.decode(pt));
+}
+async function fetchVault(){
+  try{const r=await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${VPATH}?ref=${cfg.branch}`,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
+    if(r.ok){const f=await r.json();return JSON.parse(utf8b64(f.content))}}catch(e){}
+  try{const r=await fetch(VPATH+'?t='+Date.now(),{cache:'no-store'});if(r.ok)return await r.json()}catch(e){}
+  return null;
+}
+async function writeVault(v){
+  const old=await getFile(VPATH);
+  await putFile(VPATH,b64utf8(JSON.stringify(v,null,2)+'\n'),'後台：更新登入設定（已加密）',old&&old.sha);
+  vault=v;
+}
+function startSession(sec){
+  SEC=sec;cfg.token=sec.token;
+  if(sec.owner){cfg.owner=sec.owner;cfg.repo=sec.repo||cfg.repo;cfg.branch=sec.branch||cfg.branch}
+  saveCfg();lastAct=Date.now();
+  sessionStorage.setItem(SS,JSON.stringify({sec,at:lastAct}));
+  $('outT').hidden=false;tab='works';load();
+}
+function logout(force){
+  if(!force&&dirty&&!confirm('還有未發布的修改，確定登出？'))return;
+  sessionStorage.removeItem(SS);SEC=null;cfg.token='';dirty=false;location.replace(location.pathname);
+}
+['pointerdown','keydown','input'].forEach(ev=>addEventListener(ev,()=>{lastAct=Date.now();if(SEC)try{sessionStorage.setItem(SS,JSON.stringify({sec:SEC,at:lastAct}))}catch(e){}},{passive:true,capture:true}));
+setInterval(()=>{if(SEC&&!dirty&&Date.now()-lastAct>IDLE)logout(true)},30000);
+let fails=0,waitUntil=0;
+function hideApp(){for(const id of ['tabs','pub','pvT','pvFab','outT'])$(id).hidden=true}
+async function drawGate(msg){
+  hideApp();const m=$('main');m.oninput=m.onchange=m.onclick=null;
+  m.innerHTML='<div class="gate"><p class="hint">讀取中…</p></div>';
+  if(!vault)vault=await fetchVault();
+  if(!vault)return drawSetup('後台還沒有設定帳號密碼，請先完成下面的設定。');
+  m.innerHTML=`<div class="gate"><h2>Login<small>後台登入</small></h2>
+    ${msg?`<div class="msg">${esc(msg)}</div>`:''}
+    <form class="card" id="lf" autocomplete="on">
+      <label class="f"><span>帳號</span><input id="la" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+      <label class="f"><span>密碼</span><input type="password" id="lp" name="password" autocomplete="current-password" required></label>
+      <button class="btn pri" id="lgo" style="width:100%">登入</button>
+      <p class="lock" id="lmsg" role="status"></p>
+    </form>
+    <p class="hint"><a href="#" id="toSetup">第一次使用、忘記密碼，或要換 GitHub 金鑰？</a></p></div>`;
+  $('la').focus();
+  $('toSetup').onclick=e=>{e.preventDefault();drawSetup()};
+  $('lf').onsubmit=async e=>{
+    e.preventDefault();const b=$('lgo'),out=$('lmsg');
+    if(Date.now()<waitUntil){out.textContent=`嘗試太多次，請 ${Math.ceil((waitUntil-Date.now())/1000)} 秒後再試。`;return}
+    b.disabled=true;out.textContent='確認中…';
+    try{const sec=await unseal($('la').value,$('lp').value,vault);fails=0;startSession(sec)}
+    catch(err){fails++;if(fails>=5){waitUntil=Date.now()+30000*Math.pow(2,fails-5)}
+      out.textContent='帳號或密碼不正確。';$('lp').value='';$('lp').focus();b.disabled=false}
+  };
+}
+function pwRule(a,p,p2){
+  if(a.trim().length<3)return '帳號至少 3 個字。';
+  if(p.length<12)return '密碼至少 12 個字（建議用一句好記的長句，或密碼管理器產生）。';
+  if(p.toLowerCase().includes(a.trim().toLowerCase()))return '密碼不要包含帳號。';
+  if(p!==p2)return '兩次輸入的密碼不一樣。';
+  return '';
+}
+function drawSetup(msg){
+  hideApp();const m=$('main');m.oninput=m.onchange=m.onclick=null;
+  const tokenURL='https://github.com/settings/personal-access-tokens/new';
+  m.innerHTML=`<div class="gate" style="max-width:640px"><h2>Setup<small>設定後台帳號密碼</small></h2>
+  ${msg?`<div class="msg">${esc(msg)}</div>`:''}
+  <form class="card" id="sf">
+    <p style="margin-top:0"><b>只有拿得到你 GitHub 金鑰的人能做這一步。</b>做完之後，任何裝置都只要輸入帳號密碼就能進後台，不用再貼金鑰。</p>
+    <ol class="steps">
+      <li>打開 <a href="${tokenURL}" target="_blank" rel="noopener">GitHub 建立金鑰頁</a>（要先登入 GitHub）。</li>
+      <li>Token name 例如「作品集後台」；Expiration 選你能接受的最長時間，到期前回來這頁換新。</li>
+      <li>Repository access 選 <b>Only select repositories</b>，只選 <b>${esc(cfg.repo)}</b>。</li>
+      <li>Permissions → Repository permissions → <b>Contents</b> 改成 <b>Read and write</b>，其他都不要開。</li>
+      <li>按 Generate token，複製 <span class="mono">github_pat_…</span>，貼到下面。</li>
+    </ol>
+    <label class="f"><span>GitHub 金鑰</span><input type="password" id="stk" autocomplete="off" placeholder="github_pat_…" value="${esc(legacy.token||'')}" required><em>${legacy.token?'這台裝置記得你之前貼過的金鑰，已幫你填好；設定完成後會從這台裝置刪掉。':''}會被加密後存進網站，不會以明文出現在任何地方。</em></label>
+    <label class="f"><span>自訂帳號</span><input id="sa" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+    <label class="f"><span>自訂密碼（至少 12 個字）</span><input type="password" id="sp" autocomplete="new-password" required></label>
+    <label class="f"><span>再輸入一次密碼</span><input type="password" id="sp2" autocomplete="new-password" required></label>
+    <div class="row"><button class="btn pri" id="sgo">儲存並登入</button>${vault?'<button type="button" class="btn" id="sback">回到登入</button>':''}</div>
+    <p class="lock" id="smsg" role="status"></p>
+    <p class="lock">帳號密碼不會被傳到任何地方，只用來在你的瀏覽器裡把金鑰上鎖。忘記密碼時，重新做一次這一步就能重設。</p>
+  </form></div>`;
+  if($('sback'))$('sback').onclick=()=>drawGate();
+  $('sf').onsubmit=async e=>{
+    e.preventDefault();const out=$('smsg'),b=$('sgo');
+    const tk=$('stk').value.trim(),a=$('sa').value,p=$('sp').value;
+    const bad=pwRule(a,p,$('sp2').value);if(bad){out.textContent=bad;return}
+    b.disabled=true;out.textContent='確認金鑰…';
+    try{
+      cfg.token=tk;
+      const f=await getFile('data/content.json');if(!f)throw new Error('找不到 data/content.json，請確認金鑰選的是 '+cfg.repo+'。');
+      let share='';try{share=String((JSON.parse(utf8b64(f.content)).site||{}).umamiShare||'')}catch(_){}
+      const prev=SEC||{};
+      const sec={token:tk,owner:cfg.owner,repo:cfg.repo,branch:cfg.branch,acct:a.trim(),umamiShare:prev.umamiShare||share,at:new Date().toISOString()};
+      out.textContent='加密並儲存（約需幾秒）…';
+      await writeVault(await seal(a,p,sec));
+      startSession(sec);
+    }catch(err){cfg.token='';out.textContent=err.message||String(err);b.disabled=false}
+  };
+}
 let D=null,sha=null,dirty=false,tab='works';
 const pending=new Map(); // path -> {blob, url}
 
@@ -177,7 +305,7 @@ async function errText(r){let m='';try{m=(await r.json()).message}catch(e){}
 
 /* ---------- load ---------- */
 async function load(){
-  if(!cfg.token){tab='settings';draw();return}
+  if(!cfg.token){drawGate();return}
   $('main').innerHTML='<p class="hint">讀取中…</p>';
   try{
     const f=await getFile('data/content.json');
@@ -187,7 +315,8 @@ async function load(){
     D.site=D.site||{};
     if(!Array.isArray(D.blocks)||!D.blocks.length)D.blocks=JSON.parse(JSON.stringify(BLKDEF));
     if(!Array.isArray(D.nav)||!D.nav.length)D.nav=JSON.parse(JSON.stringify(NAVDEF));D.theme=Object.assign({accent:'#c8161d',paper:'#eee8e1',ink:'#111111',blush:'#e7c4bd',heroWords:'painting, video, object',marquee:'Non-representational painting, Experimental video, Mixed media, New media, Taipei',showJournal:true,showBts:true},D.theme||{});D.about=D.about||{education:[]};D.about.education=D.about.education||[];
-    $('tabs').hidden=false;$('pub').hidden=false;$('pvT').hidden=false;$('pvFab').hidden=false;draw();if(wide()&&localStorage.getItem('lyj-pv')!=='0')pvOpen(false);
+    $('tabs').hidden=false;$('pub').hidden=false;$('pvT').hidden=false;$('pvFab').hidden=false;$('outT').hidden=false;draw();if(SEC&&SEC.umamiShare&&D.site.umamiShare){touch();$('pubSt').innerHTML='<b>●</b> 待發布：把網站數據網址從公開內容移除（已改成加密保存）'} // remove the public copy on next publish
+    if(wide()&&localStorage.getItem('lyj-pv')!=='0')pvOpen(false);
   }catch(e){tab='settings';draw(e.message)}
 }
 function touch(){dirty=true;pushPreview();$('pubSt').innerHTML=`<b>●</b> 有未發布的修改${pending.size?`（含 ${pending.size} 張新圖片）`:''}`;$('pubBtn').disabled=false}
@@ -205,6 +334,7 @@ $('pubBtn').onclick=async()=>{
       pending.delete(path);
     }
     $('pubSt').textContent='儲存內容…';
+    if(SEC&&SEC.umamiShare&&D.site)delete D.site.umamiShare; // the stats link stays in the encrypted vault only
     const latest=await getFile('data/content.json');
     if(latest&&latest.sha!==sha){mergeRemote(D,JSON.parse(utf8b64(latest.content)));sha=latest.sha}
     const r=await putFile('data/content.json',b64utf8(JSON.stringify(D,null,2)+'\n'),'後台：更新網站內容',sha);
@@ -309,7 +439,7 @@ function draw(err){
   pushPreview();
   if(tab=='stats'){
     const S=D.site;m.onclick=null;m.oninput=m.onchange=null;
-    const sh=String(S.umamiShare||'').trim();
+    const sh=String((SEC&&SEC.umamiShare)||S.umamiShare||'').trim();
     m.innerHTML=`<h2>Stats<small>網站數據</small></h2>`+(sh&&/^https:\/\//.test(sh)?`<p class="hint">在圖表上方可以切換今天、本週、本月、今年等時間範圍。數據約 1 分鐘更新一次。</p>
       <div class="row" style="margin-bottom:10px"><a class="btn sm" href="${esc(sh)}" target="_blank" rel="noopener">在新視窗開啟 ↗</a>${S.umamiId?'':'<span class="hint" style="margin:0">注意：還沒填 Website ID，網站目前不會記錄。</span>'}</div>
       <iframe src="${esc(sh)}" title="網站數據" style="width:100%;height:calc(100dvh - 260px);min-height:560px;border:1.5px solid var(--ink);background:#fff" loading="lazy"></iframe>
@@ -318,7 +448,7 @@ function draw(err){
       <li>打開 <a href="https://cloud.umami.is/signup" target="_blank" rel="noopener">Umami 註冊頁</a>，註冊免費帳號（Hobby 方案，每月 10 萬次以內免費）。</li>
       <li>進去後按 <b>Add website</b>：Name 填 Lai Yu Ju，Domain 填 <span class="mono">laiuneamelibre.github.io</span>，按 Save。</li>
       <li>點這個網站的 <b>Edit</b>，複製 <b>Website ID</b>，貼到「基本資料 → 網站數據 Umami Website ID」。</li>
-      <li>同一頁打開 <b>Share URL</b>（Enable share URL），複製出現的網址，貼到「基本資料 → 網站數據 Umami 分享網址」。</li>
+      <li>同一頁打開 <b>Share URL</b>（Enable share URL），複製出現的網址，貼到「帳號與安全 → 網站數據分享網址」（會加密保存，只有登入後台才看得到）。</li>
       <li>按「發布到網站」。之後這一頁就會直接顯示圖表。</li></ol>
       <p class="hint" style="margin:0">Umami 不使用 Cookie，不用另外放隱私同意彈窗。</p></div>`);
     return;
@@ -332,7 +462,7 @@ function draw(err){
     pc.onclick=e=>{const b=e.target.closest('.preset');if(!b)return;const x=PRESETS[+b.dataset.p];Object.assign(D.theme,{accent:x.accent,paper:x.paper,ink:x.ink,blush:x.blush});touch();draw()};
     return;
   }
-  if(tab=='site')return drawForm(m,'基本資料','Site',D.site,[['email','聯絡 Email','email'],['umamiId','網站數據 Umami Website ID','text','貼 Website ID（一串含 - 的英數字），或直接貼整段 Tracking code 也可以'],['umamiShare','網站數據 Umami 分享網址','text','在 Umami 開啟 Share URL 後貼上，後台「數據」頁就能直接看圖表'],['googleVerify','Google Search Console 驗證碼','text','在 Search Console 選「HTML 標記」後，把整行 <meta …> 貼在這裡；發布約 3 分鐘後再回去按「驗證」'],['bingVerify','Bing 網站管理員驗證碼（選填）','text','同上，貼 Bing 給的 <meta …>'],['cusdisAppId','日誌留言 Cusdis App ID','text','在 cusdis.com 建立網站後複製 App ID 貼在這裡；留空＝留言區顯示「即將開放」'],['statement','首頁英文簡介','textarea'],['years','作品年份範圍','text','例：2022 — 2026'],['city','所在城市','text'],['contactNote','聯絡頁說明文字','text']]);
+  if(tab=='site')return drawForm(m,'基本資料','Site',D.site,[['email','聯絡 Email','email'],['umamiId','網站數據 Umami Website ID','text','貼 Website ID（一串含 - 的英數字），或直接貼整段 Tracking code 也可以'],['googleVerify','Google Search Console 驗證碼','text','在 Search Console 選「HTML 標記」後，把整行 <meta …> 貼在這裡；發布約 3 分鐘後再回去按「驗證」'],['bingVerify','Bing 網站管理員驗證碼（選填）','text','同上，貼 Bing 給的 <meta …>'],['cusdisAppId','日誌留言 Cusdis App ID','text','在 cusdis.com 建立網站後複製 App ID 貼在這裡；留空＝留言區顯示「即將開放」'],['statement','首頁英文簡介','textarea'],['years','作品年份範圍','text','例：2022 — 2026'],['city','所在城市','text'],['contactNote','聯絡頁說明文字','text']]);
   if(tab=='about'){
     drawForm(m,'關於','About',D.about,[['intro','開頭一句（粗體）','text'],['bio','自我介紹','textarea','空一行可以分段']]);
     const box=document.createElement('section');m.append(box);drawList(box,'education');return;
@@ -438,31 +568,47 @@ function drawForm(m,label,en,obj,fields){
   m.onclick=null;
 }
 function drawSettings(m,err){
-  const tokenURL='https://github.com/settings/personal-access-tokens/new';
-  m.innerHTML=`<h2>Setup<small>第一次使用</small></h2>
+  m.oninput=m.onchange=m.onclick=null;
+  const A=(SEC&&SEC.acct)||'';
+  m.innerHTML=`<h2>Account<small>帳號與安全</small></h2>
   ${err?`<div class="msg">${esc(err)}</div>`:''}
-  ${cfg.token&&!err?'<div class="msg ok">已連線。這台裝置會記住登入，不用每次輸入。</div>':''}
   <div class="card">
-    <p style="margin-top:0"><b>後台用 GitHub「存取金鑰」登入。</b>每台手機或電腦只需要設定一次。</p>
-    <ol class="steps">
-      <li>打開 <a href="${tokenURL}" target="_blank" rel="noopener">GitHub 建立金鑰頁</a>（要先登入 GitHub）。</li>
-      <li>Token name 隨便填，例如「作品集後台」；Expiration 選最長的時間。</li>
-      <li>Repository access 選 <b>Only select repositories</b>，再選 <b>laiyujuportfolio</b>。</li>
-      <li>Permissions → Repository permissions → <b>Contents</b> 改成 <b>Read and write</b>。</li>
-      <li>按 Generate token，複製那串 <span class="mono">github_pat_…</span>，貼到下面。</li>
-    </ol>
-    <label class="f"><span>存取金鑰</span><input type="password" id="tk" autocomplete="off" placeholder="github_pat_…" value="${esc(cfg.token)}"><em>只存在這台裝置的瀏覽器裡，不會出現在網站上。</em></label>
-    <details style="margin-bottom:14px"><summary class="hint" style="cursor:pointer">進階：儲存庫位置</summary>
-      <label class="f"><span>GitHub 帳號</span><input type="text" id="ow" value="${esc(cfg.owner)}"></label>
-      <label class="f"><span>儲存庫名稱</span><input type="text" id="rp" value="${esc(cfg.repo)}"></label>
-      <label class="f"><span>分支</span><input type="text" id="br" value="${esc(cfg.branch)}"></label>
-    </details>
-    <div class="row"><button class="btn pri" id="go">連線並開始編輯</button>${cfg.token?'<button class="btn" id="out">登出這台裝置</button>':''}${D?'<button class="btn" id="bk">下載內容備份</button>':''}</div>
-  </div>`;
-  $('go').onclick=()=>{const same=D&&cfg.owner==$('ow').value.trim()&&cfg.repo==$('rp').value.trim();cfg.token=$('tk').value.trim();cfg.owner=$('ow').value.trim();cfg.repo=$('rp').value.trim();cfg.branch=$('br').value.trim()||'main';saveCfg();tab='works';if(same){$('tabs').hidden=false;$('pub').hidden=false;draw()}else load()};
-  if($('out'))$('out').onclick=()=>{if(dirty&&!confirm('還有未發布的修改，確定登出？'))return;cfg.token='';saveCfg();location.reload()};
+    <p style="margin-top:0"><b>目前登入：</b>${esc(A||'（帳號）')}　<span class="hint">閒置 30 分鐘或關掉分頁會自動登出。</span></p>
+    <div class="row"><button class="btn" id="out">登出</button>${D?'<button class="btn" id="bk">下載內容備份</button>':''}</div>
+  </div>
+  <form class="card" id="cf">
+    <p style="margin-top:0"><b>修改登入設定</b>（留白的欄位維持不變）</p>
+    <label class="f"><span>目前的密碼（必填）</span><input type="password" id="cp0" autocomplete="current-password" required></label>
+    <label class="f"><span>新帳號</span><input id="ca" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="${esc(A)}"></label>
+    <label class="f"><span>新密碼（至少 12 個字）</span><input type="password" id="cp1" autocomplete="new-password"></label>
+    <label class="f"><span>再輸入一次新密碼</span><input type="password" id="cp2" autocomplete="new-password"></label>
+    <label class="f"><span>換新的 GitHub 金鑰</span><input type="password" id="ctk" autocomplete="off" placeholder="github_pat_…（到期前換新時才填）"></label>
+    <label class="f"><span>網站數據分享網址（Umami Share URL）</span><input type="url" id="cus" value="${esc((SEC&&SEC.umamiShare)||'')}" placeholder="https://cloud.umami.is/share/…"><em>加密保存，只有登入後台才看得到。</em></label>
+    <button class="btn pri" id="cgo">儲存</button>
+    <p class="lock" id="cmsg" role="status"></p>
+  </form>`;
+  $('out').onclick=()=>logout();
   if($('bk'))$('bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,2)],{type:'application/json'}));a.download=`content-backup-${new Date().toISOString().slice(0,10)}.json`;a.click()};
-  m.oninput=m.onchange=null;
+  $('cf').onsubmit=async e=>{
+    e.preventDefault();const out=$('cmsg'),b=$('cgo');b.disabled=true;out.textContent='確認中…';
+    try{
+      if(!vault)vault=await fetchVault();
+      const cur=$('cp0').value;
+      try{await unseal(A,cur,vault)}catch(_){throw new Error('目前的密碼不正確。')}
+      const a=$('ca').value.trim()||A,p=$('cp1').value||cur;
+      if($('cp1').value||$('ca').value.trim()){const bad=pwRule(a,p,$('cp1').value?$('cp2').value:p);if(bad)throw new Error(bad)}
+      const sec={...SEC,acct:a,umamiShare:$('cus').value.trim(),at:new Date().toISOString()};
+      const tk=$('ctk').value.trim();
+      if(tk){const keep=cfg.token;cfg.token=tk;try{if(!await getFile('data/content.json'))throw new Error('新金鑰讀不到網站內容。')}catch(x){cfg.token=keep;throw x}sec.token=tk}
+      out.textContent='加密並儲存…';
+      await writeVault(await seal(a,p,sec));
+      SEC=sec;sessionStorage.setItem(SS,JSON.stringify({sec,at:Date.now()}));
+      if(SEC.umamiShare&&D&&D.site&&D.site.umamiShare){touch()} // next publish removes the public copy
+      out.textContent='✓ 已儲存。'+(SEC.umamiShare&&D&&D.site&&D.site.umamiShare?'記得按「發布到網站」，把舊的公開數據網址移除。':'');
+      $('cp0').value=$('cp1').value=$('cp2').value=$('ctk').value='';
+    }catch(err){out.textContent=err.message||String(err)}
+    b.disabled=false;
+  };
 }
 /* ---------- live preview ---------- */
 const pvD=$('pvD'),pv=$('pv');let pvReady=false,pvOverride=null,pvTimer=0,pvLast='',pvLoaded=false,pvFocusLast='';
@@ -530,7 +676,11 @@ function journalTools(o,live){
     ta.value=x.body;if(x.title&&!$('f_title').value.trim())$('f_title').value=x.title;live()};
 }
 $('tabs').onclick=e=>{const t=e.target.closest('.tab');if(!t)return;tab=t.dataset.t;draw();scrollTo(0,0)};
-load();
+$('outT').onclick=()=>logout();
+(()=>{ // resume this tab's session, otherwise show the login screen
+  try{const x=JSON.parse(sessionStorage.getItem(SS)||'null');if(x&&x.sec&&Date.now()-x.at<IDLE){SEC=x.sec;cfg.token=x.sec.token;if(x.sec.owner){cfg.owner=x.sec.owner;cfg.repo=x.sec.repo||cfg.repo;cfg.branch=x.sec.branch||cfg.branch}lastAct=Date.now();load();return}}catch(e){}
+  sessionStorage.removeItem(SS);drawGate();
+})();
 })();
 </script>
 </body>
