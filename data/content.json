@@ -16,7 +16,6 @@
       "contactNote": "展覽邀約、合作或作品詢問，歡迎來信。"
     },
     "umamiId": "<script defer src=\"https://cloud.umami.is/script.js\" data-website-id=\"00bbb407-9103-4cf7-8b7b-944b0baadc05\"></script>",
-    "umamiShare": "https://cloud.umami.is/share/lNDUUFACnv7UzFmL",
     "googleVerify": "<meta name=\"google-site-verification\" content=\"pJ2MZXpt4kVQCIYAEZyCiTWtX5DbYff1DD7c5QnzPvw\" />",
     "bingVerify": "",
     "cusdisAppId": ""
@@ -508,7 +507,35 @@
       }
     }
   ],
-  "bts": [],
+  "bts": [
+    {
+      "image": "img/uploads/1797442997093-3-work.jpg",
+      "caption": "如果時間會生鏽 拍攝現場",
+      "date": "2026-06",
+      "hidden": false,
+      "url": "",
+      "caption_en": "",
+      "caption_fr": ""
+    },
+    {
+      "image": "img/uploads/1797442997039-2-img_6448.jpg",
+      "caption": "如果時間會生鏽 拍攝現場",
+      "date": "2026-06",
+      "hidden": false,
+      "url": "",
+      "caption_en": "",
+      "caption_fr": ""
+    },
+    {
+      "image": "img/uploads/1797442996819-1-img_6454.jpg",
+      "caption": "如果時間會生鏽 拍攝現場",
+      "date": "2026-06",
+      "hidden": false,
+      "url": "",
+      "caption_en": "",
+      "caption_fr": ""
+    }
+  ],
   "blocks": [
     {
       "style": "red",
